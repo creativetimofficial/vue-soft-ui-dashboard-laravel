@@ -2,7 +2,7 @@
     <el-dialog v-model="isVisible" :title="modalTitle" width="600px">
         <el-form label-width="200px">
             <el-form-item label="Número de Série">
-                <el-input v-model="rastreabilidade.numero_serie"></el-input>
+                <el-input v-model="rastreabilidade.numero_serie" readonly></el-input>
             </el-form-item>
             <el-form-item label="Data de Geração">
                 <el-date-picker v-model="rastreabilidade.data_geracao" type="date"></el-date-picker>
@@ -69,6 +69,7 @@
 import axios from "axios";
 import BuscaClienteModal from "./BuscaClienteModal.vue";
 import BuscaProdutoModal from "./BuscaProdutoModal.vue";
+import { mapActions, mapGetters } from 'vuex';
 
 
 export default {
@@ -94,6 +95,7 @@ export default {
             isBuscaClienteModalVisible: false,
             produtoNome: "",
             isBuscaProdutoModalVisible: false,
+            responsavel_criacao: "",
         };
     },
     computed: {
@@ -108,6 +110,9 @@ export default {
         modalTitle() {
             return this.id ? "Editar Rastreabilidade" : "Nova Rastreabilidade";
         },
+        ...mapGetters({
+            profile: 'profile/profile'
+        }),
     },
     watch: {
         id: {
@@ -122,6 +127,7 @@ export default {
         },
     },
     methods: {
+        ...mapActions('profile', ['getProfile']),
         fetchRastreabilidade(id) {
             axios
                 .get(`${process.env.VUE_APP_API_BASE_URL}/rastreabilidades/${id}`)
@@ -149,7 +155,7 @@ export default {
                 this.clienteNome = "";
             }
         },
-        fetchProduto(id){
+        fetchProduto(id) {
             if (id) {
                 axios
                     .get(`${process.env.VUE_APP_API_BASE_URL}/produtos/${id}`)
@@ -179,10 +185,15 @@ export default {
             }
         },
         createEmptyItem() {
+            this.getProfile().then(() => {
+                console.log(this.profile);
+                this.responsavel_criacao = this.profile.name;
+                this.rastreabilidade.responsavel_criacao = this.profile.id;
+            });
             return {
-                numero_serie: "",
+                numero_serie: null,
                 data_geracao: null,
-                responsavel_criacao: "",
+                responsavel_criacao: null,
                 cliente_id: null,
                 produto_id: null,
                 pv: "",
@@ -197,6 +208,7 @@ export default {
                 status_garantia: "",
                 condicao_garantia: "",
             };
+
         },
         saveChanges() {
             const request = this.id
