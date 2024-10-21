@@ -84,11 +84,17 @@
 import axios from 'axios';
 import { VueGoodTable } from 'vue-good-table-next';
 import 'vue-good-table-next/dist/vue-good-table-next.css';
+import { mapActions, mapGetters } from 'vuex';
 
 export default {
   name: 'Clientes',
   components: {
     VueGoodTable,
+  },
+  computed: {
+    ...mapGetters({
+      profile: 'profile/profile'
+    }),
   },
   data() {
     return {
@@ -109,9 +115,13 @@ export default {
     };
   },
   mounted() {
-    this.fetchClientes();
+    this.fetchClientes();    
+    this.getProfile().then(() => {
+      console.log(this.profile);
+    });    
   },
   methods: {
+    ...mapActions('profile', ['getProfile']),
     fetchClientes() {
       axios
         .get(process.env.VUE_APP_API_BASE_URL + '/clientes')
