@@ -5,7 +5,7 @@
         <div class="mb-4 col-lg-6 mb-lg-0">
           <div
             class="text-sm text-center copyright text-muted"
-            :class="this.$store.state.isRTL ? 'text-lg-end' : 'text-lg-start'"
+            :class="$store.state.isRTL ? 'text-lg-end' : 'text-lg-start'"
           >
            <a
               href="https://teksea.net"
@@ -55,6 +55,6 @@
 
 <script>
 export default {
-  name: "app-footer",
+  name: "AppFooter",
 };
 </script>

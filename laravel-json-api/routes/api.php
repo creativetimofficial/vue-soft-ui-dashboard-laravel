@@ -7,10 +7,9 @@ use App\Http\Controllers\RastreabilidadeController;
 use App\Http\Controllers\RastreabilidaeFriendlyController;
 use App\Http\Controllers\CustomClienteController;
 use App\Http\Controllers\CustomProdutoController;
+use App\Http\Controllers\CustomRastreabilidadeController;
 
 
-
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use LaravelJsonApi\Laravel\Routing\ResourceRegistrar;
 use App\Http\Controllers\Api\V2\Auth\LoginController;
@@ -64,3 +63,6 @@ Route::get('v2/busca/produto', [CustomProdutoController::class, 'buscar']);
 Route::apiResource('v2/usuarios', CustonUserControler::class);
 
 Route::apiResource('v2/rastreabilidades_logs', RastreabilidadesLogController::class);
+
+Route::get('v2/rastreabilidade_history/{id}', [CustomRastreabilidadeController::class, 'getHistory']);
+

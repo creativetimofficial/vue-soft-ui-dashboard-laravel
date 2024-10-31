@@ -11,7 +11,7 @@
               </div>
               <div class="my-auto mt-4 ms-auto mt-lg-0">
                 <div class="my-auto ms-auto">
-                  <a @click="addCliente()" class="mb-0 btn bg-gradient-success btn-sm">
+                  <a class="mb-0 btn bg-gradient-success btn-sm" @click="addCliente()">
                     +&nbsp; Novo Cliente
                   </a>
                 </div>
@@ -20,17 +20,20 @@
           </div>
           <div class="px-4 pb-4 card-body">
             <div>
-              <vue-good-table :columns="columns" :rows="clientes" :search-options="{ enabled: true }"
+              <vue-good-table
+:columns="columns" :rows="clientes" :search-options="{ enabled: true }"
                 :pagination-options="{ enabled: true, perPageDropdown: [10, 25, 50, 100] }">
-                <template v-slot:table-row="props">
+                <template #table-row="props">
                   <span v-if="props.column.field === 'actions'">
                     <tippy content="Editar">
-                      <font-awesome-icon icon="edit" class="text-primary cursor-pointer"
+                      <font-awesome-icon
+icon="edit" class="text-primary cursor-pointer"
                         @click="editCliente(props.row.id)" />
                     </tippy>
 
                     <tippy content="Excluir">
-                      <font-awesome-icon icon="trash" class="text-danger cursor-pointer ms-3"
+                      <font-awesome-icon
+icon="trash" class="text-danger cursor-pointer ms-3"
                         @click="deleteCliente(props.row.id)" />
                     </tippy>
                   </span>

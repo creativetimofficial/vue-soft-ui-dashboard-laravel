@@ -314,7 +314,11 @@ import img5 from "../../assets/img/team-2.jpg";
 import img6 from "../../assets/img/team-4.jpg";
 
 export default {
-  name: "authors-table",
+  name: "AuthorsTable",
+  components: {
+    SoftAvatar,
+    SoftBadge,
+  },
   data() {
     return {
       img1,
@@ -324,10 +328,6 @@ export default {
       img5,
       img6,
     };
-  },
-  components: {
-    SoftAvatar,
-    SoftBadge,
   },
 };
 </script>

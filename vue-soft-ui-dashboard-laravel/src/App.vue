@@ -1,30 +1,30 @@
 <template>
   <sidenav
-    :custom_class="this.$store.state.mcolor"
+    v-if="$store.state.showSidenav"
+    :custom_class="$store.state.mcolor"
     :class="[
-      this.$store.state.isTransparent,
-      this.$store.state.isRTL ? 'fixed-end' : 'fixed-start',
+      $store.state.isTransparent,
+      $store.state.isRTL ? 'fixed-end' : 'fixed-start',
     ]"
-    v-if="this.$store.state.showSidenav"
   />
   <main
     class="main-content position-relative max-height-vh-100 h-100 border-radius-lg"
-    :style="this.$store.state.isRTL ? 'overflow-x: hidden' : ''"
+    :style="$store.state.isRTL ? 'overflow-x: hidden' : ''"
   >
     <!-- nav -->
     <navbar
+      v-if="$store.state.showNavbar"
       :class="[navClasses]"
-      :textWhite="this.$store.state.isAbsolute ? 'text-white opacity-8' : ''"
-      :minNav="navbarMinimize"
-      v-if="this.$store.state.showNavbar"
+      :text-white="$store.state.isAbsolute ? 'text-white opacity-8' : ''"
+      :min-nav="navbarMinimize"
     />
     <router-view />
-    <app-footer v-show="this.$store.state.showFooter" />
+    <app-footer v-show="$store.state.showFooter" />
     <configurator
       :toggle="toggleConfigurator"
       :class="[
-        this.$store.state.showConfig ? 'show' : '',
-        this.$store.state.hideConfigButton ? 'd-none' : '',
+        $store.state.showConfig ? 'show' : '',
+        $store.state.hideConfigButton ? 'd-none' : '',
       ]"
     />
   </main>

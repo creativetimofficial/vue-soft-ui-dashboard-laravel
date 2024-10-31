@@ -1,9 +1,10 @@
 <template>
-  <div class="w-auto h-auto collapse navbar-collapse max-height-vh-100 h-100" id="sidenav-collapse-main">
+  <div id="sidenav-collapse-main" class="w-auto h-auto collapse navbar-collapse max-height-vh-100 h-100">
     <ul class="navbar-nav">
       <li class="mt-3 nav-item">
-        <h6 class="text-xs ps-4 text-uppercase font-weight-bolder opacity-6"
-          :class="this.$store.state.isRTL ? 'me-4' : 'ms-2'">
+        <h6
+class="text-xs ps-4 text-uppercase font-weight-bolder opacity-6"
+          :class="$store.state.isRTL ? 'me-4' : 'ms-2'">
           Gestão do Sistema
         </h6>
       </li>
@@ -23,28 +24,29 @@
   </sidenav-collapse>
 </li> -->
       <li class="nav-item">
-        <sidenav-collapse navText="Dados Pessoais" :to="{ name: 'Profile' }">
+        <sidenav-collapse nav-text="Dados Pessoais" :to="{ name: 'Profile' }">
           <template #icon>
             <customer-support />
           </template>
         </sidenav-collapse>
       </li>
       <li class="nav-item">
-        <sidenav-collapse navText="Usuários" :to="{ name: 'Users' }">
+        <sidenav-collapse nav-text="Usuários" :to="{ name: 'Users' }">
           <template #icon>
             <switches />
           </template>
         </sidenav-collapse>
       </li>
       <li class="mt-3 nav-item">
-        <h6 class="text-xs ps-4 text-uppercase font-weight-bolder opacity-6"
-          :class="this.$store.state.isRTL ? 'me-4' : 'ms-2'">
+        <h6
+class="text-xs ps-4 text-uppercase font-weight-bolder opacity-6"
+          :class="$store.state.isRTL ? 'me-4' : 'ms-2'">
           Sistemas
         </h6>
       </li>
 
       <li class="nav-item">
-        <sidenav-collapse navText="Clientes" :to="{ name: 'Clientes' }">
+        <sidenav-collapse nav-text="Clientes" :to="{ name: 'Clientes' }">
           <template #icon>
             <users />
           </template>
@@ -52,7 +54,7 @@
       </li>
 
       <li class="nav-item">
-        <sidenav-collapse navText="Produto" :to="{ name: 'Produtos' }">
+        <sidenav-collapse nav-text="Produto" :to="{ name: 'Produtos' }">
           <template #icon>
             <box />
           </template>
@@ -60,7 +62,7 @@
       </li>
 
       <li class="nav-item">
-        <sidenav-collapse navText="Rastreabilidade" :to="{ name: 'Rastreabilidade' }">
+        <sidenav-collapse nav-text="Rastreabilidade" :to="{ name: 'Rastreabilidade' }">
           <template #icon>
             <route />
           </template>
@@ -70,7 +72,8 @@
     </ul>
   </div>
   <div class="pt-3 mx-3 mt-3 sidenav-footer">
-    <sidenav-card :class="cardBg" textPrimary="Precisa de ajuda?" textSecondary="Documentação do sistema"
+    <sidenav-card
+:class="cardBg" text-primary="Precisa de ajuda?" text-secondary="Documentação do sistema"
       route="https://teksea.net" label="Documentação" icon="ni ni-diamond" />
     >
   </div>
@@ -86,6 +89,15 @@ import Route from "../../components/Icon/Document.vue";
 
 export default {
   name: "SidenavList",
+  components: {
+    SidenavCollapse,
+    SidenavCard,
+    CustomerSupport,
+    Switches,    
+    Users,
+    Box,
+    Route
+  },
   props: {
     cardBg: String,
   },
@@ -95,15 +107,6 @@ export default {
       controls: "dashboardsExamples",
       isActive: "active",
     };
-  },
-  components: {
-    SidenavCollapse,
-    SidenavCard,
-    CustomerSupport,
-    Switches,    
-    Users,
-    Box,
-    Route
   },
   methods: {
     getRoute() {

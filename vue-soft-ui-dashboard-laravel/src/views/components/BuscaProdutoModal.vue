@@ -2,7 +2,7 @@
     <el-dialog v-model="isVisible" title="Buscar Produto" width="600px">
       <el-form label-width="200px">
         <el-form-item label="Nome do Produto">
-          <el-input v-model="searchTerm" @input="buscarProduto" placeholder="Digite para buscar produtos"></el-input>
+          <el-input v-model="searchTerm" placeholder="Digite para buscar produtos" @input="buscarProduto"></el-input>
         </el-form-item>
         <el-table :data="produtos" style="width: 100%">
           <el-table-column prop="id" label="ID" width="50"></el-table-column>
@@ -10,7 +10,7 @@
           <el-table-column prop="ref_sistema" label="Ref. Sistema"></el-table-column>
           <el-table-column prop="ncm" label="Código NCM"></el-table-column>
           <el-table-column label="Ações" width="120">
-            <template v-slot="scope">
+            <template #default="scope">
               <el-button type="primary" size="mini" @click="selecionarProduto(scope.row)">Selecionar</el-button>
             </template>
           </el-table-column>

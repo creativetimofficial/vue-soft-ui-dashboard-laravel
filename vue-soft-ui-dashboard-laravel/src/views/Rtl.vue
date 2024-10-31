@@ -244,8 +244,8 @@
               <div class="col-6 my-auto text-start">
                 <div class="dropdown float-start ps-4">
                   <a
-                    class="cursor-pointer"
                     id="dropdownTable"
+                    class="cursor-pointer"
                     data-bs-toggle="dropdown"
                     aria-expanded="false"
                   >
@@ -826,7 +826,14 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 
 export default {
-  name: "rtl-page",
+  name: "RtlPage",
+  components: {
+    MiniStatisticsCard,
+    ReportsBarChart,
+    GradientLineChart,
+    TimelineList,
+    TimelineItem,
+  },
   data() {
     return {
       iconBackground: "bg-gradient-success",
@@ -835,13 +842,6 @@ export default {
       faCreditCard,
       faScrewdriverWrench,
     };
-  },
-  components: {
-    MiniStatisticsCard,
-    ReportsBarChart,
-    GradientLineChart,
-    TimelineList,
-    TimelineItem,
   },
   mounted() {
     setTooltip();

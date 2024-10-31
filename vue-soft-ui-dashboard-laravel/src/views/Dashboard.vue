@@ -302,7 +302,15 @@ import {
   faScrewdriverWrench,
 } from "@fortawesome/free-solid-svg-icons";
 export default {
-  name: "dashboard-default",
+  name: "DashboardDefault",
+  components: {
+    MiniStatisticsCard,
+    ReportsBarChart,
+    GradientLineChart,
+    ProjectsCard,
+    TimelineList,
+    TimelineItem,
+  },
   data() {
     return {
       iconBackground: "bg-gradient-success",
@@ -341,14 +349,6 @@ export default {
         },
       },
     };
-  },
-  components: {
-    MiniStatisticsCard,
-    ReportsBarChart,
-    GradientLineChart,
-    ProjectsCard,
-    TimelineList,
-    TimelineItem,
   },
 };
 </script>

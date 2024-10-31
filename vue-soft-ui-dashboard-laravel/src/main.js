@@ -31,6 +31,8 @@ import { faEdit, faTrash } from '@fortawesome/free-solid-svg-icons';
 import ElementPlus from 'element-plus';
 import 'element-plus/dist/index.css'
 
+import formatDate from './directives/formatDate';
+
 library.add(faEdit, faTrash);
 
 const appInstance = createApp(App);
@@ -40,10 +42,12 @@ appInstance.use(SoftUIDashboard);
 
 appInstance.use(ElementPlus);
 
+appInstance.directive('format-date', formatDate);
+
 appInstance.mount("#app");
 
 // Use Tippy plugin
 appInstance.use(VueTippy);
   
 // Register FontAwesomeIcon globally
-appInstance.component('font-awesome-icon', FontAwesomeIcon);
+appInstance.component('FontAwesomeIcon', FontAwesomeIcon);

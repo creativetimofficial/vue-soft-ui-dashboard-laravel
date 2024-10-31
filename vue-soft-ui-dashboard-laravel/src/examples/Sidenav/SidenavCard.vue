@@ -18,7 +18,7 @@
           :class="icon"
         ></i>
       </div>
-      <div v-if="this.$store.state.isRTL" class="docs-info">
+      <div v-if="$store.state.isRTL" class="docs-info">
         <h6 class="mb-0 text-white up text-end">تحتاج مساعدة ؟</h6>
         <p class="text-xs font-weight-bold text-end">
           يرجى التحقق من مستنداتنا

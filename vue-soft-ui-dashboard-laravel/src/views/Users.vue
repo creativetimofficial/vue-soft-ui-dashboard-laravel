@@ -13,7 +13,7 @@
               </div>
               <div class="my-auto mt-4 ms-auto mt-lg-0">
                 <div class="my-auto ms-auto">
-                  <a @click="addUser" class="mb-0 btn bg-gradient-success btn-sm">
+                  <a class="mb-0 btn bg-gradient-success btn-sm" @click="addUser">
                     +&nbsp; Novo Usuário
                   </a>
                 </div>
@@ -36,18 +36,18 @@
                     <td>{{ user.email }}</td>
                     <td>
                       <a
-                        @click="editUser(user.id)"
                         class="actionButton cursor-pointer me-3"
                         data-bs-toggle="tooltip"
                         title="Editar Usuário"
+                        @click="editUser(user.id)"
                       >
                         <i class="fas fa-user-edit text-secondary"></i>
                       </a>
                       <a
-                        @click="deleteUser(user.id)"
                         class="actionButton deleteButton cursor-pointer"
                         data-bs-toggle="tooltip"
                         title="Excluir Usuário"
+                        @click="deleteUser(user.id)"
                       >
                         <i class="fas fa-trash text-secondary"></i>
                       </a>
@@ -66,7 +66,7 @@
             </div>
             <ul class="pagination pagination-success pagination-md">
               <li class="page-item prev-page" :class="{ disabled: currentPage === 1 }">
-                <a class="page-link" @click="prevPage" aria-label="Previous">
+                <a class="page-link" aria-label="Previous" @click="prevPage">
                   <span aria-hidden="true">
                     <i class="fa fa-angle-left" aria-hidden="true"></i>
                   </span>
@@ -80,14 +80,14 @@
               >
                 <a
                   class="page-link"
-                  @click="setPage(page)"
                   style="color: white"
+                  @click="setPage(page)"
                 >
                   {{ page }}
                 </a>
               </li>
               <li class="page-item next-page" :class="{ disabled: currentPage === totalPages }">
-                <a class="page-link" @click="nextPage" aria-label="Next">
+                <a class="page-link" aria-label="Next" @click="nextPage">
                   <span aria-hidden="true">
                     <i class="fa fa-angle-right" aria-hidden="true"></i>
                   </span>

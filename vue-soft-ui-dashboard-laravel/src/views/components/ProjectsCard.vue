@@ -12,8 +12,8 @@
         <div class="col-lg-6 col-5 my-auto text-end">
           <div class="dropdown float-lg-end pe-4">
             <a
-              class="cursor-pointer"
               id="dropdownTable"
+              class="cursor-pointer"
               data-bs-toggle="dropdown"
               aria-expanded="false"
             >
@@ -458,7 +458,11 @@ import img20 from "../../assets/img/team-1.jpg";
 import img21 from "../../assets/img/team-4.jpg";
 
 export default {
-  name: "projects-card",
+  name: "ProjectsCard",
+  components: {
+    SoftAvatar,
+    SoftProgress,
+  },
   data() {
     return {
       img1,
@@ -483,10 +487,6 @@ export default {
       img20,
       img21,
     };
-  },
-  components: {
-    SoftAvatar,
-    SoftProgress,
   },
   mounted() {
     setTooltip();

@@ -5,7 +5,7 @@
                 <el-input v-model="rastreabilidade.numero_serie" readonly></el-input>
             </el-form-item>
             <el-form-item label="Data de Geração">
-                <el-date-picker v-model="rastreabilidade.data_geracao" type="date"></el-date-picker>
+                <el-date-picker v-model="rastreabilidade.data_geracao" type="date" readonly></el-date-picker>
             </el-form-item>
             <el-form-item label="Responsável pela Criação">
                 <el-input v-model="responsavel_criacao" readonly></el-input>
@@ -37,7 +37,7 @@
                 <el-input v-model="rastreabilidade.n_fatura"></el-input>
             </el-form-item>
             <el-form-item label="Data de Envio">
-                <el-date-picker v-model="rastreabilidade.data_enviado" type="date"></el-date-picker>
+                <el-date-picker v-model="rastreabilidade.data_enviado" v-format-date="rastreabilidade.data_geracao"></el-date-picker>
             </el-form-item>
             <el-form-item label="Garantia (dias)">
                 <el-input v-model="rastreabilidade.garantia_dias"></el-input>
@@ -52,9 +52,10 @@
                 <el-input v-model="rastreabilidade.condicao_garantia"></el-input>
             </el-form-item>
         </el-form>
-        <template #footer>
-            <el-button @click="closeModal">Cancelar</el-button>
-            <el-button type="primary" @click="saveChanges">Salvar</el-button>
+        <template #footer>            
+            <el-button style="width: 100px;" @click="closeModal">Cancelar</el-button>
+            <el-button type="primary" style="width: 100px;" @click="saveChanges">Salvar</el-button>
+            <el-button type="primary" style="width: 100px;" @click="showHistory">Histórico</el-button>
         </template>
 
         <!-- Modal de busca de cliente -->
@@ -62,13 +63,22 @@
 
         <!-- Modal de busca de produto -->
         <busca-produto-modal v-model="isBuscaProdutoModalVisible" @produto-selecionado="selecionarProduto" />
+
+        <HistoryModal 
+            :rastreabilidade_id="id" 
+            v-model="isHistoryModalVisible" 
+            @update:is-visible="isHistoryModalVisible = $event" 
+        />
+
     </el-dialog>
+
 </template>
 
 <script>
 import axios from "axios";
 import BuscaClienteModal from "./BuscaClienteModal.vue";
 import BuscaProdutoModal from "./BuscaProdutoModal.vue";
+import HistoryModal from './HistoryModal.vue';
 import { mapActions, mapGetters } from 'vuex';
 
 
@@ -77,6 +87,7 @@ export default {
     components: {
         BuscaClienteModal,
         BuscaProdutoModal,
+        HistoryModal,
     },
     props: {
         modelValue: {
@@ -96,6 +107,7 @@ export default {
             produtoNome: "",
             isBuscaProdutoModalVisible: false,
             responsavel_criacao: "",
+            isHistoryModalVisible: false,
         };
     },
     computed: {
@@ -211,15 +223,11 @@ export default {
 
         },
         saveChanges() {
-            const formattedData = {
-                ...this.rastreabilidade,
-                data_geracao: this.formatDate(this.rastreabilidade.data_geracao),
-                data_enviado: this.formatDate(this.rastreabilidade.data_enviado),
-                expira_garantia: this.formatDate(this.rastreabilidade.expira_garantia)
-            };
+            // seta o campo responsavel_modificacao com o id do usuário atual
+            this.rastreabilidade.responsavel_modificacao = parseInt(this.profile.id);
             const request = this.id
-                ? axios.put(`${process.env.VUE_APP_API_BASE_URL}/rastreabilidades/${this.id}`, formattedData)
-                : axios.post(`${process.env.VUE_APP_API_BASE_URL}/rastreabilidades`, formattedData);
+                ? axios.put(`${process.env.VUE_APP_API_BASE_URL}/rastreabilidades/${this.id}`, this.rastreabilidade)
+                : axios.post(`${process.env.VUE_APP_API_BASE_URL}/rastreabilidades`, this.rastreabilidade);
 
             request
                 .then(() => {
@@ -229,6 +237,11 @@ export default {
                 .catch((error) => {
                     console.error("Erro ao salvar alterações:", error);
                 });
+        },
+        showHistory() {
+            console.log("showHistory, id: ", this.id);
+            this.isHistoryModalVisible = true;
+            HistoryModal.methods.fetchHistory(this.rastreabilidade.id);
         },
         closeModal() {
             this.isVisible = false;
@@ -248,18 +261,6 @@ export default {
             this.rastreabilidade.produto_id = produto.id;
             this.produtoNome = produto.produto;
             this.isBuscaProdutoModalVisible = false;
-        },
-        formatDate(date) {
-            if (!date) return null;
-            const d = new Date(date);
-            let month = '' + (d.getMonth() + 1);
-            let day = '' + d.getDate();
-            const year = d.getFullYear();
-
-            if (month.length < 2) month = '0' + month;
-            if (day.length < 2) day = '0' + day;
-
-            return [year, month, day].join('-');
         },
     },
 };

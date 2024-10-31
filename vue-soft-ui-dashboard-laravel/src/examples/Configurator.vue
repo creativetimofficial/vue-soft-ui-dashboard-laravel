@@ -28,7 +28,7 @@
         <a href="#" class="switch-trigger background-color">
           <div
             class="my-2 badge-colors"
-            :class="this.$store.state.isRTL ? 'text-end' : ' text-start'"
+            :class="$store.state.isRTL ? 'text-end' : ' text-start'"
           >
             <span
               class="badge filter bg-gradient-primary active"
@@ -94,13 +94,13 @@
         </div>
         <div class="form-check form-switch ps-0">
           <input
-            class="mt-1 form-check-input"
-            :class="this.$store.state.isRTL ? 'float-end  me-auto' : ' ms-auto'"
-            type="checkbox"
             id="navbarFixed"
-            :checked="this.$store.state.isNavFixed"
-            @change="setNavbarFixed"
             v-model="fixedKey"
+            class="mt-1 form-check-input"
+            :class="$store.state.isRTL ? 'float-end  me-auto' : ' ms-auto'"
+            type="checkbox"
+            :checked="$store.state.isNavFixed"
+            @change="setNavbarFixed"
           />
         </div>
         <hr class="horizontal dark my-sm-4" />
@@ -153,7 +153,7 @@
 <script>
 import { mapMutations, mapActions } from "vuex";
 export default {
-  name: "configurator",
+  name: "Configurator",
   props: ["toggle"],
   data() {
     return {

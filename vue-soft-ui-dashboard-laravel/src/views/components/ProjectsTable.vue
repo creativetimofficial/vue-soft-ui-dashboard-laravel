@@ -297,7 +297,7 @@
 import SoftProgress from "@/components/SoftProgress";
 
 export default {
-  name: "projects-table",
+  name: "ProjectsTable",
   components: {
     SoftProgress,
   },

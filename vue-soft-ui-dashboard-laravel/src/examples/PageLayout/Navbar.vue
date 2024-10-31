@@ -28,7 +28,7 @@
           <span class="navbar-toggler-bar bar3"></span>
         </span>
       </button>
-      <div class="collapse navbar-collapse" id="navigation">
+      <div id="navigation" class="collapse navbar-collapse">
         <ul class="navbar-nav mx-auto">
           <li class="nav-item">
             <router-link
@@ -96,13 +96,7 @@ import downArrWhite from "@/assets/img/down-arrow-white.svg";
 import downArrBlack from "@/assets/img/down-arrow-dark.svg";
 
 export default {
-  name: "navbar",
-  data() {
-    return {
-      downArrWhite,
-      downArrBlack,
-    };
-  },
+  name: "Navbar",
   props: {
     btnBackground: String,
     isBlur: String,
@@ -110,6 +104,12 @@ export default {
       type: Boolean,
       default: false,
     },
+  },
+  data() {
+    return {
+      downArrWhite,
+      downArrBlack,
+    };
   },
   computed: {
     darkModes() {

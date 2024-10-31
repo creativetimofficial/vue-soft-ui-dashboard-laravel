@@ -8,7 +8,7 @@
           <el-table-column prop="id" label="ID" width="50"></el-table-column>
           <el-table-column prop="nome" label="Nome"></el-table-column>
           <el-table-column label="Ações" width="120">
-            <template v-slot="scope">
+            <template #default="scope">
               <el-button type="primary" size="mini" @click="selectCliente(scope.row)">Selecionar</el-button>
             </template>
           </el-table-column>
