@@ -66,6 +66,7 @@
 
         <HistoryModal 
             :rastreabilidade_id="id" 
+            :is-visible="isHistoryModalVisible"
             v-model="isHistoryModalVisible" 
             @update:is-visible="isHistoryModalVisible = $event" 
         />
@@ -225,9 +226,16 @@ export default {
         saveChanges() {
             // seta o campo responsavel_modificacao com o id do usuário atual
             this.rastreabilidade.responsavel_modificacao = parseInt(this.profile.id);
+            const formattedData = {
+                ...this.rastreabilidade,
+                data_geracao: this.formatDate(this.rastreabilidade.data_geracao),
+                data_enviado: this.formatDate(this.rastreabilidade.data_enviado),
+                expira_garantia: this.formatDate(this.rastreabilidade.expira_garantia)
+            };
             const request = this.id
-                ? axios.put(`${process.env.VUE_APP_API_BASE_URL}/rastreabilidades/${this.id}`, this.rastreabilidade)
-                : axios.post(`${process.env.VUE_APP_API_BASE_URL}/rastreabilidades`, this.rastreabilidade);
+                ? axios.put(`${process.env.VUE_APP_API_BASE_URL}/rastreabilidades/${this.id}`, formattedData)
+                : axios.post(`${process.env.VUE_APP_API_BASE_URL}/rastreabilidades`, formattedData);
+
 
             request
                 .then(() => {
@@ -261,6 +269,18 @@ export default {
             this.rastreabilidade.produto_id = produto.id;
             this.produtoNome = produto.produto;
             this.isBuscaProdutoModalVisible = false;
+        },
+        formatDate(date) {
+            if (!date) return null;
+            const d = new Date(date);
+            let month = '' + (d.getMonth() + 1);
+            let day = '' + d.getDate();
+            const year = d.getFullYear();
+
+            if (month.length < 2) month = '0' + month;
+            if (day.length < 2) day = '0' + day;
+
+            return [year, month, day].join('-');
         },
     },
 };

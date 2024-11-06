@@ -40,6 +40,15 @@ export default {
                 }
             },
         },
+        isVisible: {
+            immediate: true,
+            handler(visible) {
+                console.log("Visibilidade do modal mudou para:", visible);
+                if (visible && this.rastreabilidade_id) {
+                    this.fetchHistory(this.rastreabilidade_id);
+                }
+            },
+        },
     },
     methods: {
         fetchHistory(id) {           
