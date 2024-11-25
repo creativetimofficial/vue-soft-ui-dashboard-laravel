@@ -118,7 +118,6 @@
 
 <script>
 import Navbar from "@/examples/PageLayout/Navbar.vue";
-import AppFooter from "@/examples/PageLayout/Footer.vue";
 import SoftField from "@/components/SoftField.vue";
 import SoftSwitch from "@/components/SoftSwitch.vue";
 import SoftButton from "@/components/SoftButton.vue";
@@ -131,8 +130,7 @@ import * as yup from "yup";
 export default {
   name: "Login",
   components: {
-    Navbar,
-    AppFooter,
+    Navbar,    
     SoftField,
     SoftSwitch,
     SoftButton,
