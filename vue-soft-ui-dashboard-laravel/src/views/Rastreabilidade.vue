@@ -72,13 +72,13 @@ export default {
       rastreabilidades: [],
       isModalVisible: false,
       editingId: null,
-      columns: [
-        { label: "ID", field: "id", sortable: true },
+      columns: [        
         { label: "Número de Série", field: "numero_serie", sortable: true },
+        { label: "PA (Ponto de Acabado)", field: "pa", sortable: true },
         { label: "Produto", field: "produto", sortable: true },
-        { label: "OP", field: "op", sortable: true },
-        { label: "Data de Envio", field: "data_enviado", sortable: true },
-        { label: "Garantia (dias)", field: "garantia_dias", sortable: true },
+        { label: "PV", field: "pv", sortable: true },        
+        { label: "OF", field: "codigo_oferta", sortable: true },
+        { label: "Data de Envio", field: "data_enviado", sortable: true },        
         { label: "Status da Garantia", field: "status_garantia", sortable: true },
         { label: "Ações", field: "actions" },
       ],

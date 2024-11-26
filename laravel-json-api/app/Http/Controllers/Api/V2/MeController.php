@@ -39,7 +39,20 @@ class MeController extends Controller
         try {
             $response = $http->get(route('v2.users.show', ['user' => auth()->id()]), $data);
         
-            $responseBody = json_decode((string)$response->getBody(), true);
+            //$responseBody = json_decode((string)$response->getBody(), true);
+            $responseBody = [
+                'data' => [
+                    'id' => auth()->id(),
+                    'type' => 'users',
+                    'attributes' => [
+                        'name' => auth()->user()->name,
+                        'email' => auth()->user()->email,
+                        'role' => auth()->user()->role, // Inclua o campo role
+                        'created_at' => auth()->user()->created_at,
+                        'updated_at' => auth()->user()->updated_at,
+                    ],
+                ],
+            ];
             $responseStatus = $response->getStatusCode();
             $responseHeaders = $this->parseHeaders($response->getHeaders());
 

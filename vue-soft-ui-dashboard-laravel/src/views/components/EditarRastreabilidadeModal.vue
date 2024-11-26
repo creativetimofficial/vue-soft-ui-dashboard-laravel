@@ -21,10 +21,13 @@
             <el-form-item label="PV">
                 <el-input v-model="rastreabilidade.pv"></el-input>
             </el-form-item>
+            <el-form-item label="OF (Código da oferta)">
+                <el-input v-model="rastreabilidade.of"></el-input>
+            </el-form-item>
             <el-form-item label="Ordem de Produção">
                 <el-input v-model="rastreabilidade.op"></el-input>
             </el-form-item>
-            <el-form-item label="Código NET">
+            <el-form-item label="PA (Código NET)">
                 <el-input v-model="rastreabilidade.codigo_net"></el-input>
             </el-form-item>
             <el-form-item label="Referência do Sistema">
@@ -211,6 +214,7 @@ export default {
                 produto_id: null,
                 pv: "",
                 op: "",
+                of: null,
                 codigo_net: null,
                 ref_sistema: "",
                 obra_alocada: "",
