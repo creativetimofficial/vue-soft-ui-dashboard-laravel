@@ -79,6 +79,7 @@
 </template>
 
 <script>
+import secure_api from "../../services/secure-api";
 import axios from "axios";
 import BuscaClienteModal from "./BuscaClienteModal.vue";
 import BuscaProdutoModal from "./BuscaProdutoModal.vue";
@@ -145,8 +146,8 @@ export default {
     methods: {
         ...mapActions('profile', ['getProfile']),
         fetchRastreabilidade(id) {
-            axios
-                .get(`${process.env.VUE_APP_API_BASE_URL}/rastreabilidades/${id}`)
+            secure_api
+                .get(`rastreabilidades/${id}`)
                 .then((response) => {
                     this.rastreabilidade = response.data;
                     this.fetchCliente(this.rastreabilidade.cliente_id);

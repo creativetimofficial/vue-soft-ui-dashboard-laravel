@@ -93,7 +93,7 @@ class RastreabilidadeController extends Controller
 
         $this->authorize('teste', $rastreabilidade); // Autorização para visualizar um registro específico
 
-        dd($rastreabilidade);
+        //dd($rastreabilidade);
 
         \Log::info('Authorization passed for user');
 

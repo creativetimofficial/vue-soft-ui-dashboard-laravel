@@ -51,6 +51,7 @@ const routes = [
     path: '/rastreabilidades',
     name: 'Rastreabilidade',
     component: Rastreabilidade,
+    meta: { requiresAuth: true },
   },
   {
     path: "/",
