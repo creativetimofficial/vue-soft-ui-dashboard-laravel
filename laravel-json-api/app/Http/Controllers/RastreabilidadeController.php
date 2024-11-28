@@ -1,5 +1,5 @@
 <?php
-
+// Path: app/Http/Controllers/RastreabilidadeController.php
 namespace App\Http\Controllers;
 
 use App\Models\Rastreabilidade;
@@ -17,6 +17,8 @@ class RastreabilidadeController extends Controller
      */
     public function index()
     {
+        \Log::info('User ' . auth()->user()->id . ' is attempting to view all rastreabilidades.');
+        $this->authorize('view', Rastreabilidade::class);
         $rastreabilidades = Rastreabilidade::all();
         return response()->json($rastreabilidades);
     }
@@ -59,6 +61,8 @@ class RastreabilidadeController extends Controller
      */
     public function store(Request $request)
     {
+        $this->authorize('create', Rastreabilidade::class); 
+
         $rastreabilidade = Rastreabilidade::create($request->all());
         return response()->json($rastreabilidade, 201);
     }
@@ -77,9 +81,22 @@ class RastreabilidadeController extends Controller
      *     @OA\Response(response="200", description="Get a rastreabilidade by ID")
      * )
      */
-    public function show($id)
+   public function show($id)
     {
+        \Log::info('User is attempting to view rastreabilidade ' . $id);
+
         $rastreabilidade = Rastreabilidade::where('id', $id)->firstOrFail();
+
+        $user = auth('api')->user();        
+
+        \Log::info('Authorizing user for view policy');
+
+        $this->authorize('teste', $rastreabilidade); // Autorização para visualizar um registro específico
+
+        dd($rastreabilidade);
+
+        \Log::info('Authorization passed for user');
+
         return response()->json($rastreabilidade);
     }
 
@@ -129,6 +146,8 @@ class RastreabilidadeController extends Controller
     public function update(Request $request, $id)
     {
         $rastreabilidade = Rastreabilidade::where('id', $id)->firstOrFail();
+        $this->authorize('update', $rastreabilidade); // Autorização para editar o registro
+
         $rastreabilidade->update($request->all());
         return response()->json($rastreabilidade, 200);
     }
@@ -150,6 +169,8 @@ class RastreabilidadeController extends Controller
     public function destroy($id)
     {
         $rastreabilidade = Rastreabilidade::where('id', $id)->firstOrFail();
+        $this->authorize('delete', $rastreabilidade); // Autorização para deletar o registro
+
         $rastreabilidade->delete();
         return response()->json(null, 204);
     }

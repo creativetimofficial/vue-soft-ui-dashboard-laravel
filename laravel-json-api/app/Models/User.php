@@ -11,6 +11,8 @@ use Illuminate\Notifications\Notifiable;
 use Illuminate\Support\Facades\Hash;
 use Laravel\Passport\HasApiTokens;
 
+use App\Models\Role;
+
 class User extends Authenticatable
 {
     use HasApiTokens, HasFactory, Notifiable;
@@ -24,7 +26,6 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
-        'role',
     ];
 
     /**
@@ -57,7 +58,7 @@ class User extends Authenticatable
         $this->attributes['password'] = Hash::make($value);
     }
 
-      /**
+    /**
      * Send the password reset notification.
      *
      * @param string $token
@@ -67,4 +68,27 @@ class User extends Authenticatable
     {
         $this->notify(new ResetPasswordNotification($token));
     }
+
+    public function roles()
+    {
+        return $this->belongsToMany(Role::class, 'user_role');
+    }
+
+    public function permissions()
+    {
+        return $this->roles()->join('role_permission', 'roles.id', '=', 'role_permission.role_id')
+            ->join('permissions', 'permissions.id', '=', 'role_permission.permission_id')
+            ->select('permissions.*');
+    }
+
+    public function hasPermission($permission)
+    {
+        \Log::info('Checking hasPermission', ['permission' => $permission, 'user_id' => $this->id]);
+
+        return $this->roles()
+            ->whereHas('permissions', function ($query) use ($permission) {
+                $query->where('permissions.name', $permission); // Adicione 'permissions.' antes de 'name'
+            })->exists();
+    }
+
 }

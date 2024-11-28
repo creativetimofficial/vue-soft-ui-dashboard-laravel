@@ -50,7 +50,7 @@ JsonApiRoute::server('v2')->prefix('v2')->resources(function (ResourceRegistrar 
 });
 
 Route::apiResource('v2/clientes', ClienteController::class);
-Route::apiResource('v2/rastreabilidades', RastreabilidadeController::class);
+Route::apiResource('v2/rastreabilidades', RastreabilidadeController::class)->middleware('auth:api');
 
 Route::get('v2/rastreabilidade_friendly', [RastreabilidaeFriendlyController::class, 'index']);
 
