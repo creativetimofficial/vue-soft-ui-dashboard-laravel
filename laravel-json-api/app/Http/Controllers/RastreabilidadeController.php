@@ -83,19 +83,9 @@ class RastreabilidadeController extends Controller
      */
    public function show($id)
     {
-        \Log::info('User is attempting to view rastreabilidade ' . $id);
-
         $rastreabilidade = Rastreabilidade::where('id', $id)->firstOrFail();
 
-        $user = auth('api')->user();        
-
-        \Log::info('Authorizing user for view policy');
-
-        $this->authorize('teste', $rastreabilidade); // Autorização para visualizar um registro específico
-
-        //dd($rastreabilidade);
-
-        \Log::info('Authorization passed for user');
+        $this->authorize('view', $rastreabilidade); // Autorização para visualizar um registro específico
 
         return response()->json($rastreabilidade);
     }

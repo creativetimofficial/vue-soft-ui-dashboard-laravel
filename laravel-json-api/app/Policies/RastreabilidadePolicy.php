@@ -9,29 +9,10 @@ use Illuminate\Auth\Access\Response;
 class RastreabilidadePolicy
 {
     /**
-     * Determine whether the user can view any models.
-     */
-    public function viewAny(User $user): bool
-    {
-        return true;
-    }
-
-
-    public function teste($user,$rastreabilidade): bool{
-        return true;
-    }
-    /**
      * Determine whether the user can view the model.
      */
     public function view(User $user, Rastreabilidade $rastreabilidade): bool
-    {
-        \Log::info('Policy check for view_rastreabilidade', [
-            'user_id' => $user->id,
-            'roles' => $user->roles()->pluck('name'),
-            'permissions' => $user->roles()->with('permissions')->get()->pluck('permissions')->flatten()->pluck('name'),
-        ]);
-
-        return true;
+    {        
         if ($user->hasPermission('root'))
             return true;
         if ($user->hasPermission('view_rastreabilidade'))
@@ -42,6 +23,7 @@ class RastreabilidadePolicy
             return true;
         if ($user->hasPermission('delete_rastreabilidade'))
             return true;
+        return false;
     }
 
     /**
