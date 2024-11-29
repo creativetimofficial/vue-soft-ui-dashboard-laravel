@@ -1,11 +1,11 @@
 <template>
-    <el-dialog :visible="isVisible" title="Histórico de Modificações" width="800px" @close="closeModal">
+    <el-dialog :visible="isVisible" title="Histórico de Modificações" width="1200px" @close="closeModal">
         <el-table :data="logs" style="width: 100%">
-            <el-table-column prop="campo" label="Campo" width="150"></el-table-column>
-            <el-table-column prop="valor_anterior" label="Valor Anterior" width="150"></el-table-column>
-            <el-table-column prop="valor_novo" label="Valor Novo" width="150"></el-table-column>
-            <el-table-column prop="modificado_por" label="Modificado Por" width="150"></el-table-column>
-            <el-table-column prop="modificado_em" label="Modificado Em" width="150"></el-table-column>
+            <el-table-column prop="campo" label="Campo" width="200"></el-table-column>
+            <el-table-column prop="valor_anterior" label="Valor Anterior" width="300"></el-table-column>
+            <el-table-column prop="valor_novo" label="Valor Novo" width="300"></el-table-column>
+            <el-table-column prop="modificado_por" label="Modificado Por" width="200"></el-table-column>
+            <el-table-column prop="modificado_em" label="Modificado Em" width="200"></el-table-column>
         </el-table>
     </el-dialog>
 </template>
@@ -52,6 +52,7 @@ export default {
     },
     methods: {
         fetchHistory(id) {           
+            this.logs = [];
             axios            
                 .get(`${process.env.VUE_APP_API_BASE_URL}/rastreabilidade_history/${id}`)
                 .then((response) => {

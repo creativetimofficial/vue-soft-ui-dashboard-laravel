@@ -1,6 +1,6 @@
 <template>
-    <el-dialog v-model="isVisible" :title="modalTitle" width="600px">
-        <el-form label-width="200px">
+    <el-dialog v-model="isVisible" :title="modalTitle" width="900px">
+        <el-form label-width="220px">
             <el-form-item label="Número de Série">
                 <el-input v-model="rastreabilidade.numero_serie" readonly></el-input>
             </el-form-item>
