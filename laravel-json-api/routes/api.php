@@ -67,9 +67,9 @@ Route::apiResource('v2/rastreabilidades_logs', RastreabilidadesLogController::cl
 
 Route::get('v2/rastreabilidade_history/{id}', [CustomRastreabilidadeController::class, 'getHistory']);
 
-Route::apiResource('v2/files', FileServerController::class);
+Route::apiResource('v2/files', FileServerController::class)->middleware('auth:api');
 Route::get('v2/files/rastreabilidade/{rastreabilidade_id}', [FileServerController::class, 'getFilesByRastreabilidade']);
-Route::post('v2/files/upload', [FileServerController::class, 'upload']);
+Route::post('v2/files/upload', [FileServerController::class, 'upload'])->middleware('auth:api');
 Route::get('v2/files/download/{rastreabilidade_id}/{type}/{filename}/{frendly_name}', [FileServerController::class, 'downloadFile']);
 
 

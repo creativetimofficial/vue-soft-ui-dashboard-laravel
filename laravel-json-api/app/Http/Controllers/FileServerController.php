@@ -42,6 +42,8 @@ class FileServerController extends Controller
      */
     public function store(Request $request)
     {
+        $this->authorize('create', RastreabilidadesFile::class);
+        
         $validated = $request->validate([
             'rastreabilidade_id' => 'required|integer|exists:rastreabilidades,id',
             'type' => 'required|in:projeto,teste,manutencao,documentos',
@@ -130,8 +132,11 @@ class FileServerController extends Controller
      * )
      */
     public function destroy($id)
-    {
+    {       
         $file = RastreabilidadesFile::findOrFail($id);
+
+        $this->authorize('delete', $file);
+
         $filePath = 'rastreabilidades/' . $file->rastreabilidade_id . '/' . $file->type . '/' . $file->filename;
 
         if (\Storage::disk('public')->exists($filePath)) {
@@ -228,6 +233,8 @@ class FileServerController extends Controller
 
     public function upload(Request $request)
     {
+        $this->authorize('create', RastreabilidadesFile::class);
+
         $request->validate([
             'rastreabilidade_id' => 'required|integer|exists:rastreabilidades,id',
             'type' => 'required|string|in:projeto,teste,manutencao,documentos',

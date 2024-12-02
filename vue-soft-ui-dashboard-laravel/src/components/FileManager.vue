@@ -1,7 +1,7 @@
 <template>
     <div class="file-manager">
         <div class="file-manager-header">
-            <h4>{{ title }}</h4>
+            <h6>{{ title }}</h6>
         </div>
         <div class="file-manager-body">
             <el-scrollbar>
@@ -30,6 +30,7 @@
 
 <script>
 import axios from "axios";
+import secure_api from "../services/secure-api";
 
 export default {
     name: "FileManager",
@@ -98,7 +99,7 @@ export default {
                 formData.append("type", this.type);
 
                 try {
-                    const response = await axios.post(`${process.env.VUE_APP_API_BASE_URL}/files/upload`, formData, {
+                    const response = await secure_api.post(`files/upload`, formData, {
                         headers: {
                             "Content-Type": "multipart/form-data",
                         },
@@ -126,7 +127,7 @@ export default {
             console.log("Excluir arquivo:", file);
             if (confirm(`Deseja realmente excluir o arquivo "${file.name}"?`)) {
                 try {
-                    const response = await axios.delete(`${process.env.VUE_APP_API_BASE_URL}/files/${file.id}`);
+                    const response = await secure_api.delete(`files/${file.id}`);
 
                     console.log("Arquivo excluído com sucesso:", response.data);
                     this.localFiles = this.localFiles.filter(f => f.name !== file.name);
