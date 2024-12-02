@@ -75,3 +75,4 @@ Route::get('v2/files/download/{rastreabilidade_id}/{type}/{filename}/{frendly_na
 
 
 
+

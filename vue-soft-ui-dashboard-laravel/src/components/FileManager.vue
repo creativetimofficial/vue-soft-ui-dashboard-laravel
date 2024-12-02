@@ -7,7 +7,15 @@
             <el-scrollbar>
                 <ul class="file-list">
                     <li v-for="(file, index) in localFiles" :key="index" class="file-item">
-                        <a :href="file.url" download>{{ file.name }}</a>
+                        <span>{{ file.name }}</span>
+                        <div class="file-actions">
+                            <button @click="downloadFile(file)">
+                                <i class="fas fa-download"></i>
+                            </button>
+                            <button @click="deleteFile(file)">
+                                <i class="fas fa-trash button-red"></i>
+                            </button>
+                        </div>
                     </li>
                 </ul>
             </el-scrollbar>
@@ -47,18 +55,10 @@ export default {
     data() {
         return {
             localRastreabilidadeId: this.rastreabilidadeId,
-            localFiles: [...this.files], // Cria uma cópia da prop `files`
+            localFiles: [...this.files],
         };
     },
     methods: {
-        addFile(filename, link) {
-            if (filename) {
-                this.localFiles.push({ name: filename, url: link });
-                console.log(`Arquivo adicionado: ${filename}, arquivos:`, this.localFiles);
-            } else {
-                console.warn("O nome do arquivo não pode ser vazio.");
-            }
-        },
         clear() {
             this.localFiles = [];
         },
@@ -66,15 +66,15 @@ export default {
             this.localRastreabilidadeId = rastreabilidade_id;
             try {
                 this.clear();
-                const response = await axios.get(`${process.env.VUE_APP_API_BASE_URL}/files/rastreabilidade/${rastreabilidade_id}`);                
+                const response = await axios.get(`${process.env.VUE_APP_API_BASE_URL}/files/rastreabilidade/${rastreabilidade_id}`);
 
-                // Atualiza a lista local apenas com os arquivos correspondentes ao tipo atual
                 console.log(response);
                 this.localFiles = response.data
-                    .filter(file => file.type === this.type) // Filtra os arquivos pelo tipo
+                    .filter(file => file.type === this.type)
                     .map(file => ({
                         name: file.friendly_name,
                         url: `${process.env.VUE_APP_API_BASE_URL}/files/download/${rastreabilidade_id}/${file.type}/${file.filename}/${file.friendly_name}`,
+                        id: file.id,
                     }));
 
                 console.log("Arquivos carregados com sucesso:", this.localFiles);
@@ -106,20 +106,41 @@ export default {
 
                     console.log("Upload bem-sucedido:", response.data);
 
-                    // Adiciona o arquivo à lista local
                     const { friendly_name, filename } = response.data.file;
-                    this.addFile(friendly_name, `/storage/rastreabilidades/${this.localRastreabilidadeId}/${this.type}/${filename}`);
+                    this.localFiles.push({
+                        name: friendly_name,
+                        url: `${process.env.VUE_APP_API_BASE_URL}/files/download/${this.localRastreabilidadeId}/${this.type}/${filename}/${friendly_name}`,
+                        id: response.data.file.id,
+                    });
                 } catch (error) {
                     console.error("Erro no upload:", error);
                 }
             }
         },
-    },
-    watch: {
-        files: {
-            immediate: true,
-            handler(newFiles) {
-                this.localFiles = [...newFiles]; // Atualiza o estado local quando `files` muda
+        downloadFile(file) {
+            console.log("Download mockup para:", file.url);
+            // Mockup de download
+            window.open(file.url, "_blank");
+        },
+        async deleteFile(file) {
+            console.log("Excluir arquivo:", file);
+            if (confirm(`Deseja realmente excluir o arquivo "${file.name}"?`)) {
+                try {
+                    const response = await axios.delete(`${process.env.VUE_APP_API_BASE_URL}/files/${file.id}`);
+
+                    console.log("Arquivo excluído com sucesso:", response.data);
+                    this.localFiles = this.localFiles.filter(f => f.name !== file.name);
+                } catch (error) {
+                    console.error("Erro ao excluir o arquivo:", error);
+                }
+            }
+        },
+        watch: {
+            files: {
+                immediate: true,
+                handler(newFiles) {
+                    this.localFiles = [...newFiles];
+                },
             },
         },
     },
@@ -133,7 +154,7 @@ export default {
     background: #f9f9f9;
     border: 1px solid #ddd;
     border-radius: 8px;
-    height: 300px;
+    height: 400px;
     overflow: hidden;
     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
@@ -158,6 +179,9 @@ export default {
 }
 
 .file-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
     padding: 5px 0;
     border-bottom: 1px solid #eee;
 }
@@ -166,14 +190,34 @@ export default {
     border-bottom: none;
 }
 
-.file-item a {
-    text-decoration: none;
-    color: #007bff;
-    font-size: 14px;
+.file-item span {
+    flex: 1;
+    /* Toma o espaço disponível */
+    white-space: nowrap;
+    /* Impede que o texto quebre */
+    overflow: hidden;
+    /* Esconde o texto que ultrapassar o limite */
+    text-overflow: ellipsis;
+    /* Adiciona "..." ao texto muito longo */
 }
 
-.file-item a:hover {
-    text-decoration: underline;
+.file-actions {
+    display: flex;
+    gap: 10px;
+    flex-shrink: 0;
+    /* Impede que os botões sejam redimensionados */
+}
+
+.file-actions button {
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-size: 16px;
+    color: #007bff;
+}
+
+.file-actions button:hover {
+    color: #0056b3;
 }
 
 .file-manager-footer {
@@ -193,5 +237,9 @@ export default {
 
 .drop-zone:hover {
     background: #f0f0f0;
+}
+
+.button-red {
+    color: #dc3545;
 }
 </style>
