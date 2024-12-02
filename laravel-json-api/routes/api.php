@@ -21,6 +21,7 @@ use App\Http\Controllers\Api\V2\MeController;
 use LaravelJsonApi\Laravel\Facades\JsonApiRoute;
 use LaravelJsonApi\Laravel\Http\Controllers\JsonApiController;
 use App\Http\Controllers\CustonUserControler;
+use App\Http\Controllers\FileServerController;
 
 
 /*
@@ -65,4 +66,12 @@ Route::apiResource('v2/usuarios', CustonUserControler::class);
 Route::apiResource('v2/rastreabilidades_logs', RastreabilidadesLogController::class);
 
 Route::get('v2/rastreabilidade_history/{id}', [CustomRastreabilidadeController::class, 'getHistory']);
+
+Route::apiResource('v2/files', FileServerController::class);
+Route::get('v2/files/rastreabilidade/{rastreabilidade_id}', [FileServerController::class, 'getFilesByRastreabilidade']);
+Route::post('v2/files/upload', [FileServerController::class, 'upload']);
+Route::get('v2/files/download/{rastreabilidade_id}/{type}/{filename}/{frendly_name}', [FileServerController::class, 'downloadFile']);
+
+
+
 

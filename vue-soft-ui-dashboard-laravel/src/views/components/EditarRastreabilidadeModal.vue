@@ -1,5 +1,5 @@
 <template>
-    <el-dialog v-model="isVisible" :title="modalTitle" width="900px">
+    <el-dialog v-model="isVisible" :title="modalTitle" width="1100px">
         <el-form label-width="220px">
             <el-form-item label="Número de Série">
                 <el-input v-model="rastreabilidade.numero_serie" readonly></el-input>
@@ -40,7 +40,8 @@
                 <el-input v-model="rastreabilidade.n_fatura"></el-input>
             </el-form-item>
             <el-form-item label="Data de Envio">
-                <el-date-picker v-model="rastreabilidade.data_enviado" v-format-date="rastreabilidade.data_geracao"></el-date-picker>
+                <el-date-picker v-model="rastreabilidade.data_enviado"
+                    v-format-date="rastreabilidade.data_geracao"></el-date-picker>
             </el-form-item>
             <el-form-item label="Garantia (dias)">
                 <el-input v-model="rastreabilidade.garantia_dias"></el-input>
@@ -55,11 +56,15 @@
                 <el-input v-model="rastreabilidade.condicao_garantia"></el-input>
             </el-form-item>
         </el-form>
-        <template #footer>            
-            <el-button style="width: 100px;" @click="closeModal">Cancelar</el-button>
-            <el-button type="primary" style="width: 100px;" @click="saveChanges">Salvar</el-button>
-            <el-button type="primary" style="width: 100px;" @click="showHistory">Histórico</el-button>
-        </template>
+
+        <!-- Componentes de gerenciamento de arquivos -->
+        <div style="display: flex; gap: 20px; margin-top: 20px;">
+            <FileManager ref="projetoFileManager" :title="'Projeto'" :type="'projeto'" />
+            <FileManager ref="testesFileManager" :title="'Testes e Ensaios'" :type="'teste'" />
+            <FileManager ref="manutencaoFileManager" :title="'Manutenção'" :type="'manutencao'"/>
+            <FileManager ref="documentosFileManager" :title="'Documentos Gerais'" :type="'documentos'" />
+        </div>
+        <!-- Fim dos componentes -->
 
         <!-- Modal de busca de cliente -->
         <busca-cliente-modal v-model="isBuscaClienteModalVisible" @cliente-selecionado="selecionarCliente" />
@@ -67,12 +72,8 @@
         <!-- Modal de busca de produto -->
         <busca-produto-modal v-model="isBuscaProdutoModalVisible" @produto-selecionado="selecionarProduto" />
 
-        <HistoryModal 
-            :rastreabilidade_id="id" 
-            :is-visible="isHistoryModalVisible"
-            v-model="isHistoryModalVisible" 
-            @update:is-visible="isHistoryModalVisible = $event" 
-        />
+        <HistoryModal :rastreabilidade_id="id" :is-visible="isHistoryModalVisible" v-model="isHistoryModalVisible"
+            @update:is-visible="isHistoryModalVisible = $event" />
 
     </el-dialog>
 
@@ -84,8 +85,8 @@ import axios from "axios";
 import BuscaClienteModal from "./BuscaClienteModal.vue";
 import BuscaProdutoModal from "./BuscaProdutoModal.vue";
 import HistoryModal from './HistoryModal.vue';
+import FileManager from '../../components/FileManager.vue';
 import { mapActions, mapGetters } from 'vuex';
-
 
 export default {
     name: "EditarRastreabilidadeModal",
@@ -93,6 +94,7 @@ export default {
         BuscaClienteModal,
         BuscaProdutoModal,
         HistoryModal,
+        FileManager,
     },
     props: {
         modelValue: {
@@ -115,6 +117,14 @@ export default {
             isHistoryModalVisible: false,
         };
     },
+    setup() {      
+        return {
+            
+        };
+    },
+    mounted() {
+        console.log("Modal de edição de rastreabilidade montado");
+    },
     computed: {
         isVisible: {
             get() {
@@ -136,7 +146,7 @@ export default {
             immediate: true,
             handler(newId) {
                 if (newId) {
-                    this.fetchRastreabilidade(newId);
+                    this.fetchRastreabilidade(newId);                    
                 } else {
                     this.rastreabilidade = this.createEmptyItem();
                 }
@@ -153,6 +163,7 @@ export default {
                     this.fetchCliente(this.rastreabilidade.cliente_id);
                     this.fetchProduto(this.rastreabilidade.produto_id);
                     this.fetchResponsavelCriacao(this.rastreabilidade.responsavel_criacao);
+                    this.showFiles();
                 })
                 .catch((error) => {
                     console.error("Erro ao buscar rastreabilidade:", error);
@@ -287,6 +298,12 @@ export default {
 
             return [year, month, day].join('-');
         },
+        showFiles(){            
+            this.$refs.projetoFileManager.loadFiles(this.id);
+            this.$refs.testesFileManager.loadFiles(this.id);
+            this.$refs.manutencaoFileManager.loadFiles(this.id);
+            this.$refs.documentosFileManager.loadFiles(this.id);
+        }
     },
 };
 </script>
