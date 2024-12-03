@@ -63,9 +63,21 @@ class CustomProdutoController extends Controller
      */
     public function buscar(Request $request)
     {
-        $query = $request->input('query');
-        $clientes = Produto::where('produto', 'LIKE', "%{$query}%")->limit(20)->get();
-        return response()->json($clientes);
+        $query = Produto::query();
+
+        if ($request->filled('produto')) {
+            $query->where('produto', 'like', '%' . $request->produto . '%');
+        }
+
+        if ($request->filled('ncm')) {
+            $query->where('ncm', 'like', '%' . $request->ncm . '%');
+        }
+
+        if ($request->filled('net')) {
+            $query->where('net', 'like', '%' . $request->net . '%');
+        }
+
+        return response()->json($query->get());
     }
 
 }
