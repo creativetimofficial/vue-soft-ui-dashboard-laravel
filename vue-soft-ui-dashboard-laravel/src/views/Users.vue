@@ -1,6 +1,6 @@
 <template>
   <div class="py-4 container-fluid">
-    <div class="form-group">      
+    <div class="form-group">
     </div>
     <div class="row">
       <div class="col-12">
@@ -26,7 +26,7 @@
                 <thead class="thead-light">
                   <tr>
                     <th>Nome</th>
-                    <th>Email</th>                    
+                    <th>Email</th>
                     <th>Ações</th>
                   </tr>
                 </thead>
@@ -35,20 +35,12 @@
                     <td>{{ user.name }}</td>
                     <td>{{ user.email }}</td>
                     <td>
-                      <a
-                        class="actionButton cursor-pointer me-3"
-                        data-bs-toggle="tooltip"
-                        title="Editar Usuário"
-                        @click="editUser(user.id)"
-                      >
+                      <a class="actionButton cursor-pointer me-3" data-bs-toggle="tooltip" title="Editar Usuário"
+                        @click="editUser(user.id)">
                         <i class="fas fa-user-edit text-secondary"></i>
                       </a>
-                      <a
-                        class="actionButton deleteButton cursor-pointer"
-                        data-bs-toggle="tooltip"
-                        title="Excluir Usuário"
-                        @click="deleteUser(user.id)"
-                      >
+                      <a class="actionButton deleteButton cursor-pointer" data-bs-toggle="tooltip"
+                        title="Excluir Usuário" @click="deleteUser(user.id)">
                         <i class="fas fa-trash text-secondary"></i>
                       </a>
                     </td>
@@ -57,10 +49,8 @@
               </table>
             </div>
           </div>
-          <div
-            class="d-flex justify-content-center justify-content-sm-between flex-wrap"
-            style="padding: 24px 24px 0px"
-          >
+          <div class="d-flex justify-content-center justify-content-sm-between flex-wrap"
+            style="padding: 24px 24px 0px">
             <div>
               <p>Mostrando {{ paginatedUsers.length }} de {{ users.length }} usuários</p>
             </div>
@@ -72,17 +62,8 @@
                   </span>
                 </a>
               </li>
-              <li
-                v-for="page in totalPages"
-                :key="page"
-                class="page-item"
-                :class="{ active: currentPage === page }"
-              >
-                <a
-                  class="page-link"
-                  style="color: white"
-                  @click="setPage(page)"
-                >
+              <li v-for="page in totalPages" :key="page" class="page-item" :class="{ active: currentPage === page }">
+                <a class="page-link" style="color: white" @click="setPage(page)">
                   {{ page }}
                 </a>
               </li>
@@ -130,15 +111,26 @@ export default {
   },
   methods: {
     fetchUsers() {
-      axios
-        .get(API_URL + "users")
-        .then((response) => {
-          this.users = response.data;
-        })
-        .catch((error) => {
-          console.error("Erro ao buscar usuários:", error);
-        });
-    },
+      const token = JSON.parse(localStorage.getItem("userF"));
+  
+  
+
+    // Faz a requisição usando as configurações diretamente no axios.get
+    axios
+      .get(`${API_URL}users`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      })
+      .then((response) => {
+        this.users = response.data;
+        console.log("Usuários carregados com sucesso:", this.users);
+      })
+      .catch((error) => {
+        console.error("Erro ao buscar usuários:", error.response?.data || error.message);
+      });
+},
+
     addUser() {
       // Lógica para adicionar um novo usuário
     },
@@ -166,4 +158,3 @@ export default {
   },
 };
 </script>
-

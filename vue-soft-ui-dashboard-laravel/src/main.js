@@ -33,6 +33,24 @@ import 'element-plus/dist/index.css'
 
 import formatDate from './directives/formatDate';
 
+import axios from "axios";
+
+// Configuração base do Axios
+axios.defaults.withCredentials = true;
+axios.defaults.baseURL = process.env.VUE_APP_API_BASE_URL;
+
+// Interceptor para obter o CSRF Cookie antes de requisições
+axios.interceptors.request.use(async (config) => {
+    // Verifica se o cookie CSRF já existe
+    const xsrfCookie = document.cookie.split("; ").find((row) => row.startsWith("XSRF-TOKEN"));
+    if (!xsrfCookie) {
+        await axios.get('/sanctum/csrf-cookie'); // Chama a rota de CSRF
+    }
+    return config;
+});
+
+export default axios;
+
 library.add(faEdit, faTrash);
 
 const appInstance = createApp(App);
