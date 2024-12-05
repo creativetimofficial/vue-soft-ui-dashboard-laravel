@@ -21,13 +21,7 @@
                   <h3 class="font-weight-bolder text-success text-gradient text-center">
                     Welcome back
                   </h3>
-                  <br />
-                  <div class="text-center">
-                    <p class="mb-1">You can log in with 1 user types:</p>
-                    <p class="mb-1" style="font-size: 14px">
-                      Username <b>admin@jsonapi.com</b> Password <b>secret</b>
-                    </p>
-                  </div>
+                  <br />                  
                 </div>
                 <div class="card-body pb-3">
                   <Form
