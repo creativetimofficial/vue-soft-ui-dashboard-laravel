@@ -1,5 +1,5 @@
 <template>
-    <el-dialog v-model="isVisible" :title="modalTitle" width="1100px">
+    <el-dialog v-model="isVisible" :title="modalTitle" width="1000px">
         <el-form label-width="220px">
             <el-form-item label="Número de Série">
                 <el-input v-model="rastreabilidade.numero_serie" readonly></el-input>
@@ -65,6 +65,12 @@
             <FileManager ref="documentosFileManager" :title="'Documentos Gerais'" :type="'documentos'" />
         </div>
         <!-- Fim dos componentes -->
+
+        <template #footer>            
+            <el-button style="width: 100px;" @click="closeModal">Cancelar</el-button>
+            <el-button type="primary" style="width: 100px;" @click="saveChanges">Salvar</el-button>
+            <el-button type="primary" style="width: 100px;" @click="showHistory">Histórico</el-button>
+        </template>
 
         <!-- Modal de busca de cliente -->
         <busca-cliente-modal v-model="isBuscaClienteModalVisible" @cliente-selecionado="selecionarCliente" />
@@ -135,7 +141,7 @@ export default {
             },
         },
         modalTitle() {
-            return this.id ? "Editar Rastreabilidade" : "Nova Rastreabilidade";
+            return this.id ? `Rastreabilidade ${this.rastreabilidade.numero_serie}` : "Nova Rastreabilidade";
         },
         ...mapGetters({
             profile: 'profile/profile'
