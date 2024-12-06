@@ -1,5 +1,5 @@
 <template>
-    <el-dialog v-model="isVisible" :title="modalTitle" width="1000px">
+    <el-dialog v-model="isVisible" :title="modalTitle" width="1000px" id="rastreabilidade_details">
         <el-form label-width="220px">
             <el-form-item label="Número de Série">
                 <el-input v-model="rastreabilidade.numero_serie" readonly></el-input>
@@ -329,6 +329,7 @@ export default {
             return userPermissions.includes(permission);
         },
         confirmDelete() {
+            let parentZIndex = Number(document.querySelector('.el-overlay').style.zIndex);
             Swal.fire({
                 title: 'Você tem certeza?',
                 text: "Você não poderá reverter isso!",
@@ -337,7 +338,11 @@ export default {
                 confirmButtonColor: '#3085d6',
                 cancelButtonColor: '#d33',
                 confirmButtonText: 'Sim, excluir!',
-                cancelButtonText: 'Cancelar',
+                cancelButtonText: 'Cancelar',                
+                didOpen: () => {
+                    // Força o SweetAlert2 para frente após a inicialização
+                    document.querySelector('.swal2-container').style.zIndex = parentZIndex+1;
+                }
             }).then((result) => {
                 if (result.isConfirmed) {
                     this.deleteRastreabilidade();
@@ -367,7 +372,5 @@ export default {
 </script>
 
 <style scoped>
-.swal2-container {
-  z-index: 1000000 !important;
-}
+
 </style>
