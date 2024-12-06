@@ -61,16 +61,17 @@
         <div style="display: flex; gap: 20px; margin-top: 20px;">
             <FileManager ref="projetoFileManager" :title="'Projeto'" :type="'projeto'" />
             <FileManager ref="testesFileManager" :title="'Testes e Ensaios'" :type="'teste'" />
-            <FileManager ref="manutencaoFileManager" :title="'Manutenção'" :type="'manutencao'"/>
+            <FileManager ref="manutencaoFileManager" :title="'Manutenção'" :type="'manutencao'" />
             <FileManager ref="documentosFileManager" :title="'Documentos Gerais'" :type="'documentos'" />
         </div>
         <!-- Fim dos componentes -->
 
-        <template #footer>            
-            <el-button style="width: 100px;" @click="closeModal">Cancelar</el-button>
-            <el-button type="primary" style="width: 100px;" @click="saveChanges">Salvar</el-button>
+        <template #footer>
             <el-button type="primary" style="width: 100px;" @click="showHistory">Histórico</el-button>
-            <el-button type="danger" style="width: 100px;" @click="deleteRastreabilidade">Excluir</el-button>
+            <el-button v-if="userHasEditPermission" type="primary" style="width: 100px;"
+                @click="saveChanges">Salvar</el-button>
+            <el-button v-if="userHasDeletePermission" type="danger" style="width: 100px;"
+                @click="confirmDelete">Excluir</el-button>
         </template>
 
         <!-- Modal de busca de cliente -->
@@ -93,6 +94,8 @@ import BuscaClienteModal from "./BuscaClienteModal.vue";
 import BuscaProdutoModal from "./BuscaProdutoModal.vue";
 import HistoryModal from './HistoryModal.vue';
 import FileManager from '../../components/FileManager.vue';
+import showSwal from "/src/mixins/showSwal.js";
+import Swal from 'sweetalert2';
 import { mapActions, mapGetters } from 'vuex';
 
 export default {
@@ -122,15 +125,18 @@ export default {
             isBuscaProdutoModalVisible: false,
             responsavel_criacao: "",
             isHistoryModalVisible: false,
+            userHasDeletePermission: true,
+            userHasEditPermission: true,
         };
     },
-    setup() {      
+    setup() {
         return {
-            
+
         };
     },
     mounted() {
         console.log("Modal de edição de rastreabilidade montado");
+        this.checkUserPermissions();
     },
     computed: {
         isVisible: {
@@ -153,7 +159,7 @@ export default {
             immediate: true,
             handler(newId) {
                 if (newId) {
-                    this.fetchRastreabilidade(newId);                    
+                    this.fetchRastreabilidade(newId);
                 } else {
                     this.rastreabilidade = this.createEmptyItem();
                 }
@@ -163,6 +169,7 @@ export default {
     methods: {
         ...mapActions('profile', ['getProfile']),
         fetchRastreabilidade(id) {
+            console.log("Profile: ", this.profile);
             secure_api
                 .get(`rastreabilidades/${id}`)
                 .then((response) => {
@@ -209,7 +216,7 @@ export default {
                 axios
                     .get(`${process.env.VUE_APP_API_BASE_URL}/usuarios/${id}`)
                     .then((response) => {
-                        console.log(response.data.name);
+                        console.log(`Usuário ${id}:`, response.data.name);
                         this.responsavel_criacao = response.data.name;
                     })
                     .catch((error) => {
@@ -273,6 +280,7 @@ export default {
             console.log("showHistory, id: ", this.id);
             this.isHistoryModalVisible = true;
             HistoryModal.methods.fetchHistory(this.rastreabilidade.id);
+
         },
         closeModal() {
             this.isVisible = false;
@@ -305,30 +313,61 @@ export default {
 
             return [year, month, day].join('-');
         },
-        showFiles(){            
+        showFiles() {
             this.$refs.projetoFileManager.loadFiles(this.id);
             this.$refs.testesFileManager.loadFiles(this.id);
             this.$refs.manutencaoFileManager.loadFiles(this.id);
             this.$refs.documentosFileManager.loadFiles(this.id);
         },
-        deleteRastreabilidade() {
-            if (confirm("Você tem certeza que deseja excluir este registro?\n ⚠️ Esta ação não pode ser desfeita. ⚠️")) {
-                secure_api
+        checkUserPermissions() {
+            // Lógica para verificar se o usuário tem permissão para editar
+            this.userHasEditPermission = this.checkPermission('edit_rastreabilidade');
+        },
+        checkPermission(permission) {
+            // Lógica para verificar a permissão do usuário
+            const userPermissions = ['view_rastreabilidade', 'edit_rastreabilidade']; // Permissões do usuário
+            return userPermissions.includes(permission);
+        },
+        confirmDelete() {
+            Swal.fire({
+                title: 'Você tem certeza?',
+                text: "Você não poderá reverter isso!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#3085d6',
+                cancelButtonColor: '#d33',
+                confirmButtonText: 'Sim, excluir!',
+                cancelButtonText: 'Cancelar',
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    this.deleteRastreabilidade();
+                }
+            });
+        },
+        deleteRastreabilidade() {            
+            secure_api
                 .delete(`/rastreabilidades/${this.id}`)
                 .then(() => {
                     this.$emit("deleted");
                     this.closeModal();
-                    alert("Registro excluído com sucesso.");
+                    showSwal.methods.showSwal({
+                        type: "success",
+                        message: "Registro excluído com sucesso.",
+                    });
                 })
                 .catch((error) => {
-                    alert("❌ Erro ao excluir registro de rastreabilidade:\n", error);
+                    showSwal.methods.showSwal({
+                        type: "error",
+                        message: `Erro ao excluir registro de rastreabilidade:\n ${error}`,
+                    });
                 });
-            }
         },
     },
 };
 </script>
 
 <style scoped>
-/* Personalize estilos se necessário */
+.swal2-container {
+  z-index: 1000000 !important;
+}
 </style>
