@@ -70,6 +70,7 @@
             <el-button style="width: 100px;" @click="closeModal">Cancelar</el-button>
             <el-button type="primary" style="width: 100px;" @click="saveChanges">Salvar</el-button>
             <el-button type="primary" style="width: 100px;" @click="showHistory">Histórico</el-button>
+            <el-button type="danger" style="width: 100px;" @click="deleteRastreabilidade">Excluir</el-button>
         </template>
 
         <!-- Modal de busca de cliente -->
@@ -309,7 +310,21 @@ export default {
             this.$refs.testesFileManager.loadFiles(this.id);
             this.$refs.manutencaoFileManager.loadFiles(this.id);
             this.$refs.documentosFileManager.loadFiles(this.id);
-        }
+        },
+        deleteRastreabilidade() {
+            if (confirm("Você tem certeza que deseja excluir este registro?\n ⚠️ Esta ação não pode ser desfeita. ⚠️")) {
+                secure_api
+                .delete(`/rastreabilidades/${this.id}`)
+                .then(() => {
+                    this.$emit("deleted");
+                    this.closeModal();
+                    alert("Registro excluído com sucesso.");
+                })
+                .catch((error) => {
+                    alert("❌ Erro ao excluir registro de rastreabilidade:\n", error);
+                });
+            }
+        },
     },
 };
 </script>

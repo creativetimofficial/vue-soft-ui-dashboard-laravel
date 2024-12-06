@@ -22,24 +22,13 @@
           <!-- Corpo do Card -->
           <div class="px-4 pb-4 card-body">
             <vue-good-table
-:columns="columns" :rows="rastreabilidades" :search-options="{ enabled: true }"
-              :pagination-options="{ enabled: true, perPageDropdown: [10, 25, 50, 100] }">
-              <template #table-row="props">
-                <span v-if="props.column.field === 'actions'">
-                  <tippy content="Editar">
-                    <font-awesome-icon
-icon="edit" class="text-primary cursor-pointer"
-                      @click="openEditModal(props.row.id)" />
-                  </tippy>
-
-                  <tippy content="Excluir">
-                    <font-awesome-icon
-icon="trash" class="text-danger cursor-pointer ms-3"
-                      @click="deleteRastreabilidade(props.row.id)" />
-                  </tippy>
-                </span>
-                <span v-else>{{ props.formattedRow[props.column.field] }}</span>
-              </template>
+              :columns="columns" 
+              :rows="rastreabilidades" 
+              v-on:row-click="handleRowClick"
+              :search-options="{ enabled: true }"
+              :pagination-options="{ enabled: true, perPageDropdown: [10, 25, 50, 100] }"
+              >
+              
             </vue-good-table>
           </div>
         </div>
@@ -51,6 +40,7 @@ icon="trash" class="text-danger cursor-pointer ms-3"
       :id="editingId"
       v-model="isModalVisible"
       @saved="fetchRastreabilidades"
+      @deleted="handleDeleted"
     />
   </div>
 </template>
@@ -80,7 +70,7 @@ export default {
         { label: "OF", field: "codigo_oferta", sortable: true },
         { label: "Data de Envio", field: "data_enviado", sortable: true },        
         { label: "Status da Garantia", field: "status_garantia", sortable: true },
-        { label: "Ações", field: "actions" },
+
       ],
     };
   },
@@ -88,6 +78,12 @@ export default {
     this.fetchRastreabilidades();
   },
   methods: {
+    handleRowClick(params) {
+      this.openEditModal(params.row.id);
+    },
+    handleDeleted() {
+      this.fetchRastreabilidades();
+    },
     fetchRastreabilidades() {
       axios
         .get(`${process.env.VUE_APP_API_BASE_URL}/rastreabilidade_friendly`)
