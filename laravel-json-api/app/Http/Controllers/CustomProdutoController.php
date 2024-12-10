@@ -61,6 +61,7 @@ class CustomProdutoController extends Controller
      *     )
      * )
      */
+
     public function buscar(Request $request)
     {
         $query = Produto::query();
@@ -69,15 +70,32 @@ class CustomProdutoController extends Controller
             $query->where('produto', 'like', '%' . $request->produto . '%');
         }
 
-        if ($request->filled('ncm')) {
-            $query->where('ncm', 'like', '%' . $request->ncm . '%');
+        if ($request->filled('ref_sistema')) {
+            $query->where('ref_sistema', 'like', '%' . $request->ref_sistema . '%');
         }
 
-        if ($request->filled('net')) {
-            $query->where('net', 'like', '%' . $request->net . '%');
+        if ($request->filled('codigo')) {
+            $query->where('id', 'like', '%' . $request->codigo . '%');
         }
 
-        return response()->json($query->get());
+        // Clone the query to get the total count without the limit
+        $totalQuery = clone $query;
+        $totalCount = $totalQuery->count();
+
+        if ($request->filled('number_of_registers')) {
+            $query->limit($request->number_of_registers);
+        }
+        
+        if ($request->filled('first_register')) {
+            $query->offset($request->first_register);
+        }
+
+        $registers = $query->get();
+
+        return response()->json([
+            'registers' => $registers,
+            'count' => $totalCount
+        ]);
     }
 
 }

@@ -1,29 +1,41 @@
 <template>
-  <el-dialog v-model="isVisible" title="Buscar Produto" width="600px">
+  <el-dialog v-model="isVisible" title="Buscar Produto" width="700px">
     <el-form label-width="200px">
       <el-form-item label="Filtros">
+        <el-input
+          v-model="searchTerm.codigo"
+          placeholder="Código do Produto"
+          style="margin-bottom: 10px;"
+        ></el-input>    
         <el-input
           v-model="searchTerm.produto"
           placeholder="Nome do Produto"
           style="margin-bottom: 10px;"
         ></el-input>
         <el-input
-          v-model="searchTerm.ncm"
-          placeholder="Código NCM"
+          v-model="searchTerm.ref_sistema"
+          placeholder="Referência do sistema"
           style="margin-bottom: 10px;"
-        ></el-input>
-        <el-input
-          v-model="searchTerm.net"
-          placeholder="Net"
-          style="margin-bottom: 10px;"
-        ></el-input>
+        ></el-input>  
         <el-button type="primary" @click="buscarProduto">Buscar</el-button>
+        <el-button @click="limparFiltros">Limpar</el-button>
+      </el-form-item>
+      <el-form-item>
+        <div v-if="produtos.length > 0">
+          Encontrados {{ total_register_found }} registros, mostrando registros de {{ first_register }} a {{ first_register + produtos.length }}.
+                    <el-pagination
+                      background
+                      layout="prev, pager, next"
+                      :total="total_register_found"
+                      :page-size="20"
+                      @current-change="handlePageChange"
+                    ></el-pagination>
+        </div>
       </el-form-item>
       <el-table :data="produtos" style="width: 100%">
-        <el-table-column prop="id" label="ID" width="50" v-if="false"></el-table-column>
+        <el-table-column prop="id" label="Código" width="100"></el-table-column>
         <el-table-column prop="produto" label="Nome"></el-table-column>
-        <el-table-column prop="net" label="Número NET"></el-table-column>
-        <el-table-column prop="ncm" label="Código NCM"></el-table-column>
+        <el-table-column prop="ref_sistema" label="Referência do Sistema"></el-table-column>
         <el-table-column label="Ações" width="120">
           <template #default="scope">
             <el-button
@@ -46,6 +58,8 @@
 <script>
 import axios from "axios";
 
+const PAGE_LEN = 20;
+
 export default {
   name: "BuscaProdutoModal",
   props: {
@@ -62,6 +76,9 @@ export default {
         net: "",
       },
       produtos: [],
+      page_len: PAGE_LEN,
+      total_register_found: 0,
+      first_register: 1,
     };
   },
   computed: {
@@ -82,13 +99,16 @@ export default {
           {
             params: {
               produto: this.searchTerm.produto,
-              ncm: this.searchTerm.ncm,
-              net: this.searchTerm.net,
+              ref_sistema: this.searchTerm.ref_sistema,
+              codigo: this.searchTerm.codigo,
+              number_of_registers: this.page_len,
+              first_register: this.first_register,
             },
           }
         );
-        this.produtos = response.data;
-        console.log("Produtos encontrados:", this.produtos);
+        this.produtos = response.data.registers;
+        this.total_register_found = response.data.count;       
+        console.log(`Encontrados ${this.total_register_found} produtos encontrados:`, this.produtos);
       } catch (error) {
         console.error("Erro ao buscar produtos:", error);
       }
@@ -99,8 +119,18 @@ export default {
     },
     closeModal() {
       this.isVisible = false;
-      this.searchTerm = { produto: "", ncm: "", net: "" };
+      this.searchTerm = { codigo: "", produto: "", ref_sistema: "", number_of_registers: 20 };  
       this.produtos = [];
+    },
+    handlePageChange(page) {
+      this.first_register = (page - 1) * 20 + 1;
+      this.buscarProduto();
+    },
+    limparFiltros() {
+      this.searchTerm = { codigo: "", produto: "", ref_sistema: "", number_of_registers: 20 };
+      this.produtos = [];
+      this.total_register_found = 0;
+      this.first_register = 1;
     },
   },
 };

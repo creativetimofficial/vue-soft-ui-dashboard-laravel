@@ -263,8 +263,8 @@ export default {
                 expira_garantia: this.formatDate(this.rastreabilidade.expira_garantia)
             };
             const request = this.id
-                ? axios.put(`${process.env.VUE_APP_API_BASE_URL}/rastreabilidades/${this.id}`, formattedData)
-                : axios.post(`${process.env.VUE_APP_API_BASE_URL}/rastreabilidades`, formattedData);
+                ? secure_api.put(`${process.env.VUE_APP_API_BASE_URL}/rastreabilidades/${this.id}`, formattedData)
+                : secure_api.post(`${process.env.VUE_APP_API_BASE_URL}/rastreabilidades`, formattedData);
 
 
             request

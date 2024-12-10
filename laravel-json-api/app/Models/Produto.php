@@ -11,7 +11,7 @@ class Produto extends Model
 
     protected $table = 'produtos';
 
-    protected $fillable = ['id', 'ref_sistema', 'ncm', 'produto', 'net', 'created_at', 'updated_at'];
+    protected $fillable = ['id', 'ref_sistema', 'produto', 'created_at', 'updated_at'];
 public $timestamps = true;
 protected $primaryKey = 'id';
 
