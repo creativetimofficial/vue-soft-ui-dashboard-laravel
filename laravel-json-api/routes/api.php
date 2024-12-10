@@ -1,5 +1,5 @@
 <?php
-
+use App\Http\Controllers\RastreabilidadesDraftController;
 use App\Http\Controllers\RastreabilidadesLogController;
 use App\Http\Controllers\ClienteController;
 use App\Http\Controllers\ProdutoController;
@@ -72,7 +72,4 @@ Route::get('v2/files/rastreabilidade/{rastreabilidade_id}', [FileServerControlle
 Route::post('v2/files/upload', [FileServerController::class, 'upload'])->middleware('auth:api');
 Route::get('v2/files/download/{rastreabilidade_id}/{type}/{filename}/{frendly_name}', [FileServerController::class, 'downloadFile']);
 
-
-
-
-
+Route::apiResource('v2/rastreabilidades_drafts', RastreabilidadesDraftController::class);

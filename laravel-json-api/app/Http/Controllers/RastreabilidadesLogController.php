@@ -30,13 +30,13 @@ class RastreabilidadesLogController extends Controller
      *         @OA\JsonContent(
      *             type="object",
      *             properties={
-     *                 @OA\Property(property="id", type="integer", , example=1),
-                        @OA\Property(property="rastreabilidade_id", type="integer", description="ID do registro alterado", example=1),
-                        @OA\Property(property="campo", type="string", description="Nome do campo alterado", example="example"),
-                        @OA\Property(property="valor_anterior", type="string", description="Valor antes da modificação", example="example"),
-                        @OA\Property(property="valor_novo", type="string", description="Valor após a modificação", example="example"),
-                        @OA\Property(property="modificado_por", type="integer", description="ID do usuário que fez a alteração", example=1),
-                        @OA\Property(property="modificado_em", type="string", description="Data e hora da modificação", example="2022-01-01 00:00:00")
+     *                 @OA\Property(property="id", type="integer", example=1),
+     *                 @OA\Property(property="rastreabilidade_id", type="integer", description="ID do registro alterado", example=1),
+     *                 @OA\Property(property="campo", type="string", description="Nome do campo alterado", example="example"),
+     *                 @OA\Property(property="valor_anterior", type="string", description="Valor antes da modificação", example="example"),
+     *                 @OA\Property(property="valor_novo", type="string", description="Valor após a modificação", example="example"),
+     *                 @OA\Property(property="modificado_por", type="integer", description="ID do usuário que fez a alteração", example=1),
+     *                 @OA\Property(property="modificado_em", type="string", description="Data e hora da modificação", example="2022-01-01 00:00:00")
      *             }
      *         )
      *     ),
@@ -85,13 +85,13 @@ class RastreabilidadesLogController extends Controller
      *         @OA\JsonContent(
      *             type="object",
      *             properties={
-     *                 @OA\Property(property="id", type="integer", , example=1),
-                        @OA\Property(property="rastreabilidade_id", type="integer", description="ID do registro alterado", example=1),
-                        @OA\Property(property="campo", type="string", description="Nome do campo alterado", example="example"),
-                        @OA\Property(property="valor_anterior", type="string", description="Valor antes da modificação", example="example"),
-                        @OA\Property(property="valor_novo", type="string", description="Valor após a modificação", example="example"),
-                        @OA\Property(property="modificado_por", type="integer", description="ID do usuário que fez a alteração", example=1),
-                        @OA\Property(property="modificado_em", type="string", description="Data e hora da modificação", example="2022-01-01 00:00:00")
+     *                 @OA\Property(property="id", type="integer", example=1),
+     *                 @OA\Property(property="rastreabilidade_id", type="integer", description="ID do registro alterado", example=1),
+     *                 @OA\Property(property="campo", type="string", description="Nome do campo alterado", example="example"),
+     *                 @OA\Property(property="valor_anterior", type="string", description="Valor antes da modificação", example="example"),
+     *                 @OA\Property(property="valor_novo", type="string", description="Valor após a modificação", example="example"),
+     *                 @OA\Property(property="modificado_por", type="integer", description="ID do usuário que fez a alteração", example=1),
+     *                 @OA\Property(property="modificado_em", type="string", description="Data e hora da modificação", example="2022-01-01 00:00:00")
      *             }
      *         )
      *     ),
