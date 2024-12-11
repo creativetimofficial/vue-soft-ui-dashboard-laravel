@@ -271,9 +271,17 @@ export default {
                 .then(() => {
                     this.$emit("saved");
                     this.closeModal();
+                    showSwal.methods.showSwal({
+                        type: "success",
+                        message: "Alterações salvas com sucesso.",
+                    });
                 })
                 .catch((error) => {
                     console.error("Erro ao salvar alterações:", error);
+                    showSwal.methods.showSwal({
+                        type: "error",
+                        message: `Erro ao salvar alterações:\n ${error.response.data.message}`,                        
+                    });
                 });
         },
         showHistory() {

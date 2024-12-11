@@ -51,25 +51,25 @@ JsonApiRoute::server('v2')->prefix('v2')->resources(function (ResourceRegistrar 
 });
 
 Route::apiResource('v2/clientes', ClienteController::class);
-Route::apiResource('v2/rastreabilidades', RastreabilidadeController::class)->middleware('auth:api');
+Route::apiResource('v2/rastreabilidades', RastreabilidadeController::class)->middleware('validate.rastreabilidade');
+Route::apiResource('v2/rastreabilidades_drafts', RastreabilidadesDraftController::class)->middleware('auth:api');
+Route::apiResource('v2/produtos', ProdutoController::class);
+Route::apiResource('v2/usuarios', CustonUserControler::class);
+Route::apiResource('v2/rastreabilidades_logs', RastreabilidadesLogController::class);
+Route::apiResource('v2/files', FileServerController::class)->middleware('auth:api');
 
 Route::get('v2/rastreabilidade_friendly', [RastreabilidaeFriendlyController::class, 'index']);
 
-Route::apiResource('v2/produtos', ProdutoController::class);
-
-Route::apiResource('v2/clientes', ClienteController::class);
-
 Route::get('v2/busca/cliente', [CustomClienteController::class, 'buscar']);
 Route::get('v2/busca/produto', [CustomProdutoController::class, 'buscar']);
-Route::apiResource('v2/usuarios', CustonUserControler::class);
-
-Route::apiResource('v2/rastreabilidades_logs', RastreabilidadesLogController::class);
 
 Route::get('v2/rastreabilidade_history/{id}', [CustomRastreabilidadeController::class, 'getHistory']);
 
-Route::apiResource('v2/files', FileServerController::class)->middleware('auth:api');
 Route::get('v2/files/rastreabilidade/{rastreabilidade_id}', [FileServerController::class, 'getFilesByRastreabilidade']);
 Route::post('v2/files/upload', [FileServerController::class, 'upload'])->middleware('auth:api');
 Route::get('v2/files/download/{rastreabilidade_id}/{type}/{filename}/{frendly_name}', [FileServerController::class, 'downloadFile']);
 
-Route::apiResource('v2/rastreabilidades_drafts', RastreabilidadesDraftController::class)->middleware('auth:api');
+
+Route::get('v2/test', function () {
+    return 'Middleware funcionando!';
+})->middleware('validate.rastreabilidade');
