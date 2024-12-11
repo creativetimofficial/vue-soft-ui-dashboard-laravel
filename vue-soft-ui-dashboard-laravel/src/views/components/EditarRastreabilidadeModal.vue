@@ -67,7 +67,7 @@
         <!-- Fim dos componentes -->
 
         <template #footer>
-            <el-button @click="load_daft" type="primary" style="width: 140px;">Carregar Rascunho</el-button>
+            <el-button @click="load_daft" type="primary" style="width: 140px;" v-if="userHasCreatePermission&&(!this.id)">Carregar Rascunho</el-button>
             <el-button type="primary" style="width: 140px;" @click="showHistory">Histórico</el-button>
             <el-button v-if="userHasEditPermission" type="primary" style="width: 140px;"
                 @click="saveChanges">Salvar</el-button>
@@ -133,6 +133,7 @@ export default {
             isHistoryModalVisible: false,
             userHasDeletePermission: false,
             userHasEditPermission: false,
+            userHasCreatePermission: false,
             isDraftsModalVisible: false,
         };
     },
@@ -376,8 +377,10 @@ export default {
         checkUserPermissions() {            
             this.userHasEditPermission = this.checkPermission('edit_rastreabilidade');
             this.userHasDeletePermission = this.checkPermission('delete_rastreabilidade');
+            this.userHasCreatePermission = this.checkPermission('create_rastreabilidade');
             this.userHasEditPermission |= this.checkPermission('root');
             this.userHasDeletePermission |= this.checkPermission('root');
+            this.userHasCreatePermission |= this.checkPermission('root');
         },
         checkPermission(permission) {           
             const userPermissions = this.profile.permissions;
