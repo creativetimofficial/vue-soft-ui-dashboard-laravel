@@ -11,7 +11,7 @@
               </div>
               <div class="my-auto mt-4 ms-auto mt-lg-0">
                 <div class="my-auto ms-auto">
-                  <a class="mb-0 btn bg-gradient-success btn-sm" @click="openAddModal">
+                  <a class="mb-0 btn bg-gradient-success btn-sm" @click="openAddModal" v-if="create_permission">
                     +&nbsp; Novo Registro
                   </a>
                 </div>
@@ -53,6 +53,7 @@ import axios from "axios";
 import { VueGoodTable } from "vue-good-table-next";
 import "vue-good-table-next/dist/vue-good-table-next.css";
 import EditarRastreabilidadeModal from "./components/EditarRastreabilidadeModal.vue";
+import { mapActions, mapGetters } from 'vuex';
 
 export default {
   name: "Rastreabilidade",
@@ -62,6 +63,7 @@ export default {
   },
   data() {
     return {
+      create_permission: false,
       rastreabilidades: [],
       isModalVisible: false,
       editingId: null,
@@ -76,10 +78,20 @@ export default {
       ]
     };
   },
+  computed: {
+    ...mapGetters({
+            profile: 'profile/profile'
+        }),
+  },
   mounted() {
-    this.fetchRastreabilidades();
+    this.getProfile().then(() => {
+      console.log(this.profile);
+      this.create_permission = this.profile.permissions.includes('create_rastreabilidade');
+    });
+    this.fetchRastreabilidades();    
   },
   methods: {
+    ...mapActions('profile', ['getProfile']),
     handleRowClick(params) {
       this.openEditModal(params.row.id);
     },
