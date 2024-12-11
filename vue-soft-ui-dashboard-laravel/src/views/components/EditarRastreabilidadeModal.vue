@@ -70,7 +70,7 @@
             <el-button type="primary" style="width: 100px;" @click="showHistory">Histórico</el-button>
             <el-button v-if="userHasEditPermission" type="primary" style="width: 100px;"
                 @click="saveChanges">Salvar</el-button>
-            <el-button v-if="userHasDeletePermission" type="danger" style="width: 100px;"
+            <el-button v-if="userHasDeletePermission&&this.id" type="danger" style="width: 100px;"
                 @click="confirmDelete">Excluir</el-button>
         </template>
 
