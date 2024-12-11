@@ -45,7 +45,7 @@ class RastreabilidadePolicy
         if ($user->hasPermission('root'))
         return true;
 
-    return $user->hasPermission('edit_rastreabilidade');
+        return $user->hasPermission('edit_rastreabilidade');
     }
 
     /**

@@ -263,9 +263,11 @@ export default {
                 expira_garantia: this.formatDate(this.rastreabilidade.expira_garantia)
             };
             const request = this.id
-                ? secure_api.put(`${process.env.VUE_APP_API_BASE_URL}/rastreabilidades/${this.id}`, formattedData)
-                : secure_api.post(`${process.env.VUE_APP_API_BASE_URL}/rastreabilidades`, formattedData);
-
+                ? secure_api.put(`rastreabilidades/${this.id}`, formattedData)
+                : secure_api.post('rastreabilidades', formattedData);
+            
+            this.isNew = !this.id;
+            this.formattedData = formattedData;
 
             request
                 .then(() => {
@@ -278,10 +280,40 @@ export default {
                 })
                 .catch((error) => {
                     console.error("Erro ao salvar alterações:", error);
-                    showSwal.methods.showSwal({
-                        type: "error",
-                        message: `Erro ao salvar alterações:\n ${error.response.data.message}`,                        
-                    });
+                    if (this.isNew) {
+                        let parentZIndex = Number(document.querySelector('.el-overlay').style.zIndex);
+                        Swal.fire({
+                            title: 'Dados incompletos',
+                            html: 'Alguns campos obrigatórios não foram preenchidos:<br>' + 
+                                  Object.entries(error.response.data.errors).map(([, value]) => `${value}`).join('<br>') + 
+                                  '<br><br><h5>Deseja salvar como rascunho?</h5>',
+                            icon: 'warning',
+                            showCancelButton: true,
+                            confirmButtonColor: '#3085d6',
+                            cancelButtonColor: '#d33',
+                            confirmButtonText: 'Sim, salvar rascunho',
+                            cancelButtonText: 'Cancelar',
+                            didOpen: () => {
+                                document.querySelector('.swal2-container').style.zIndex = parentZIndex+1;
+                            }
+                        }).then((result) => {
+                            if (result.isConfirmed) {
+                                secure_api.post('rastreabilidades_drafts', this.formattedData)
+                                .then(() => {
+                                    this.closeModal();
+                                    showSwal.methods.showSwal({
+                                        type: "success",
+                                        message: "Rascunho salvo com sucesso.",
+                                    });
+                                })
+                            }
+                        });
+                    } else {
+                        showSwal.methods.showSwal({
+                            type: "error",
+                            message: `Erro ao salvar alterações:\n ${error.response.data.message}`,                        
+                        });
+                    }
                 });
         },
         showHistory() {
