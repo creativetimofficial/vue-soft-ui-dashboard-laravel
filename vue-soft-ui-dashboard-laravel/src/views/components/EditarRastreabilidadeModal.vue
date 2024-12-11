@@ -125,8 +125,8 @@ export default {
             isBuscaProdutoModalVisible: false,
             responsavel_criacao: "",
             isHistoryModalVisible: false,
-            userHasDeletePermission: true,
-            userHasEditPermission: true,
+            userHasDeletePermission: false,
+            userHasEditPermission: false,
         };
     },
     setup() {
@@ -364,6 +364,9 @@ export default {
         },
         checkUserPermissions() {            
             this.userHasEditPermission = this.checkPermission('edit_rastreabilidade');
+            this.userHasDeletePermission = this.checkPermission('delete_rastreabilidade');
+            this.userHasEditPermission |= this.checkPermission('root');
+            this.userHasDeletePermission |= this.checkPermission('root');
         },
         checkPermission(permission) {           
             const userPermissions = this.profile.permissions;
