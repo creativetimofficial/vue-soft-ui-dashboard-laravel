@@ -8,7 +8,7 @@ use App\Http\Controllers\RastreabilidaeFriendlyController;
 use App\Http\Controllers\CustomClienteController;
 use App\Http\Controllers\CustomProdutoController;
 use App\Http\Controllers\CustomRastreabilidadeController;
-
+use App\Http\Controllers\CustomRastreabilidadesDraftController;
 
 use Illuminate\Support\Facades\Route;
 use LaravelJsonApi\Laravel\Routing\ResourceRegistrar;
@@ -62,6 +62,7 @@ Route::get('v2/rastreabilidade_friendly', [RastreabilidaeFriendlyController::cla
 
 Route::get('v2/busca/cliente', [CustomClienteController::class, 'buscar']);
 Route::get('v2/busca/produto', [CustomProdutoController::class, 'buscar']);
+Route::get('v2/busca/rastreabilidade_drafts', [CustomRastreabilidadesDraftController::class, 'index']);
 
 Route::get('v2/rastreabilidade_history/{id}', [CustomRastreabilidadeController::class, 'getHistory']);
 

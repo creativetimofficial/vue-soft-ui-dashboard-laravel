@@ -87,6 +87,7 @@ export default {
     this.getProfile().then(() => {
       console.log(this.profile);
       this.create_permission = this.profile.permissions.includes('create_rastreabilidade');
+      this.create_permission += this.profile.permissions.includes('root');
     });
     this.fetchRastreabilidades();    
   },

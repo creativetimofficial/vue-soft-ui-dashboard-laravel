@@ -31,6 +31,7 @@
 <script>
 import axios from "axios";
 import secure_api from "../services/secure-api";
+import showSwal from "/src/mixins/showSwal.js";
 
 export default {
     name: "FileManager",
@@ -114,7 +115,12 @@ export default {
                         id: response.data.file.id,
                     });
                 } catch (error) {
-                    console.error("Erro no upload:", error);
+                    let message = "Erro ao fazer upload do arquivo.";
+                    if (error.response && error.response.status === 403) {
+                        message += " Você não tem permissão para fazer upload de arquivos.";                        
+                    }
+                    showSwal.methods.showSwal({ type: "Erro", message: message });
+                    
                 }
             }
         },

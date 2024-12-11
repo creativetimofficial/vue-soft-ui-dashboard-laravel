@@ -1,0 +1,66 @@
+<template>
+    <el-dialog v-model="isVisible" :title="Rascunhos" width="1400px" id="rastreabilidade_drafts">
+        <div>
+            <h4>Drafts de Rastreabilidades</h4>
+            <vue-good-table :columns="columns" :rows="drafts" :search-options="{ enabled: true }"
+                :pagination-options="{ enabled: true, perPageDropdown: [10, 25, 50, 100] }"
+                :sort-options="{ enabled: true, initialSortBy: { field: 'numero_serie', type: 'asc' } }">
+            </vue-good-table>
+        </div>
+    </el-dialog>
+</template>
+
+<script>
+import { VueGoodTable } from 'vue-good-table-next';
+import 'vue-good-table-next/dist/vue-good-table-next.css';
+import secure_api from "../../services/secure-api";
+
+export default {
+    name: 'RastreabilidadesDrafts',
+    components: {
+        VueGoodTable,
+    },
+    computed: {
+      isVisible: {
+        get() {
+          return this.modelValue;
+        },
+        set(value) {
+          this.$emit("update:modelValue", value);
+        },
+      },
+    },
+    data() {
+        return {
+            drafts: [],
+            columns: [
+                { label: 'Cliente', field: 'client', sortable: true },
+                { label: 'Produto', field: 'product', sortable: true },   
+                { label: 'Data', field: 'data_geracao', sortable: true },                
+                { label: 'PA (Ponto de Acabado)', field: 'ref_sistema', sortable: true },
+                { label: 'PV', field: 'pv', sortable: true },
+                { label: 'OF', field: 'of', sortable: true, type: 'number' },
+                { label: 'OP', field: 'op', sortable: true },                
+                { label: 'Data de Envio', field: 'data_enviado', sortable: true },
+            ],
+        };
+    },
+    mounted() {
+        this.fetchDrafts();
+    },
+    methods: {
+        async fetchDrafts() {
+            try {
+                const response = await secure_api.get('busca/rastreabilidade_drafts');
+                this.drafts = response.data;
+            } catch (error) {
+                console.error('Erro ao buscar drafts de rastreabilidades:', error);
+            }
+        },
+    },
+};
+</script>
+
+<style>
+/* Adicione estilos personalizados aqui, se necessário */
+</style>

@@ -67,10 +67,11 @@
         <!-- Fim dos componentes -->
 
         <template #footer>
-            <el-button type="primary" style="width: 100px;" @click="showHistory">Histórico</el-button>
-            <el-button v-if="userHasEditPermission" type="primary" style="width: 100px;"
+            <el-button @click="load_daft" type="primary" style="width: 140px;">Carregar Rascunho</el-button>
+            <el-button type="primary" style="width: 140px;" @click="showHistory">Histórico</el-button>
+            <el-button v-if="userHasEditPermission" type="primary" style="width: 140px;"
                 @click="saveChanges">Salvar</el-button>
-            <el-button v-if="userHasDeletePermission&&this.id" type="danger" style="width: 100px;"
+            <el-button v-if="userHasDeletePermission&&this.id" type="danger" style="width: 140px;"
                 @click="confirmDelete">Excluir</el-button>
         </template>
 
@@ -79,6 +80,9 @@
 
         <!-- Modal de busca de produto -->
         <busca-produto-modal v-model="isBuscaProdutoModalVisible" @produto-selecionado="selecionarProduto" />
+
+        <!-- Modal de rascunhos -->
+        <rastreabilidades-drafts v-model="isDraftsModalVisible" @draft-selecionado="selecionarDraft"/>
 
         <HistoryModal :rastreabilidade_id="id" :is-visible="isHistoryModalVisible" v-model="isHistoryModalVisible"
             @update:is-visible="isHistoryModalVisible = $event" />
@@ -92,6 +96,7 @@ import secure_api from "../../services/secure-api";
 import axios from "axios";
 import BuscaClienteModal from "./BuscaClienteModal.vue";
 import BuscaProdutoModal from "./BuscaProdutoModal.vue";
+import RastreabilidadesDrafts from "./RastreabilidadesDrafts.vue";
 import HistoryModal from './HistoryModal.vue';
 import FileManager from '../../components/FileManager.vue';
 import showSwal from "/src/mixins/showSwal.js";
@@ -105,6 +110,7 @@ export default {
         BuscaProdutoModal,
         HistoryModal,
         FileManager,
+        RastreabilidadesDrafts,
     },
     props: {
         modelValue: {
@@ -127,6 +133,7 @@ export default {
             isHistoryModalVisible: false,
             userHasDeletePermission: false,
             userHasEditPermission: false,
+            isDraftsModalVisible: false,
         };
     },
     setup() {
@@ -344,6 +351,10 @@ export default {
             this.produtoNome = produto.produto;
             this.isBuscaProdutoModalVisible = false;
         },
+        selecionarDraft(draft) {
+            this.rastreabilidade = draft;
+            this.isDraftsModalVisible = false;
+        },
         formatDate(date) {
             if (!date) return null;
             const d = new Date(date);
@@ -410,6 +421,9 @@ export default {
                         message: `Erro ao excluir registro de rastreabilidade:\n ${error}`,
                     });
                 });
+        },
+        load_daft() {
+            this.isDraftsModalVisible = true;
         },
     },
 };
