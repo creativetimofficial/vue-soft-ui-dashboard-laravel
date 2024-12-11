@@ -135,8 +135,7 @@ export default {
         };
     },
     mounted() {
-        console.log("Modal de edição de rastreabilidade montado");
-        this.checkUserPermissions();
+        console.log("Modal de edição de rastreabilidade montado");        
     },
     computed: {
         isVisible: {
@@ -226,12 +225,16 @@ export default {
                 this.responsavel_criacao = "";
             }
         },
-        createEmptyItem() {
+        loadProfile(){
             this.getProfile().then(() => {
                 console.log(this.profile);
                 this.responsavel_criacao = this.profile.name;
                 this.rastreabilidade.responsavel_criacao = this.profile.id;
+                this.checkUserPermissions();
             });
+        },
+        createEmptyItem() {      
+            this.loadProfile();      
             return {
                 numero_serie: null,
                 data_geracao: null,
@@ -359,13 +362,11 @@ export default {
             this.$refs.manutencaoFileManager.loadFiles(this.id);
             this.$refs.documentosFileManager.loadFiles(this.id);
         },
-        checkUserPermissions() {
-            // Lógica para verificar se o usuário tem permissão para editar
+        checkUserPermissions() {            
             this.userHasEditPermission = this.checkPermission('edit_rastreabilidade');
         },
-        checkPermission(permission) {
-            // Lógica para verificar a permissão do usuário
-            const userPermissions = ['view_rastreabilidade', 'edit_rastreabilidade']; // Permissões do usuário
+        checkPermission(permission) {           
+            const userPermissions = this.profile.permissions;
             return userPermissions.includes(permission);
         },
         confirmDelete() {

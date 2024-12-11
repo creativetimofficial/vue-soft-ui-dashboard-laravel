@@ -33,13 +33,14 @@ class MeController extends Controller
         
         $data = [
             'headers' => $headers,
-            'query' => $request->query()
+            'query' => $request->query(),            
         ];
         
         try {
             $response = $http->get(route('v2.users.show', ['user' => auth()->id()]), $data);
         
-            $responseBody = json_decode((string)$response->getBody(), true);            
+            $responseBody = json_decode((string)$response->getBody(), true);   
+            $responseBody['data']['attributes']['permissions'] = auth()->user()->permissions->pluck('name');         
             $responseStatus = $response->getStatusCode();
             $responseHeaders = $this->parseHeaders($response->getHeaders());
 
@@ -76,7 +77,7 @@ class MeController extends Controller
         $data = [
             'headers' => $headers,
             'json' => $input,
-            'query' => $request->query()
+            'query' => $request->query(),            
         ];
         
         try {
