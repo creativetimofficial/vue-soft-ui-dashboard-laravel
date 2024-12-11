@@ -1,7 +1,7 @@
 <template>
-    <el-dialog v-model="isVisible" :title="Rascunhos" width="1400px" id="rastreabilidade_drafts">
+    <el-dialog v-model="isVisible" :title="Rascunhos" width="1500px" id="rastreabilidade_drafts">
         <div>
-            <h4>Drafts de Rastreabilidades</h4>
+            <h4>Rascunhos</h4>
             <vue-good-table :columns="columns" :rows="drafts" :search-options="{ enabled: true }"
                 :pagination-options="{ enabled: true, perPageDropdown: [10, 25, 50, 100] }"
                 :sort-options="{ enabled: true }" :select-options="{
@@ -10,8 +10,12 @@
                     disableSelectInfo: true
                 }" v-on:selected-rows-change="onSelectedRowsChange">
             </vue-good-table>
+            <br>
             <el-button type="danger" @click="deleteSelectedDrafts" :disabled="selectedRows.length == 0">
-                Apagar Selecionados
+                <Delete />
+            </el-button>
+            <el-button type="confirm" @click="handleSelect" :disabled="selectedRows.length != 1">
+                <Check />
             </el-button>
         </div>
     </el-dialog>
@@ -22,10 +26,16 @@ import { VueGoodTable } from 'vue-good-table-next';
 import 'vue-good-table-next/dist/vue-good-table-next.css';
 import secure_api from "../../services/secure-api";
 
+// Import the specific icon from Element Plus
+import { Delete, Check } from '@element-plus/icons-vue';
+
+
 export default {
     name: 'RastreabilidadesDrafts',
     components: {
         VueGoodTable,
+        Delete, // Register the icon as a component
+        Check, // Register the icon as a component
     },
     computed: {
         isVisible: {
@@ -83,7 +93,15 @@ export default {
                 console.error('Erro ao apagar drafts de rastreabilidades:', error);
                 this.$message.error('Erro ao apagar drafts.');
             }
-        }
+        },
+        handleSelect() {
+            if (this.selectedRows.length === 1) {
+                console.log('Linha selecionada:', this.selectedRows[0]);
+                this.$emit('draft-selecionado', this.selectedRows[0]);
+            } else {
+                console.error('Erro: Nenhuma ou mais de uma linha selecionada.');
+            }
+        },
     },
 };
 </script>
