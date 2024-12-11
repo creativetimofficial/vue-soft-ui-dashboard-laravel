@@ -15,8 +15,11 @@ export default {
         },
         showConfirmButton: false,
         showCloseButton: true,
-        timer: 2000,
+        timer: options.type === "error" ? 5000 : 2000,
         timerProgressBar: true,
+        didOpen: () => {          
+          document.querySelector('.swal2-container').style.zIndex = 9999;
+        },
       });
     },
   },
