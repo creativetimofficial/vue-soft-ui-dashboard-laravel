@@ -80,7 +80,7 @@ export default {
 
                 console.log("Arquivos carregados com sucesso:", this.localFiles);
             } catch (error) {
-                console.error("Erro ao carregar os arquivos:", error);
+                console.log(`Não existem arquivos para a rastreabilidade ${rastreabilidade_id}`);
             }
         },
         async handleDrop(event) {
