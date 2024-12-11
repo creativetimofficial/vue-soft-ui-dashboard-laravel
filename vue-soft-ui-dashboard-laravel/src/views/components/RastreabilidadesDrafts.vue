@@ -4,8 +4,15 @@
             <h4>Drafts de Rastreabilidades</h4>
             <vue-good-table :columns="columns" :rows="drafts" :search-options="{ enabled: true }"
                 :pagination-options="{ enabled: true, perPageDropdown: [10, 25, 50, 100] }"
-                :sort-options="{ enabled: true, initialSortBy: { field: 'numero_serie', type: 'asc' } }">
+                :sort-options="{ enabled: true }" :select-options="{
+                    enabled: true,
+                    selectOnCheckboxOnly: true,
+                    disableSelectInfo: true
+                }" v-on:selected-rows-change="onSelectedRowsChange">
             </vue-good-table>
+            <el-button type="danger" @click="deleteSelectedDrafts" :disabled="selectedRows.length == 0">
+                Apagar Selecionados
+            </el-button>
         </div>
     </el-dialog>
 </template>
@@ -21,26 +28,27 @@ export default {
         VueGoodTable,
     },
     computed: {
-      isVisible: {
-        get() {
-          return this.modelValue;
+        isVisible: {
+            get() {
+                return this.modelValue;
+            },
+            set(value) {
+                this.$emit("update:modelValue", value);
+            },
         },
-        set(value) {
-          this.$emit("update:modelValue", value);
-        },
-      },
     },
     data() {
         return {
             drafts: [],
+            selectedRows: [],
             columns: [
                 { label: 'Cliente', field: 'client', sortable: true },
-                { label: 'Produto', field: 'product', sortable: true },   
-                { label: 'Data', field: 'data_geracao', sortable: true },                
+                { label: 'Produto', field: 'product', sortable: true },
+                { label: 'Data', field: 'data_geracao', sortable: true },
                 { label: 'PA (Ponto de Acabado)', field: 'ref_sistema', sortable: true },
                 { label: 'PV', field: 'pv', sortable: true },
                 { label: 'OF', field: 'of', sortable: true, type: 'number' },
-                { label: 'OP', field: 'op', sortable: true },                
+                { label: 'OP', field: 'op', sortable: true },
                 { label: 'Data de Envio', field: 'data_enviado', sortable: true },
             ],
         };
@@ -57,6 +65,25 @@ export default {
                 console.error('Erro ao buscar drafts de rastreabilidades:', error);
             }
         },
+        onSelectedRowsChange({ selectedRows }) {
+            this.selectedRows = selectedRows;
+            console.log('Linhas selecionadas:', this.selectedRows);
+            console.log('Quantidade de linhas selecionadas:', this.selectedRows.length);
+        },
+        async deleteSelectedDrafts() {
+            console.log('Apagando drafts selecionados:', this.selectedRows);
+            try {
+                const idsToDelete = this.selectedRows.map(row => row.id);
+                await secure_api.delete('delete/rastreabilidade_drafts', { data: { ids: idsToDelete } });
+                this.fetchDrafts(); // Refresh the table data
+                this.selectedRows = []; // Clear the selected rows
+                this.$message.success('Drafts apagados com sucesso!');
+                this.fetchDrafts();
+            } catch (error) {
+                console.error('Erro ao apagar drafts de rastreabilidades:', error);
+                this.$message.error('Erro ao apagar drafts.');
+            }
+        }
     },
 };
 </script>

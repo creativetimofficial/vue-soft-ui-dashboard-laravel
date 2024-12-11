@@ -35,4 +35,31 @@ class CustomRastreabilidadesDraftController extends Controller
         Log::info('Retrieved ' . $rastreabilidadesDrafts->count() . ' RastreabilidadesDraft records for user ' . $user->id);
         return response()->json($rastreabilidadesDrafts);
     }
+
+    public function destroy(Request $request)
+    {
+        $ids = $request->input('ids');
+        if (is_string($ids)) {
+            $ids = explode(',', $ids);
+        }
+
+        $user = auth()->user();
+        $rastreabilidadesDrafts = RastreabilidadesDraft::whereIn('id', $ids)->get();
+
+        $deletedDrafts = [];
+
+        \DB::transaction(function () use ($rastreabilidadesDrafts, $user, &$deletedDrafts) {
+            $rastreabilidadesDrafts->each(function ($draft) use ($user, &$deletedDrafts) {
+                if ($draft->responsavel_criacao === $user->id) {
+                    $draft->delete();
+                    $deletedDrafts[] = $draft;
+                }
+            });
+        });
+
+        return response()->json([
+            'message' => 'Drafts deleted successfully',
+            'deleted_drafts' => $deletedDrafts
+        ]);
+    }
 }

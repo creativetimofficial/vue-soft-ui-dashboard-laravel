@@ -52,7 +52,7 @@ JsonApiRoute::server('v2')->prefix('v2')->resources(function (ResourceRegistrar 
 
 Route::apiResource('v2/clientes', ClienteController::class);
 Route::apiResource('v2/rastreabilidades', RastreabilidadeController::class)->middleware('validate.rastreabilidade');
-Route::apiResource('v2/rastreabilidades_drafts', RastreabilidadesDraftController::class)->middleware('auth:api');
+Route::apiResource('v2/rastreabilidades_drafts', RastreabilidadesDraftController::class);
 Route::apiResource('v2/produtos', ProdutoController::class);
 Route::apiResource('v2/usuarios', CustonUserControler::class);
 Route::apiResource('v2/rastreabilidades_logs', RastreabilidadesLogController::class);
@@ -63,6 +63,7 @@ Route::get('v2/rastreabilidade_friendly', [RastreabilidaeFriendlyController::cla
 Route::get('v2/busca/cliente', [CustomClienteController::class, 'buscar']);
 Route::get('v2/busca/produto', [CustomProdutoController::class, 'buscar']);
 Route::get('v2/busca/rastreabilidade_drafts', [CustomRastreabilidadesDraftController::class, 'index']);
+Route::delete('v2/delete/rastreabilidade_drafts', [CustomRastreabilidadesDraftController::class, 'destroy']);
 
 Route::get('v2/rastreabilidade_history/{id}', [CustomRastreabilidadeController::class, 'getHistory']);
 
