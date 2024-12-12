@@ -45,7 +45,7 @@ class="text-xs ps-4 text-uppercase font-weight-bolder opacity-6"
         </h6>
       </li>
 
-      <li class="nav-item">
+      <li class="nav-item" v-if="hasPermissions">
         <sidenav-collapse nav-text="Clientes" :to="{ name: 'Clientes' }">
           <template #icon>
             <users />
@@ -53,7 +53,7 @@ class="text-xs ps-4 text-uppercase font-weight-bolder opacity-6"
         </sidenav-collapse>
       </li>
 
-      <li class="nav-item">
+      <li class="nav-item" v-if="hasPermissions">
         <sidenav-collapse nav-text="Produto" :to="{ name: 'Produtos' }">
           <template #icon>
             <box />
@@ -86,6 +86,7 @@ import Switches from "../../components/Icon/Switches.vue";
 import Users from "../../components/Icon/CustomerSupport.vue";
 import Box from "../../components/Icon/Box3d.vue";
 import Route from "../../components/Icon/Document.vue";
+import { mapActions, mapGetters } from 'vuex';
 
 export default {
   name: "SidenavList",
@@ -106,9 +107,25 @@ export default {
       title: "TekManager",
       controls: "dashboardsExamples",
       isActive: "active",
+      hasPermissions : false,
     };
   },
+  computed:{
+    ...mapGetters({
+            profile: 'profile/profile'
+        }),
+  },
+  mounted() {
+    this.getProfile().then(() => {
+      if (this.profile) {
+        this.hasPermissions = ['root', 'create_rastreabilidade']
+        .some(permission => this.profile.permissions.includes(permission));        
+      }
+    });
+
+  },
   methods: {
+    ...mapActions('profile', ['getProfile']),
     getRoute() {
       const routeArr = this.$route.path.split("/");
       return routeArr[1];

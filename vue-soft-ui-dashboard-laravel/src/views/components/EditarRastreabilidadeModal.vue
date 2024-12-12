@@ -354,6 +354,8 @@ export default {
         },
         selecionarDraft(draft) {
             this.rastreabilidade = draft;
+            this.clienteNome = draft.client;
+            this.produtoNome = draft.product;
             this.isDraftsModalVisible = false;
         },
         formatDate(date) {
