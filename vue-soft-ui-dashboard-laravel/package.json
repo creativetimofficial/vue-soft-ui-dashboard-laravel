@@ -78,11 +78,12 @@
     "@vue/eslint-config-prettier": "10.0.0",
     "dotenv-webpack": "^8.1.0",
     "eslint": "^8.57.1",
-    "eslint-plugin-prettier": "5.2.1",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-prettier": "^5.2.1",
     "eslint-plugin-vue": "9.29.1",
     "eslint-webpack-plugin": "^4.2.0",
     "html-webpack-plugin": "^5.6.2",
-    "prettier": "3.3.3",
+    "prettier": "^3.3.3",
     "sass": "1.80.3",
     "sass-loader": "16.0.2"
   }
