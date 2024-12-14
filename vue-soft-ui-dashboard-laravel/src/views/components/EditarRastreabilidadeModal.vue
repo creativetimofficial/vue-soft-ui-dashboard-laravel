@@ -1,10 +1,10 @@
 <template>
     <el-dialog v-model="isVisible" :title="modalTitle" width="1000px" id="rastreabilidade_details">
         <el-form label-width="220px">
-            <el-form-item label="Número de Série">
+            <el-form-item label="Número de Série" v-if="this.id">
                 <el-input v-model="rastreabilidade.numero_serie" readonly></el-input>
             </el-form-item>
-            <el-form-item label="Data de Geração">
+            <el-form-item label="Data de Geração" v-if="this.id">
                 <el-date-picker v-model="rastreabilidade.data_geracao" type="date" readonly></el-date-picker>
             </el-form-item>
             <el-form-item label="Responsável pela Criação">
