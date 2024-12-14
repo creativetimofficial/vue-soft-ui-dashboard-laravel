@@ -71,8 +71,8 @@ export default {
         { label: "Número de Série", field: "numero_serie", sortable: true, type: 'number' },
         { label: "PA (Ponto de Acabado)", field: "pa", sortable: true },
         { label: "Produto", field: "produto", sortable: true },
-        { label: "PV", field: "pv", sortable: true },        
-        { label: "OF", field: "codigo_oferta", sortable: true, type: 'number' },
+        { label: "PV", field: "pv", sortable: true, type: 'number' },        
+        { label: "OF", field: "codigo_oferta", sortable: true },
         { label: "Data de Envio", field: "data_enviado", sortable: true },        
         { label: "Status da Garantia", field: "status_garantia", sortable: true },
       ]
