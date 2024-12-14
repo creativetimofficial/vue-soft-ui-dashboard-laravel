@@ -11,12 +11,16 @@
                 }" v-on:selected-rows-change="onSelectedRowsChange">
             </vue-good-table>
             <br>
-            <el-button type="danger" @click="deleteSelectedDrafts" :disabled="selectedRows.length == 0">
-                <Delete />
-            </el-button>
-            <el-button type="confirm" @click="handleSelect" :disabled="selectedRows.length != 1">
-                <Check />
-            </el-button>
+            <el-tooltip content="Apagar " placement="top">
+                <el-button type="danger" @click="deleteSelectedDrafts" :disabled="selectedRows.length == 0">
+                    <font-awesome-icon icon="trash" />
+                </el-button>
+            </el-tooltip>
+            <el-tooltip content="Carregar rascunho selecionado" placement="top">
+                <el-button type="confirm" @click="handleSelect" :disabled="selectedRows.length != 1">
+                    <font-awesome-icon icon="edit" />
+                </el-button>
+            </el-tooltip>
         </div>
     </el-dialog>
 </template>
@@ -26,16 +30,11 @@ import { VueGoodTable } from 'vue-good-table-next';
 import 'vue-good-table-next/dist/vue-good-table-next.css';
 import secure_api from "../../services/secure-api";
 
-// Import the specific icon from Element Plus
-import { Delete, Check } from '@element-plus/icons-vue';
-
 
 export default {
     name: 'RastreabilidadesDrafts',
     components: {
         VueGoodTable,
-        Delete, // Register the icon as a component
-        Check, // Register the icon as a component
     },
     computed: {
         isVisible: {
