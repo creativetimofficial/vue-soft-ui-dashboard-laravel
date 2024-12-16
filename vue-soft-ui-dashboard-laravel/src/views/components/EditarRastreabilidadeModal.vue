@@ -82,7 +82,7 @@
         <busca-produto-modal v-model="isBuscaProdutoModalVisible" @produto-selecionado="selecionarProduto" />
 
         <!-- Modal de rascunhos -->
-        <rastreabilidades-drafts v-model="isDraftsModalVisible" @draft-selecionado="selecionarDraft"/>
+        <rastreabilidades-drafts v-model="isDraftsModalVisible" @draft-selecionado="selecionarDraft" :reload="reloadDrafts" @reloaded="draftsReloaded"/>
 
         <HistoryModal :rastreabilidade_id="id" :is-visible="isHistoryModalVisible" v-model="isHistoryModalVisible"
             @update:is-visible="isHistoryModalVisible = $event" />
@@ -177,6 +177,9 @@ export default {
     },
     methods: {
         ...mapActions('profile', ['getProfile']),
+        draftsReloaded() {
+            this.reloadDrafts = false;
+        },
         fetchRastreabilidade(id) {
             console.log("Profile: ", this.profile);
             secure_api
@@ -347,6 +350,9 @@ export default {
                                             type: "error",
                                             message: `Erro ao salvar rascunho:\n ${error.response.data.message}`,                        
                                         });
+                                    })
+                                    .finally(() => {
+                                        this.reloadDrafts = true;
                                     });
                             }
                         });

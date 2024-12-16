@@ -32,17 +32,23 @@ import secure_api from "../../services/secure-api";
 
 
 export default {
-    name: 'RastreabilidadesDrafts',
-    props:{
-        reload: {
+    name: 'RastreabilidadesDrafts',    
+    props: {
+        reload : {
             type: Boolean,
             default: false,
         },
     },
     watch: {
-        reload() {
-            this.fetchDrafts();
-            this.reload = false;
+        reload: {
+            emidiate: true,
+            handler(st) {
+                console.log('Reload:', st);
+                if (st) {
+                    this.fetchDrafts();
+                    this.$emit('reloaded');
+                }
+            }
         },
     },
     components: {
