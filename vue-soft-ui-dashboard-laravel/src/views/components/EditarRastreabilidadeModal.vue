@@ -135,6 +135,8 @@ export default {
             userHasEditPermission: false,
             userHasCreatePermission: false,
             isDraftsModalVisible: false,
+            loadedDraft: null,
+            reloadDrafts: false,
         };
     },
     setup() {
@@ -266,6 +268,22 @@ export default {
             };
 
         },
+        deleteWorkingDraft() {
+            console.log("deleteWorkingDraft:", this.loadedDraft);
+            if (this.loadedDraft) {
+                secure_api.delete(`rastreabilidades_drafts/${this.loadedDraft.id}`)
+                    .then(() => {
+                        console.log("Rascunho excluído com sucesso.");
+                    })
+                    .catch((error) => {
+                        console.log("Erro ao excluir rascunho:", error);
+                    })
+                    .finally(() => {
+                        this.loadedDraft = null;
+                        this.reloadDrafts = true;
+                    });
+            }
+        },
         saveChanges() {
             // seta o campo responsavel_modificacao com o id do usuário atual
             this.rastreabilidade.responsavel_modificacao = parseInt(this.profile.id);
@@ -286,10 +304,11 @@ export default {
                 .then(() => {
                     this.$emit("saved");
                     this.closeModal();
+                    this.deleteWorkingDraft();
                     showSwal.methods.showSwal({
                         type: "success",
                         message: "Alterações salvas com sucesso.",
-                    });
+                    });                    
                 })
                 .catch((error) => {
                     console.error("Erro ao salvar alterações:", error);
@@ -314,6 +333,7 @@ export default {
                                 secure_api.post('rastreabilidades_drafts', this.formattedData)
                                 .then(() => {
                                     this.closeModal();
+                                    this.deleteWorkingDraft();
                                     showSwal.methods.showSwal({
                                         type: "success",
                                         message: "Rascunho salvo com sucesso.",
@@ -354,11 +374,14 @@ export default {
             this.produtoNome = produto.produto;
             this.isBuscaProdutoModalVisible = false;
         },
-        selecionarDraft(draft) {
-            this.rastreabilidade = draft;
+        selecionarDraft(draft) {            
+            this.loadedDraft = draft;
+            this.rastreabilidade = { ...draft };
+            this.rastreabilidade.id = null;
             this.clienteNome = draft.client;
             this.produtoNome = draft.product;
             this.isDraftsModalVisible = false;
+            console.log("Draft selecionado:", this.loadedDraft);
         },
         formatDate(date) {
             if (!date) return null;
@@ -436,6 +459,4 @@ export default {
 };
 </script>
 
-<style scoped>
-
-</style>
+<style scoped></style>

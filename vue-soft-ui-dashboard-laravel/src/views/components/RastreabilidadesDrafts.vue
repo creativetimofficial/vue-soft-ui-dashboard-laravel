@@ -33,6 +33,18 @@ import secure_api from "../../services/secure-api";
 
 export default {
     name: 'RastreabilidadesDrafts',
+    props:{
+        reload: {
+            type: Boolean,
+            default: false,
+        },
+    },
+    watch: {
+        reload() {
+            this.fetchDrafts();
+            this.reload = false;
+        },
+    },
     components: {
         VueGoodTable,
     },
