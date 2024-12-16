@@ -12,48 +12,48 @@
             </el-form-item>
             <el-form-item label="Cliente">
                 <el-input v-model="clienteNome" readonly placeholder="Selecione um cliente"></el-input>
-                <el-button type="primary" @click="openBuscaClienteModal">Buscar Cliente</el-button>
+                <el-button type="primary" @click="openBuscaClienteModal" v-if="userHasEditPermission">Buscar Cliente</el-button>
             </el-form-item>
             <el-form-item label="Produto">
                 <el-input v-model="produtoNome" readonly placeholder="Selecione um produto"></el-input>
-                <el-button type="primary" @click="openBuscaProdutoModal">Buscar Produto</el-button>
+                <el-button type="primary" @click="openBuscaProdutoModal" v-if="userHasEditPermission">Buscar Produto</el-button>
             </el-form-item>
             <el-form-item label="PV">
-                <el-input v-model="rastreabilidade.pv"></el-input>
+                <el-input v-model="rastreabilidade.pv" :readonly="!userHasEditPermission"></el-input>
             </el-form-item>
             <el-form-item label="OF (Código da oferta)">
-                <el-input v-model="rastreabilidade.of"></el-input>
+                <el-input v-model="rastreabilidade.of" :readonly="!userHasEditPermission"></el-input>
             </el-form-item>
             <el-form-item label="Ordem de Produção">
-                <el-input v-model="rastreabilidade.op"></el-input>
+                <el-input v-model="rastreabilidade.op" :readonly="!userHasEditPermission"></el-input>
             </el-form-item>
             <el-form-item label="PA (Código NET)">
-                <el-input v-model="rastreabilidade.codigo_net"></el-input>
+                <el-input v-model="rastreabilidade.codigo_net" :readonly="!userHasEditPermission"></el-input>
             </el-form-item>
             <el-form-item label="Referência do Sistema">
-                <el-input v-model="rastreabilidade.ref_sistema"></el-input>
+                <el-input v-model="rastreabilidade.ref_sistema" :readonly="!userHasEditPermission"></el-input>
             </el-form-item>
             <el-form-item label="Obra Alocada">
-                <el-input v-model="rastreabilidade.obra_alocada"></el-input>
+                <el-input v-model="rastreabilidade.obra_alocada" :readonly="!userHasEditPermission"></el-input>
             </el-form-item>
             <el-form-item label="Número da Fatura">
-                <el-input v-model="rastreabilidade.n_fatura"></el-input>
+                <el-input v-model="rastreabilidade.n_fatura" :readonly="!userHasEditPermission"></el-input>
             </el-form-item>
             <el-form-item label="Data de Envio">
                 <el-date-picker v-model="rastreabilidade.data_enviado"
-                    v-format-date="rastreabilidade.data_geracao"></el-date-picker>
+                    v-format-date="rastreabilidade.data_geracao" :readonly="!userHasEditPermission"></el-date-picker>
             </el-form-item>
             <el-form-item label="Garantia (dias)">
-                <el-input v-model="rastreabilidade.garantia_dias"></el-input>
+                <el-input v-model="rastreabilidade.garantia_dias" :readonly="!userHasEditPermission"></el-input>
             </el-form-item>
             <el-form-item label="Expira Garantia">
-                <el-date-picker v-model="rastreabilidade.expira_garantia" type="date"></el-date-picker>
+                <el-date-picker v-model="rastreabilidade.expira_garantia" type="date" :readonly="!userHasEditPermission"></el-date-picker>
             </el-form-item>
             <el-form-item label="Status da Garantia">
-                <el-input v-model="rastreabilidade.status_garantia"></el-input>
+                <el-input v-model="rastreabilidade.status_garantia" :readonly="!userHasEditPermission"></el-input>
             </el-form-item>
             <el-form-item label="Condição da Garantia">
-                <el-input v-model="rastreabilidade.condicao_garantia"></el-input>
+                <el-input v-model="rastreabilidade.condicao_garantia" :readonly="!userHasEditPermission"></el-input>
             </el-form-item>
         </el-form>
 
@@ -242,7 +242,9 @@ export default {
             });
         },
         createEmptyItem() {      
-            this.loadProfile();      
+            this.loadProfile();
+            this.clienteNome = "";
+            this.produtoNome = "";    
             return {
                 numero_serie: null,
                 data_geracao: null,
