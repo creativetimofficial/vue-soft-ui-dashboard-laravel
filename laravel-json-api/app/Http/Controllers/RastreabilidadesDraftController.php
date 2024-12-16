@@ -17,8 +17,8 @@ class RastreabilidadesDraftController extends Controller
      */
     public function index()
     {
-        $this->authorize('view', RastreabilidadesDraft::class);
         $rastreabilidadesDrafts = RastreabilidadesDraft::all();
+        $this->authorize('view', $rastreabilidadesDrafts);        
         return response()->json($rastreabilidadesDrafts);
     }
 
@@ -60,9 +60,9 @@ class RastreabilidadesDraftController extends Controller
      * )
      */
     public function store(Request $request)
-    {
-        $this->authorize('create', RastreabilidadesDraft::class);
+    {        
         $rastreabilidadesDraft = RastreabilidadesDraft::create($request->all());
+        $this->authorize('create', $rastreabilidadesDraft);
         return response()->json($rastreabilidadesDraft, 201);
     }
 
@@ -81,9 +81,9 @@ class RastreabilidadesDraftController extends Controller
      * )
      */
     public function show($id)
-    {
-        $this->authorize('view', RastreabilidadesDraft::class);
+    {        
         $rastreabilidadesDraft = RastreabilidadesDraft::where('id', $id)->firstOrFail();
+        $this->authorize('view', $rastreabilidadesDraft);
         return response()->json($rastreabilidadesDraft);
     }
 
@@ -133,8 +133,8 @@ class RastreabilidadesDraftController extends Controller
      */
     public function update(Request $request, $id)
     {
-        $this->authorize('update', RastreabilidadesDraft::class);
         $rastreabilidadesDraft = RastreabilidadesDraft::where('id', $id)->firstOrFail();
+        $this->authorize('update', $rastreabilidadesDraft);       
         $rastreabilidadesDraft->update($request->all());
         return response()->json($rastreabilidadesDraft, 200);
     }
@@ -154,9 +154,9 @@ class RastreabilidadesDraftController extends Controller
      * )
      */
     public function destroy($id)
-    {
-        $this->authorize('create', RastreabilidadesDraft::class);
+    {        
         $rastreabilidadesDraft = RastreabilidadesDraft::where('id', $id)->firstOrFail();
+        $this->authorize('delete', $rastreabilidadesDraft);
         $rastreabilidadesDraft->delete();
         return response()->json(null, 204);
     }
