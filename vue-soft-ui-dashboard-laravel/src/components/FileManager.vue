@@ -9,10 +9,10 @@
                     <li v-for="(file, index) in localFiles" :key="index" class="file-item">
                         <span>{{ file.name }}</span>
                         <div class="file-actions">
-                            <button @click="downloadFile(file)">
+                            <button @click="downloadFile(file)" v-if="downlodPermission">
                                 <i class="fas fa-download"></i>
                             </button>
-                            <button @click="deleteFile(file)">
+                            <button @click="deleteFile(file)" v-if="deletePermission">
                                 <i class="fas fa-trash button-red"></i>
                             </button>
                         </div>
@@ -26,15 +26,21 @@
             </div>
         </div>
     </div>
+
+    <confirm-dialog ref="deleteConfirmDialog" :title="'Deseja realmente excluir o arquivo?'" :text="'Essa ação não poderá ser desfeita'"/>
 </template>
 
 <script>
 import axios from "axios";
 import secure_api from "../services/secure-api";
 import showSwal from "/src/mixins/showSwal.js";
+import ConfirmDialog from './ConfirmDialog.vue';
 
 export default {
     name: "FileManager",
+    components: {
+        ConfirmDialog,
+    },
     props: {
         title: {
             type: String,
@@ -52,6 +58,14 @@ export default {
         rastreabilidadeId: {
             type: Number,
             required: true,
+        },
+        deletePermission: {
+            type: Boolean,
+            default: false,
+        },
+        downlodPermission: {
+            type: Boolean,
+            default: true,
         },
     },
     data() {
@@ -117,10 +131,10 @@ export default {
                 } catch (error) {
                     let message = "Erro ao fazer upload do arquivo.";
                     if (error.response && error.response.status === 403) {
-                        message += " Você não tem permissão para fazer upload de arquivos.";                        
+                        message += " Você não tem permissão para fazer upload de arquivos.";
                     }
                     showSwal.methods.showSwal({ type: "Erro", message: message });
-                    
+
                 }
             }
         },
@@ -129,17 +143,23 @@ export default {
             // Mockup de download
             window.open(file.url, "_blank");
         },
-        async deleteFile(file) {
-            console.log("Excluir arquivo:", file);
-            if (confirm(`Deseja realmente excluir o arquivo "${file.name}"?`)) {
-                try {
-                    const response = await secure_api.delete(`files/${file.id}`);
-
-                    console.log("Arquivo excluído com sucesso:", response.data);
+        deleteFile(file) {
+            this.$refs.deleteConfirmDialog.show(() => {
+                this.finishDeleteFile(file);
+            });
+        },
+        finishDeleteFile(file) {
+            try {
+                secure_api.delete(`files/${file.id}`)
+                .then(() => {
                     this.localFiles = this.localFiles.filter(f => f.name !== file.name);
-                } catch (error) {
-                    console.error("Erro ao excluir o arquivo:", error);
-                }
+                    showSwal.methods.showSwal({ type: "success", message: "Arquivo excluído com sucesso." });
+                })
+                .error(() => {
+                    showSwal.methods.showSwal({ type: "error", message: "Erro ao excluir o arquivo." });
+                });
+            } catch (error) {
+                console.error("Erro ao excluir o arquivo:", error);
             }
         },
         watch: {
@@ -149,7 +169,7 @@ export default {
                     this.localFiles = [...newFiles];
                 },
             },
-        },
+        }
     },
 };
 </script>

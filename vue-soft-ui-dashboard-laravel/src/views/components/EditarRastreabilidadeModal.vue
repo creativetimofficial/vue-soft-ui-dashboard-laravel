@@ -59,10 +59,10 @@
 
         <!-- Componentes de gerenciamento de arquivos -->
         <div style="display: flex; gap: 20px; margin-top: 20px;">
-            <FileManager ref="projetoFileManager" :title="'Projeto'" :type="'projeto'" />
-            <FileManager ref="testesFileManager" :title="'Testes e Ensaios'" :type="'teste'" />
-            <FileManager ref="manutencaoFileManager" :title="'Manutenção'" :type="'manutencao'" />
-            <FileManager ref="documentosFileManager" :title="'Documentos Gerais'" :type="'documentos'" />
+            <FileManager ref="projetoFileManager" :title="'Projeto'" :type="'projeto'" :deletePermission="this.userHasDeletePermission" />
+            <FileManager ref="testesFileManager" :title="'Testes e Ensaios'" :type="'teste'" :deletePermission="this.userHasDeletePermission" />
+            <FileManager ref="manutencaoFileManager" :title="'Manutenção'" :type="'manutencao'" :deletePermission="this.userHasDeletePermission" />
+            <FileManager ref="documentosFileManager" :title="'Documentos Gerais'" :type="'documentos'" :deletePermission="this.userHasDeletePermission" />
         </div>
         <!-- Fim dos componentes -->
 
