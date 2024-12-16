@@ -330,15 +330,24 @@ export default {
                             }
                         }).then((result) => {
                             if (result.isConfirmed) {
-                                secure_api.post('rastreabilidades_drafts', this.formattedData)
-                                .then(() => {
-                                    this.closeModal();
-                                    this.deleteWorkingDraft();
-                                    showSwal.methods.showSwal({
-                                        type: "success",
-                                        message: "Rascunho salvo com sucesso.",
+                                if (this.loadedDraft) this.formattedData.id = this.loadedDraft.id;
+                                const draft_request = this.loadedDraft                                    
+                                    ? secure_api.put(`rastreabilidades_drafts/${this.loadedDraft.id}`, this.formattedData)
+                                    : secure_api.post('rastreabilidades_drafts', this.formattedData);
+                                draft_request
+                                    .then(() => {
+                                        this.closeModal();                                    
+                                        showSwal.methods.showSwal({
+                                            type: "success",
+                                            message: "Rascunho salvo com sucesso.",
+                                        });
+                                    })
+                                    .catch((error) => {
+                                        showSwal.methods.showSwal({
+                                            type: "error",
+                                            message: `Erro ao salvar rascunho:\n ${error.response.data.message}`,                        
+                                        });
                                     });
-                                })
                             }
                         });
                     } else {
