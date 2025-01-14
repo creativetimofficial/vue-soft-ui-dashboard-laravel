@@ -17,7 +17,7 @@ class ValidateRastreabilidade extends Middleware
         $rules = [
             'cliente_id' => 'required|exists:clientes,id',
             'produto_id' => 'required|exists:produtos,id',
-            'pv' => 'required|string|max:50',
+            'pv' => 'required|integer',
             'op' => 'required|string|max:50',
             'of' => 'required|integer',
             'codigo_net' => 'required|integer',
