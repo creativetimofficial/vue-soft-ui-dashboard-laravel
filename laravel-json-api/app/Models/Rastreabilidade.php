@@ -11,8 +11,7 @@ class Rastreabilidade extends Model
 
     protected $table = 'rastreabilidades';
 
-    protected $fillable = ['id', 
-                           'numero_serie',
+    protected $fillable = ['id',                            
                            'data_geracao',
                            'responsavel_criacao',
                            'responsavel_modificacao',

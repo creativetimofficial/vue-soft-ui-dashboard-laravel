@@ -1,6 +1,5 @@
 [90m= [39m[34;4mApp\Models\Rastreabilidade[39;24m {#6247
     [34mid[39m: [35m196[39m,
-    [34mnumero_serie[39m: [35m522[39m,
     [34mdata_geracao[39m: "[32m2012-09-13[39m",
     [34mresponsavel_criacao[39m: [35m2[39m,
     [34mresponsavel_modificacao[39m: [35m2[39m,

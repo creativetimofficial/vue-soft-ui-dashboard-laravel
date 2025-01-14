@@ -1689,12 +1689,7 @@
                                         "description": "Identificador único para rastreabilidade de cada produto",
                                         "type": "integer",
                                         "example": 1
-                                    },
-                                    "numero_serie": {
-                                        "description": "Número de série do produto",
-                                        "type": "integer",
-                                        "example": 1
-                                    },
+                                    },                                    
                                     "data_geracao": {
                                         "description": "Data de geração do produto ou registro",
                                         "type": "string",
@@ -1836,11 +1831,6 @@
                                 "properties": {
                                     "id": {
                                         "description": "Identificador único para rastreabilidade de cada produto",
-                                        "type": "integer",
-                                        "example": 1
-                                    },
-                                    "numero_serie": {
-                                        "description": "Número de série do produto",
                                         "type": "integer",
                                         "example": 1
                                     },

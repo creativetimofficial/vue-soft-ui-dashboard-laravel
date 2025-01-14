@@ -32,8 +32,7 @@ class RastreabilidadeController extends Controller
      *         @OA\JsonContent(
      *             type="object",
      *             properties={
-     *                 @OA\Property(property="id", type="integer", description="Identificador único para rastreabilidade de cada produto", example=1),
-                        @OA\Property(property="numero_serie", type="integer", description="Número de série do produto", example=1),
+     *                 @OA\Property(property="id", type="integer", description="Identificador único para rastreabilidade de cada produto", example=1),                        
                         @OA\Property(property="data_geracao", type="string", description="Data de geração do produto ou registro", example="2022-01-01"),
                         @OA\Property(property="responsavel_criacao", type="integer", description="Responsável pela criação do produto ou registro", example=1),
                         @OA\Property(property="responsavel_modificacao", type="integer", description="Responsável pela última modificação", example=1),
@@ -106,8 +105,7 @@ class RastreabilidadeController extends Controller
      *         @OA\JsonContent(
      *             type="object",
      *             properties={
-     *                 @OA\Property(property="id", type="integer", description="Identificador único para rastreabilidade de cada produto", example=1),
-                        @OA\Property(property="numero_serie", type="integer", description="Número de série do produto", example=1),
+     *                 @OA\Property(property="id", type="integer", description="Identificador único para rastreabilidade de cada produto", example=1),                        
                         @OA\Property(property="data_geracao", type="string", description="Data de geração do produto ou registro", example="2022-01-01"),
                         @OA\Property(property="responsavel_criacao", type="integer", description="Responsável pela criação do produto ou registro", example=1),
                         @OA\Property(property="responsavel_modificacao", type="integer", description="Responsável pela última modificação", example=1),
