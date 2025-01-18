@@ -104,7 +104,7 @@ export default {
   },
   data() {
     return {
-      title: "TekManager",
+      title: "TekLegacy",
       controls: "dashboardsExamples",
       isActive: "active",
       hasPermissions : false,

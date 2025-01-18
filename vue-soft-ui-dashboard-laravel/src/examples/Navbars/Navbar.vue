@@ -6,6 +6,14 @@
     data-scroll="true"
   >
     <div class="px-3 py-1 container-fluid">
+      <div class="d-flex flex-column align-items-center">
+        <!-- Add the styled text here -->
+        <div class="text-container text-center">
+          <h2 class="custom-text">Gerenciamento de nosso legado TEKSEA!</h2>
+          <div class="styled-line"></div>
+        </div>
+      </div>
+
       <breadcrumbs :current-page="currentRouteName" :text-white="textWhite" />
       <div
         id="navbar"
@@ -280,5 +288,23 @@ export default {
 <style>
 a:hover {
   cursor: pointer;
+}
+/* Add your custom styles here */
+.text-container {
+  margin-bottom: 20px; /* Adjust spacing as needed */
+}
+
+.custom-text {
+  font-size: 1.2rem; /* Adjust size as needed */
+  font-weight: bold;
+  color: #000; /* Adjust color if needed */
+}
+
+.styled-line {
+  height: 2px;
+  width: 100%;
+  max-width: 400px; /* Adjust width */
+  margin: 0 auto; /* Center the line */
+  background: linear-gradient(to right, purple, blue, teal, pink); /* Gradient style */
 }
 </style>

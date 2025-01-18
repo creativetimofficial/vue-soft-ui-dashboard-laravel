@@ -4,7 +4,7 @@
     <div class="container justify-content-between">
       <!-- Título com ênfase -->
       <router-link class="navbar-brand fw-bold fs-4" to="/dashboard">
-        TekManager
+        TekLegacy
       </router-link>
       
       <!-- Logotipo da TekSea alinhado à direita -->

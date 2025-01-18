@@ -4,13 +4,13 @@
       <div class="col-12">
         <div class="card">
           <div class="card-header pb-0">
-            <h5 class="mb-0">Bem-vindo ao TekManager</h5>
+            <h5 class="mb-0">Bem-vindo ao TekLegacy</h5>
           </div>
           <div class="card-body">
             <p class="text-sm">
-              O <strong>TekManager</strong> é um sistema integrado de gestão empresarial desenvolvido para
+              O <strong>TekLegacy</strong> é um sistema integrado de gestão empresarial desenvolvido para
               facilitar e otimizar a administração de suas operações. Com uma interface intuitiva e
-              ferramentas poderosas, o TekManager oferece controle completo sobre os processos de sua empresa, 
+              ferramentas poderosas, o TekLegacy oferece controle completo sobre os processos de sua empresa, 
               desde a gestão de clientes e produto até a rastreabilidade de produtos.
             </p>
             <p class="text-sm">
@@ -33,7 +33,7 @@
               <li>Gestão de Usuários: Controle de acesso e permissões para garantir a segurança das informações.</li>
             </ul>
             <p class="text-sm">
-              Aproveite ao máximo as capacidades do TekManager e leve a gestão da sua empresa para o próximo nível.
+              Aproveite ao máximo as capacidades do TekLegacy e leve a gestão da sua empresa para o próximo nível.
             </p>
             <p class="text-sm mb-0">
               <strong>Equipe TekSea</strong>
