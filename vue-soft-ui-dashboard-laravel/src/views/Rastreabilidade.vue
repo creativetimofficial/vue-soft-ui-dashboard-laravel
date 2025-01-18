@@ -29,7 +29,7 @@
               :pagination-options="{ enabled: true, perPageDropdown: [10, 25, 50, 100] }"
               :sort-options="{
                 enabled: true,
-                initialSortBy: {field: 'numero_serie', type: 'desc'}
+                initialSortBy: {field: 'id', type: 'desc'}
               }"
               >              
             </vue-good-table>
@@ -68,7 +68,7 @@ export default {
       isModalVisible: false,
       editingId: null,
       columns: [        
-        { label: "Número de Série", field: "numero_serie", sortable: true, type: 'number' },
+        { label: "Número de Série", field: "id", sortable: true, type: 'number' },
         { label: "PA (Ponto de Acabado)", field: "pa", sortable: true },
         { label: "Produto", field: "produto", sortable: true },
         { label: "PV", field: "pv", sortable: true, type: 'number' },        
