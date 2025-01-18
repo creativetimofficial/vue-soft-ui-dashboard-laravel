@@ -20,8 +20,10 @@
     "require-dev": {
         "fakerphp/faker": "^1.9.1",
         "laravel-json-api/testing": "^3.0",
+        "laravel-lang/lang": "^12.17",
         "laravel/pint": "^1.0",
         "laravel/sail": "^1.0.1",
+        "lucascudo/laravel-pt-br-localization": "^3.0",
         "mockery/mockery": "^1.4.4",
         "nunomaduro/collision": "^8.1",
         "phpunit/phpunit": "^10.0",
