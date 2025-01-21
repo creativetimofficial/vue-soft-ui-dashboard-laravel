@@ -9,10 +9,10 @@
                     <li v-for="(file, index) in localFiles" :key="index" class="file-item">
                         <span>{{ file.name }}</span>
                         <div class="file-actions">
-                            <button @click="downloadFile(file)" v-if="downlodPermission">
+                            <button v-if="downlodPermission" @click="downloadFile(file)">
                                 <i class="fas fa-download"></i>
                             </button>
-                            <button @click="deleteFile(file)" v-if="deletePermission">
+                            <button v-if="deletePermission" @click="deleteFile(file)">
                                 <i class="fas fa-trash button-red"></i>
                             </button>
                         </div>

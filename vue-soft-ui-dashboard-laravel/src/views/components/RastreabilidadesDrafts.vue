@@ -1,23 +1,24 @@
 <template>
-    <el-dialog v-model="isVisible" :title="Rascunhos" width="1500px" id="rastreabilidade_drafts">
+    <el-dialog id="rastreabilidade_drafts" v-model="isVisible" :title="Rascunhos" width="1500px">
         <div>
             <h4>Rascunhos</h4>
-            <vue-good-table :columns="columns" :rows="drafts" :search-options="{ enabled: true }"
+            <vue-good-table
+:columns="columns" :rows="drafts" :search-options="{ enabled: true }"
                 :pagination-options="{ enabled: true, perPageDropdown: [10, 25, 50, 100] }"
                 :sort-options="{ enabled: true }" :select-options="{
                     enabled: true,
                     selectOnCheckboxOnly: true,
                     disableSelectInfo: true
-                }" v-on:selected-rows-change="onSelectedRowsChange">
+                }" @selected-rows-change="onSelectedRowsChange">
             </vue-good-table>
             <br>
             <el-tooltip content="Apagar " placement="top">
-                <el-button type="danger" @click="deleteSelectedDrafts" :disabled="selectedRows.length == 0">
+                <el-button type="danger" :disabled="selectedRows.length == 0" @click="deleteSelectedDrafts">
                     <font-awesome-icon icon="trash" />
                 </el-button>
             </el-tooltip>
             <el-tooltip content="Carregar rascunho selecionado" placement="top">
-                <el-button type="confirm" @click="handleSelect" :disabled="selectedRows.length != 1">
+                <el-button type="confirm" :disabled="selectedRows.length != 1" @click="handleSelect">
                     <font-awesome-icon icon="edit" />
                 </el-button>
             </el-tooltip>
@@ -32,36 +33,14 @@ import secure_api from "../../services/secure-api";
 
 
 export default {
-    name: 'RastreabilidadesDrafts',    
+    name: 'RastreabilidadesDrafts',
+    components: {
+        VueGoodTable,
+    },    
     props: {
         reload : {
             type: Boolean,
             default: false,
-        },
-    },
-    watch: {
-        reload: {
-            emidiate: true,
-            handler(st) {
-                console.log('Reload:', st);
-                if (st) {
-                    this.fetchDrafts();
-                    this.$emit('reloaded');
-                }
-            }
-        },
-    },
-    components: {
-        VueGoodTable,
-    },
-    computed: {
-        isVisible: {
-            get() {
-                return this.modelValue;
-            },
-            set(value) {
-                this.$emit("update:modelValue", value);
-            },
         },
     },
     data() {
@@ -79,6 +58,28 @@ export default {
                 { label: 'Data de Envio', field: 'data_enviado', sortable: true },
             ],
         };
+    },
+    computed: {
+        isVisible: {
+            get() {
+                return this.modelValue;
+            },
+            set(value) {
+                this.$emit("update:modelValue", value);
+            },
+        },
+    },
+    watch: {
+        reload: {
+            emidiate: true,
+            handler(st) {
+                console.log('Reload:', st);
+                if (st) {
+                    this.fetchDrafts();
+                    this.$emit('reloaded');
+                }
+            }
+        },
     },
     mounted() {
         this.fetchDrafts();

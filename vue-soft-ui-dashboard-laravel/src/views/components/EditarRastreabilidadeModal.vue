@@ -1,10 +1,10 @@
 <template>
-    <el-dialog v-model="isVisible" :title="modalTitle" width="1000px" id="rastreabilidade_details">
+    <el-dialog id="rastreabilidade_details" v-model="isVisible" :title="modalTitle" width="1000px">
         <el-form label-width="220px">
-            <el-form-item label="Número de Série" v-if="this.id">
+            <el-form-item v-if="id" label="Número de Série">
                 <el-input v-model="rastreabilidade.id" readonly></el-input>
             </el-form-item>
-            <el-form-item label="Data de Geração" v-if="this.id">
+            <el-form-item v-if="id" label="Data de Geração">
                 <el-date-picker v-model="rastreabilidade.data_geracao" type="date" readonly></el-date-picker>
             </el-form-item>
             <el-form-item label="Responsável pela Criação">
@@ -12,11 +12,11 @@
             </el-form-item>
             <el-form-item label="Cliente">
                 <el-input v-model="clienteNome" readonly placeholder="Selecione um cliente"></el-input>
-                <el-button type="primary" @click="openBuscaClienteModal" v-if="userHasEditPermission">Buscar Cliente</el-button>
+                <el-button v-if="userHasEditPermission" type="primary" @click="openBuscaClienteModal">Buscar Cliente</el-button>
             </el-form-item>
             <el-form-item label="Produto">
                 <el-input v-model="produtoNome" readonly placeholder="Selecione um produto"></el-input>
-                <el-button type="primary" @click="openBuscaProdutoModal" v-if="userHasEditPermission">Buscar Produto</el-button>
+                <el-button v-if="userHasEditPermission" type="primary" @click="openBuscaProdutoModal">Buscar Produto</el-button>
             </el-form-item>
             <el-form-item label="PV">
                 <el-input v-model="rastreabilidade.pv" :readonly="!userHasEditPermission"></el-input>
@@ -40,7 +40,8 @@
                 <el-input v-model="rastreabilidade.n_fatura" :readonly="!userHasEditPermission"></el-input>
             </el-form-item>
             <el-form-item label="Data de Envio">
-                <el-date-picker v-model="rastreabilidade.data_enviado"
+                <el-date-picker
+v-model="rastreabilidade.data_enviado"
                     v-format-date="rastreabilidade.data_geracao" :readonly="!userHasEditPermission"></el-date-picker>
             </el-form-item>
             <el-form-item label="Garantia (dias)">
@@ -59,19 +60,21 @@
 
         <!-- Componentes de gerenciamento de arquivos -->
         <div style="display: flex; gap: 20px; margin-top: 20px;">
-            <FileManager ref="projetoFileManager" :title="'Projeto'" :type="'projeto'" :deletePermission="this.userHasDeletePermission" />
-            <FileManager ref="testesFileManager" :title="'Testes e Ensaios'" :type="'teste'" :deletePermission="this.userHasDeletePermission" />
-            <FileManager ref="manutencaoFileManager" :title="'Manutenção'" :type="'manutencao'" :deletePermission="this.userHasDeletePermission" />
-            <FileManager ref="documentosFileManager" :title="'Documentos Gerais'" :type="'documentos'" :deletePermission="this.userHasDeletePermission" />
+            <FileManager ref="projetoFileManager" :title="'Projeto'" :type="'projeto'" :delete-permission="userHasDeletePermission" />
+            <FileManager ref="testesFileManager" :title="'Testes e Ensaios'" :type="'teste'" :delete-permission="userHasDeletePermission" />
+            <FileManager ref="manutencaoFileManager" :title="'Manutenção'" :type="'manutencao'" :delete-permission="userHasDeletePermission" />
+            <FileManager ref="documentosFileManager" :title="'Documentos Gerais'" :type="'documentos'" :delete-permission="userHasDeletePermission" />
         </div>
         <!-- Fim dos componentes -->
 
         <template #footer>
-            <el-button @click="load_daft" type="primary" style="width: 140px;" v-if="userHasCreatePermission&&(!this.id)">Carregar Rascunho</el-button>
+            <el-button v-if="userHasCreatePermission&&(!id)" type="primary" style="width: 140px;" @click="load_daft">Carregar Rascunho</el-button>
             <el-button type="primary" style="width: 140px;" @click="showHistory">Histórico</el-button>
-            <el-button v-if="userHasEditPermission" type="primary" style="width: 140px;"
+            <el-button
+v-if="userHasEditPermission" type="primary" style="width: 140px;"
                 @click="saveChanges">Salvar</el-button>
-            <el-button v-if="userHasDeletePermission&&this.id" type="danger" style="width: 140px;"
+            <el-button
+v-if="userHasDeletePermission&&id" type="danger" style="width: 140px;"
                 @click="confirmDelete">Excluir</el-button>
         </template>
 
@@ -82,9 +85,10 @@
         <busca-produto-modal v-model="isBuscaProdutoModalVisible" @produto-selecionado="selecionarProduto" />
 
         <!-- Modal de rascunhos -->
-        <rastreabilidades-drafts v-model="isDraftsModalVisible" @draft-selecionado="selecionarDraft" :reload="reloadDrafts" @reloaded="draftsReloaded"/>
+        <rastreabilidades-drafts v-model="isDraftsModalVisible" :reload="reloadDrafts" @draft-selecionado="selecionarDraft" @reloaded="draftsReloaded"/>
 
-        <HistoryModal :rastreabilidade_id="id" :is-visible="isHistoryModalVisible" v-model="isHistoryModalVisible"
+        <HistoryModal
+v-model="isHistoryModalVisible" :rastreabilidade_id="id" :is-visible="isHistoryModalVisible"
             @update:is-visible="isHistoryModalVisible = $event" />
 
     </el-dialog>
@@ -122,6 +126,11 @@ export default {
             default: null,
         },
     },
+    setup() {
+        return {
+
+        };
+    },
     data() {
         return {
             rastreabilidade: this.createEmptyItem(),
@@ -137,11 +146,6 @@ export default {
             isDraftsModalVisible: false,
             loadedDraft: null,
             reloadDrafts: false,
-        };
-    },
-    setup() {
-        return {
-
         };
     },
     mounted() {

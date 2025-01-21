@@ -35,11 +35,13 @@
                     <td>{{ user.name }}</td>
                     <td>{{ user.email }}</td>
                     <td>
-                      <a class="actionButton cursor-pointer me-3" data-bs-toggle="tooltip" title="Editar Usuário"
+                      <a
+class="actionButton cursor-pointer me-3" data-bs-toggle="tooltip" title="Editar Usuário"
                         @click="editUser(user.id)">
                         <i class="fas fa-user-edit text-secondary"></i>
                       </a>
-                      <a class="actionButton deleteButton cursor-pointer" data-bs-toggle="tooltip"
+                      <a
+class="actionButton deleteButton cursor-pointer" data-bs-toggle="tooltip"
                         title="Excluir Usuário" @click="deleteUser(user.id)">
                         <i class="fas fa-trash text-secondary"></i>
                       </a>
@@ -49,7 +51,8 @@
               </table>
             </div>
           </div>
-          <div class="d-flex justify-content-center justify-content-sm-between flex-wrap"
+          <div
+class="d-flex justify-content-center justify-content-sm-between flex-wrap"
             style="padding: 24px 24px 0px">
             <div>
               <p>Mostrando {{ paginatedUsers.length }} de {{ users.length }} usuários</p>

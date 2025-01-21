@@ -45,7 +45,7 @@ class="text-xs ps-4 text-uppercase font-weight-bolder opacity-6"
         </h6>
       </li>
 
-      <li class="nav-item" v-if="hasPermissions">
+      <li v-if="hasPermissions" class="nav-item">
         <sidenav-collapse nav-text="Clientes" :to="{ name: 'Clientes' }">
           <template #icon>
             <users />
@@ -53,7 +53,7 @@ class="text-xs ps-4 text-uppercase font-weight-bolder opacity-6"
         </sidenav-collapse>
       </li>
 
-      <li class="nav-item" v-if="hasPermissions">
+      <li v-if="hasPermissions" class="nav-item">
         <sidenav-collapse nav-text="Produto" :to="{ name: 'Produtos' }">
           <template #icon>
             <box />
