@@ -59,7 +59,7 @@ v-model="rastreabilidade.data_enviado"
         </el-form>
 
         <!-- Componentes de gerenciamento de arquivos -->
-        <div style="display: flex; gap: 20px; margin-top: 20px;">
+        <div style="display: flex; gap: 20px; margin-top: 20px;" v-if="this.id">
             <FileManager ref="projetoFileManager" :title="'Projeto'" :type="'projeto'" :delete-permission="userHasDeletePermission" />
             <FileManager ref="testesFileManager" :title="'Testes e Ensaios'" :type="'teste'" :delete-permission="userHasDeletePermission" />
             <FileManager ref="manutencaoFileManager" :title="'Manutenção'" :type="'manutencao'" :delete-permission="userHasDeletePermission" />
