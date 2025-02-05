@@ -5,7 +5,7 @@ namespace App\Http;
 /**
  * @OA\Info(
  *      version="1.0.0",
- *      title="TekManager Sistema de Gestão Integrado",
+ *      title="Teklegacy Sistema de Gestão Integrado",
  *      description="Documentação geral da API de acesso aos dados",
  *      @OA\Contact(
  *          email="cesar@berci.com.br"
