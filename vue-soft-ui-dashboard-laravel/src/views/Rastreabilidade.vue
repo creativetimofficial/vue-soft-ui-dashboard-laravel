@@ -114,7 +114,12 @@ export default {
         { label: "Produto", field: "produto", sortable: true },
         { label: "PV", field: "pv", sortable: true, type: 'number' },
         { label: "OF", field: "codigo_oferta", sortable: true },
-        { label: "Data de Envio", field: "data_enviado", sortable: true },
+        { 
+          label: "Data de Envio", 
+          field: "data_enviado", 
+          sortable: true, 
+          formatFn: (value) => value ? value : "NÃO INFORMADO"
+        },
         { label: "Status da Garantia", field: "status_garantia", sortable: true },
       ],
       filtros: {
