@@ -35,7 +35,7 @@ import formatDate from './directives/formatDate';
 
 import axios from "axios";
 
-const API_URL = process.env.VUE_APP_API_BASE_URL || 'http://localhost:8080';
+const API_URL = process.env.VUE_APP_API_BASE_URL;
 
 async function getCsrfCookie() {
   try {
