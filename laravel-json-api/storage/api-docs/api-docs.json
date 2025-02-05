@@ -1,7 +1,7 @@
 {
     "openapi": "3.0.0",
     "info": {
-        "title": "TekManager Sistema de Gestão Integrado",
+        "title": "Teklegacy Sistema de Gestão Integrado",
         "description": "Documentação geral da API de acesso aos dados",
         "contact": {
             "email": "cesar@berci.com.br"
