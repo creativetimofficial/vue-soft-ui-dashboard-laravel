@@ -116,12 +116,16 @@ export default {
         }),
   },
   mounted() {
-    this.getProfile().then(() => {
-      if (this.profile) {
-        this.hasPermissions = ['root', 'create_rastreabilidade']
-        .some(permission => this.profile.permissions.includes(permission));        
-      }
-    });
+    try {
+      this.getProfile().then(() => {
+        if (this.profile.permissions) {
+          this.hasPermissions = ['root', 'create_rastreabilidade']
+          .some(permission => this.profile.permissions.includes(permission));        
+        }
+      });
+    } catch (error) {
+      console.log(error);
+    }
 
   },
   methods: {

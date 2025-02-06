@@ -7,10 +7,14 @@ const API_URL = process.env.VUE_APP_API_BASE_URL + '/';
 
 export default {
   async getProfile() {
-    const response = await axios.get(API_URL + "me", {
-      headers: authHeader(),
-    });
-    return dataFormatter.deserialize(response.data);
+    try {
+      const response = await axios.get(API_URL + "me", {
+        headers: authHeader(),
+      });
+      return dataFormatter.deserialize(response.data);
+    } catch (error) {
+      return error.response.data;
+    }
   },
 
   async uploadPic(object) {

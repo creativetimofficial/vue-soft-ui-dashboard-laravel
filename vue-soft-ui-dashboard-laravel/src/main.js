@@ -33,19 +33,6 @@ import 'element-plus/dist/index.css'
 
 import formatDate from './directives/formatDate';
 
-import axios from "axios";
-
-const API_URL = process.env.VUE_APP_API_BASE_URL;
-
-async function getCsrfCookie() {
-  try {
-    await axios.get(`${API_URL}/sanctum/csrf-cookie`);
-  } catch (e) {
-    console.log("Não foi possível obter o cookie CSRF", e);
-  }
-}
-
-getCsrfCookie();
 
 library.add(faEdit, faTrash);
 
