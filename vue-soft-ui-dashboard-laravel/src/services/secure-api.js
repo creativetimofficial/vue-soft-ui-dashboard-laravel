@@ -11,6 +11,7 @@ const secure_api = axios.create({
 secure_api.interceptors.request.use(
   (config) => {
     const token = JSON.parse(localStorage.getItem("userF")); // Busca o token salvo no localStorage
+    console.log("TOKEN DE ACESSO:", token);
     if (token) {
       config.headers.Authorization = `Bearer ${token}`; // Adiciona o token no cabeçalho
     }

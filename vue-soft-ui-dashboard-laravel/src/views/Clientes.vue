@@ -20,20 +20,17 @@
           </div>
           <div class="px-4 pb-4 card-body">
             <div>
-              <vue-good-table
-:columns="columns" :rows="clientes" :search-options="{ enabled: true }"
+              <vue-good-table :columns="columns" :rows="clientes" :search-options="{ enabled: true }"
                 :pagination-options="{ enabled: true, perPageDropdown: [10, 25, 50, 100] }">
                 <template #table-row="props">
                   <span v-if="props.column.field === 'actions'">
                     <tippy content="Editar">
-                      <font-awesome-icon
-icon="edit" class="text-primary cursor-pointer"
+                      <font-awesome-icon icon="edit" class="text-primary cursor-pointer"
                         @click="editCliente(props.row.id)" />
                     </tippy>
 
                     <tippy content="Excluir">
-                      <font-awesome-icon
-icon="trash" class="text-danger cursor-pointer ms-3"
+                      <font-awesome-icon icon="trash" class="text-danger cursor-pointer ms-3"
                         @click="deleteCliente(props.row.id)" />
                     </tippy>
                   </span>
@@ -49,37 +46,37 @@ icon="trash" class="text-danger cursor-pointer ms-3"
 
   <!-- Modal para Edição -->
   <el-dialog v-model="isModalVisible" title="Editar Cliente" width="600px">
-  <el-form label-width="120px">
-    <el-form-item label="Nome">
-      <el-input v-model="selectedCliente.nome"></el-input>
-    </el-form-item>
-    <el-form-item label="CNPJ/CPF">
-      <el-input v-model="selectedCliente.cnpj_cpf"></el-input>
-    </el-form-item>
-    <el-form-item label="Nome Fantasia">
-      <el-input v-model="selectedCliente.nome_fantasia"></el-input>
-    </el-form-item>
-    <el-form-item label="UF">
-      <el-input v-model="selectedCliente.uf"></el-input>
-    </el-form-item>
-    <el-form-item label="Cidade">
-      <el-input v-model="selectedCliente.cidade"></el-input>
-    </el-form-item>
-    <el-form-item label="Representante">
-      <el-input v-model="selectedCliente.representante"></el-input>
-    </el-form-item>
-    <el-form-item label="Situação">
-      <el-select v-model="selectedCliente.situacao" placeholder="Selecione">
-        <el-option label="Ativo" value="ativo"></el-option>
-        <el-option label="Inativo" value="inativo"></el-option>
-      </el-select>
-    </el-form-item>
-  </el-form>
-  <template #footer>
-    <el-button @click="closeModal">Cancelar</el-button>
-    <el-button type="primary" @click="saveChanges">Salvar</el-button>
-  </template>
-</el-dialog>
+    <el-form label-width="120px">
+      <el-form-item label="Nome">
+        <el-input v-model="selectedCliente.nome"></el-input>
+      </el-form-item>
+      <el-form-item label="CNPJ/CPF">
+        <el-input v-model="selectedCliente.cnpj_cpf"></el-input>
+      </el-form-item>
+      <el-form-item label="Nome Fantasia">
+        <el-input v-model="selectedCliente.nome_fantasia"></el-input>
+      </el-form-item>
+      <el-form-item label="UF">
+        <el-input v-model="selectedCliente.uf"></el-input>
+      </el-form-item>
+      <el-form-item label="Cidade">
+        <el-input v-model="selectedCliente.cidade"></el-input>
+      </el-form-item>
+      <el-form-item label="Representante">
+        <el-input v-model="selectedCliente.representante"></el-input>
+      </el-form-item>
+      <el-form-item label="Situação">
+        <el-select v-model="selectedCliente.situacao" placeholder="Selecione">
+          <el-option label="Ativo" value="ativo"></el-option>
+          <el-option label="Inativo" value="inativo"></el-option>
+        </el-select>
+      </el-form-item>
+    </el-form>
+    <template #footer>
+      <el-button @click="closeModal">Cancelar</el-button>
+      <el-button type="primary" @click="saveChanges">Salvar</el-button>
+    </template>
+  </el-dialog>
 
 </template>
 
@@ -118,10 +115,10 @@ export default {
     };
   },
   mounted() {
-    this.fetchClientes();    
+    this.fetchClientes();
     this.getProfile().then(() => {
       console.log(this.profile);
-    });    
+    });
   },
   methods: {
     ...mapActions('profile', ['getProfile']),

@@ -3,6 +3,7 @@ use App\Http\Controllers\RastreabilidadesDraftController;
 use App\Http\Controllers\RastreabilidadesLogController;
 use App\Http\Controllers\ClienteController;
 use App\Http\Controllers\ProdutoController;
+use App\Http\Controllers\UserController;
 use App\Http\Controllers\RastreabilidadeController;
 use App\Http\Controllers\RastreabilidaeFriendlyController;
 use App\Http\Controllers\CustomClienteController;
@@ -75,3 +76,6 @@ Route::get('v2/files/download/{rastreabilidade_id}/{type}/{filename}/{frendly_na
 Route::get('v2/test', function () {
     return 'Middleware funcionando!';
 })->middleware('validate.rastreabilidade');
+
+
+Route::put('/users/{id}/password', [UserController::class, 'updatePassword'])->middleware('auth:sanctum');

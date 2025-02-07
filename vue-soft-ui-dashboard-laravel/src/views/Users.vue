@@ -1,162 +1,124 @@
 <template>
-  <div class="py-4 container-fluid">
-    <div class="form-group">
-    </div>
-    <div class="row">
-      <div class="col-12">
-        <div class="card">
-          <!-- Card header -->
-          <div class="pb-0 card-header">
-            <div class="d-lg-flex">
-              <div>
-                <h5 class="mb-0">Lista de Usuários do Sistema</h5>
-              </div>
-              <div class="my-auto mt-4 ms-auto mt-lg-0">
-                <div class="my-auto ms-auto">
-                  <a class="mb-0 btn bg-gradient-success btn-sm" @click="addUser">
-                    +&nbsp; Novo Usuário
-                  </a>
-                </div>
-              </div>
-            </div>
+  <div>
+    <BaseHeader title="Usuários" />
+    <Card>
+      <CardContent>
+        <div class="px-4 pb-4 card-body">
+            <vue-good-table :columns="columns" :rows="users" v-on:row-click="handleRowClick"
+              :search-options="{ enabled: true }"
+              :pagination-options="{ enabled: true, perPageDropdown: [10, 25, 50, 100] }" :sort-options="{
+                enabled: true,
+                initialSortBy: { field: 'attributes.name', type: 'desc' }
+              }">
+            </vue-good-table>
           </div>
-          <div class="px-0 pb-0 card-body">
-            <div class="table-responsive">
-              <table id="users-list" ref="usersList" class="table table-flush">
-                <thead class="thead-light">
-                  <tr>
-                    <th>Nome</th>
-                    <th>Email</th>
-                    <th>Ações</th>
-                  </tr>
-                </thead>
-                <tbody class="text-sm">
-                  <tr v-for="user in users" :key="user.id">
-                    <td>{{ user.name }}</td>
-                    <td>{{ user.email }}</td>
-                    <td>
-                      <a
-class="actionButton cursor-pointer me-3" data-bs-toggle="tooltip" title="Editar Usuário"
-                        @click="editUser(user.id)">
-                        <i class="fas fa-user-edit text-secondary"></i>
-                      </a>
-                      <a
-class="actionButton deleteButton cursor-pointer" data-bs-toggle="tooltip"
-                        title="Excluir Usuário" @click="deleteUser(user.id)">
-                        <i class="fas fa-trash text-secondary"></i>
-                      </a>
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-          <div
-class="d-flex justify-content-center justify-content-sm-between flex-wrap"
-            style="padding: 24px 24px 0px">
-            <div>
-              <p>Mostrando {{ paginatedUsers.length }} de {{ users.length }} usuários</p>
-            </div>
-            <ul class="pagination pagination-success pagination-md">
-              <li class="page-item prev-page" :class="{ disabled: currentPage === 1 }">
-                <a class="page-link" aria-label="Previous" @click="prevPage">
-                  <span aria-hidden="true">
-                    <i class="fa fa-angle-left" aria-hidden="true"></i>
-                  </span>
-                </a>
-              </li>
-              <li v-for="page in totalPages" :key="page" class="page-item" :class="{ active: currentPage === page }">
-                <a class="page-link" style="color: white" @click="setPage(page)">
-                  {{ page }}
-                </a>
-              </li>
-              <li class="page-item next-page" :class="{ disabled: currentPage === totalPages }">
-                <a class="page-link" aria-label="Next" @click="nextPage">
-                  <span aria-hidden="true">
-                    <i class="fa fa-angle-right" aria-hidden="true"></i>
-                  </span>
-                </a>
-              </li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
+      </CardContent>
+    </Card>
+
+    <!-- Modal para Edição de Usuário -->
+  <el-dialog v-model="isModalVisible" title="Editar Usuário" width="600px">
+    <el-form label-width="120px">
+      <el-form-item label="Nome">
+        <el-input v-model="selectedUser.attributes.name"></el-input>
+      </el-form-item>
+      <el-form-item label="Email">
+        <el-input v-model="selectedUser.attributes.email"></el-input>
+      </el-form-item>
+
+      <el-form-item label="Senha">
+        <el-input
+          v-model="selectedUser.attributes.new_password"
+          type="password"
+          placeholder="Digite a nova senha"
+        ></el-input>
+      </el-form-item>
+      <el-form-item>
+        <el-button v-if="this.selectedUser.attributes.new_password" type="primary" @click="changePassword">Alterar Senha</el-button>
+      </el-form-item>
+      
+    </el-form>
+    <template #footer>
+      <el-button @click="closeModal">Cancelar</el-button>
+      <el-button type="primary" @click="saveChanges">Salvar</el-button>
+    </template>
+  </el-dialog>
   </div>
 </template>
 
 <script>
-import axios from "axios";
-
-const API_URL = process.env.VUE_APP_API_BASE_URL + "/";
+import secure_api from "../services/secure-api";
+import { VueGoodTable } from "vue-good-table-next";
+import "vue-good-table-next/dist/vue-good-table-next.css";
 
 export default {
-  name: "Users",
+  name: "Rastreabilidade",
+  components: {
+    VueGoodTable,       
+  },
   data() {
     return {
       users: [],
-      currentPage: 1,
-      itemsPerPage: 10,
+      isModalVisible: false, // Controle de visibilidade do modal
+      selectedUser: null,
+      columns: [
+        { label: "Nome", field: "attributes.name", sortable: true },
+        { label: "E-mail", field: "attributes.email", sortable: true },
+      ],
     };
   },
   computed: {
-    paginatedUsers() {
-      const start = (this.currentPage - 1) * this.itemsPerPage;
-      const end = start + this.itemsPerPage;
-      return this.users.slice(start, end);
-    },
-    totalPages() {
-      return Math.ceil(this.users.length / this.itemsPerPage);
-    },
+    
   },
-  created() {
+  mounted() {
     this.fetchUsers();
   },
   methods: {
+    handleRowClick(params) {
+      console.log("linha clicada", params);
+      this.openEditModal(params.row);
+    },
+    handleDeleted() {
+      console.log("usuário deletado");
+    },
     fetchUsers() {
-      const token = JSON.parse(localStorage.getItem("userF"));
-  
-  
+      secure_api
+        .get(`${process.env.VUE_APP_API_BASE_URL}/users`)
 
-    // Faz a requisição usando as configurações diretamente no axios.get
-    axios
-      .get(`${API_URL}users`, {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-      })
-      .then((response) => {
-        this.users = response.data;
-        console.log("Usuários carregados com sucesso:", this.users);
-      })
-      .catch((error) => {
-        console.error("Erro ao buscar usuários:", error.response?.data || error.message);
-      });
-},
-
-    addUser() {
-      // Lógica para adicionar um novo usuário
+        .then((response) => {
+          const user_data = response.data.data;
+          if (user_data && user_data.length > 0) {
+            this.users = user_data;
+          } else {
+            console.error("Nenhum registro de rastreabilidade encontrado.");
+          }
+        })
+        .catch((error) => {
+          console.error("Erro ao buscar usuários:", error);
+        });
     },
-    editUser(id) {
-      // Lógica para editar o usuário
-      console.log("Editar usuário:", id);
+    openAddModal() {
+      this.isModalVisible = true;
     },
-    deleteUser(id) {
-      // Lógica para excluir o usuário
-      console.log("Excluir usuário:", id);
+    openEditModal(user) {
+      console.log("Abrindo modal de edição para o usuário com id", user);
+      this.selectedUser = user;
+      this.isModalVisible = true;
     },
-    setPage(page) {
-      this.currentPage = page;
+    closeModal() {
+      this.isModalVisible = false;
     },
-    prevPage() {
-      if (this.currentPage > 1) {
-        this.currentPage--;
-      }
-    },
-    nextPage() {
-      if (this.currentPage < this.totalPages) {
-        this.currentPage++;
-      }
+    changePassword() {
+      secure_api
+        .put(`${process.env.VUE_APP_API_BASE_URL}/users/${this.selectedUser.id}/password`, {
+          password: this.selectedUser.attributes.new_password,
+        })
+        .then((response) => {
+          console.log("Senha alterada com sucesso", response);
+          this.closeModal();
+        })
+        .catch((error) => {
+          console.error("Erro ao alterar senha:", error);
+        });
     },
   },
 };

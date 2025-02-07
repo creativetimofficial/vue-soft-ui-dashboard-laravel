@@ -31,13 +31,13 @@ class UserController extends Controller
      *             type="object",
      *             properties={
      *                 @OA\Property(property="id", type="integer", ),
-                 *                 @OA\Property(property="name", type="string", ),
-                 *                 @OA\Property(property="email", type="string", ),
-                 *                 @OA\Property(property="email_verified_at", type="string", ),
-                 *                 @OA\Property(property="password", type="string", ),
-                 *                 @OA\Property(property="remember_token", type="string", ),
-                 *                 @OA\Property(property="created_at", type="string", ),
-                 *                 @OA\Property(property="updated_at", type="string", )
+     *                 @OA\Property(property="name", type="string", ),
+     *                 @OA\Property(property="email", type="string", ),
+     *                 @OA\Property(property="email_verified_at", type="string", ),
+     *                 @OA\Property(property="password", type="string", ),
+     *                 @OA\Property(property="remember_token", type="string", ),
+     *                 @OA\Property(property="created_at", type="string", ),
+     *                 @OA\Property(property="updated_at", type="string", )
      *             }
      *         )
      *     ),
@@ -85,13 +85,13 @@ class UserController extends Controller
      *             type="object",
      *             properties={
      *                 @OA\Property(property="id", type="integer", ),
-                 *                 @OA\Property(property="name", type="string", ),
-                 *                 @OA\Property(property="email", type="string", ),
-                 *                 @OA\Property(property="email_verified_at", type="string", ),
-                 *                 @OA\Property(property="password", type="string", ),
-                 *                 @OA\Property(property="remember_token", type="string", ),
-                 *                 @OA\Property(property="created_at", type="string", ),
-                 *                 @OA\Property(property="updated_at", type="string", )
+     *                 @OA\Property(property="name", type="string", ),
+     *                 @OA\Property(property="email", type="string", ),
+     *                 @OA\Property(property="email_verified_at", type="string", ),
+     *                 @OA\Property(property="password", type="string", ),
+     *                 @OA\Property(property="remember_token", type="string", ),
+     *                 @OA\Property(property="created_at", type="string", ),
+     *                 @OA\Property(property="updated_at", type="string", )
      *             }
      *         )
      *     ),
@@ -123,5 +123,18 @@ class UserController extends Controller
         $user = User::where('id', $id)->firstOrFail();
         $user->delete();
         return response()->json(null, 204);
+    }
+
+    public function updatePassword(Request $request, $id)
+    {
+        $request->validate([
+            'password' => 'required|min:8|confirmed',
+        ]);
+
+        $user = User::findOrFail($id);
+        $user->password = Hash::make($request->password);
+        $user->save();
+
+        return response()->json(['message' => 'Senha alterada com sucesso.']);
     }
 }

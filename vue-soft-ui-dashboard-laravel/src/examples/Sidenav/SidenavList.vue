@@ -30,7 +30,7 @@ class="text-xs ps-4 text-uppercase font-weight-bolder opacity-6"
           </template>
         </sidenav-collapse>
       </li>
-      <li class="nav-item">
+      <li v-if="isRootUser" class="nav-item">
         <sidenav-collapse nav-text="Usuários" :to="{ name: 'Users' }">
           <template #icon>
             <switches />
@@ -108,6 +108,7 @@ export default {
       controls: "dashboardsExamples",
       isActive: "active",
       hasPermissions : false,
+      isRootUser: false,
     };
   },
   computed:{
@@ -120,7 +121,8 @@ export default {
       this.getProfile().then(() => {
         if (this.profile.permissions) {
           this.hasPermissions = ['root', 'create_rastreabilidade']
-          .some(permission => this.profile.permissions.includes(permission));        
+          .some(permission => this.profile.permissions.includes(permission));   
+          this.isRootUser = this.profile.permissions.includes('root');     
         }
       });
     } catch (error) {

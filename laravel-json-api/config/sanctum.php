@@ -15,16 +15,16 @@ return [
     |
     */
 
-    /*'stateful' => explode(',', env('SANCTUM_STATEFUL_DOMAINS', sprintf(
+    'stateful' => explode(',', env('SANCTUM_STATEFUL_DOMAINS', sprintf(
         '%s%s',
-        'localhost,localhost:3000,44.208.230.13,44.208.230.13:2080,127.0.0.1,127.0.0.1:8000,::1,berci.online',
+        'localhost,localhost:2080,44.208.230.13,44.208.230.13:2080,berci.online,teksea.com.br,127.0.0.1,127.0.0.1:8000,::1',
         Sanctum::currentApplicationUrlWithPort()
-    ))),*/
+    ))),/*
     'stateful' => array_merge(
         explode(',', env('SANCTUM_STATEFUL_DOMAINS', 'localhost,localhost:3000,44.208.230.13,44.208.230.13:2080,127.0.0.1,127.0.0.1:8000,::1,berci.online')),
         [request()->getHost()], // Adiciona automaticamente o domínio da requisição
         [Sanctum::currentApplicationUrlWithPort()]
-    ),
+    ),*/
 
     /*
     |--------------------------------------------------------------------------
