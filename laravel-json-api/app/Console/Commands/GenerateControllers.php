@@ -233,6 +233,8 @@ class GenerateControllers extends Command
 
     protected function updateApiFile($controllerImports, $routeDeclarations)
     {
+        // manual task!
+        /*
         $apiFilePath = base_path('routes/api.php');
         $existingContent = File::get($apiFilePath);
 
@@ -247,5 +249,7 @@ class GenerateControllers extends Command
         $newContent .= "\n" . $routeDeclarations;
 
         File::put($apiFilePath, $newContent);
+        */
+        return;
     }
 }
