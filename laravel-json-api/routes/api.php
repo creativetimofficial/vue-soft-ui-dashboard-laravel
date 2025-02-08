@@ -78,4 +78,4 @@ Route::get('v2/test', function () {
 })->middleware('validate.rastreabilidade');
 
 
-Route::put('v2/users/{id}/password', [UserController::class, 'updatePassword'])->middleware('auth:sanctum');
+Route::put('v2/users/{id}/password', [UserController::class, 'updatePassword'])->middleware('auth:api');
