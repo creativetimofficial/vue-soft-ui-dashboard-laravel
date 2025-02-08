@@ -56,6 +56,7 @@ Route::apiResource('v2/rastreabilidades', RastreabilidadeController::class)->mid
 Route::apiResource('v2/rastreabilidades_drafts', RastreabilidadesDraftController::class);
 Route::apiResource('v2/produtos', ProdutoController::class);
 Route::apiResource('v2/usuarios', CustonUserControler::class);
+Route::apiResource('v2/user_manager', UserController::class)->middleware('auth:api');
 Route::apiResource('v2/rastreabilidades_logs', RastreabilidadesLogController::class);
 Route::apiResource('v2/files', FileServerController::class)->middleware('auth:api');
 

@@ -24,21 +24,21 @@
         <el-form-item label="Email">
           <el-input v-model="selectedUser.attributes.email"></el-input>
         </el-form-item>
-
-        <el-form-item label="Senha">
-          <el-input v-model="selectedUser.attributes.new_password" type="password"
-            placeholder="Digite a nova senha"></el-input>
-        </el-form-item>
-        <el-form-item>
-          <soft-dark-button @click="changePassword" v-if="this.selectedUser.attributes.new_password">
-            <span>Alterar Senha</span>
-          </soft-dark-button>
-        </el-form-item>
-
-      </el-form>
-      <template #footer>
         <soft-dark-button width="140px" @click="saveChanges"><span>Salvar</span></soft-dark-button>
         <soft-dark-button width="140px" @click="closeModal"><span>Cancelar</span></soft-dark-button>
+
+        <el-divider></el-divider>
+
+        <el-label>Gerenciamento de Senha</el-label>
+        <el-form-item label="Nova Senha">
+        <el-input v-model="selectedUser.attributes.new_password" type="password"
+            placeholder="Digite a nova senha"></el-input>
+        </el-form-item>
+        <soft-dark-button @click.prevent="changePassword" v-if="this.selectedUser.attributes.new_password"><span>Alterar
+            Senha</span> </soft-dark-button>
+      </el-form>
+      <template #footer>
+
       </template>
     </el-dialog>
   </div>
@@ -49,6 +49,7 @@ import secure_api from "../services/secure-api";
 import { VueGoodTable } from "vue-good-table-next";
 import "vue-good-table-next/dist/vue-good-table-next.css";
 import SoftDarkButton from "@/components/SoftDarkButton.vue";
+import showSwal from "/src/mixins/showSwal.js";
 
 export default {
   name: "Rastreabilidade",
@@ -108,6 +109,31 @@ export default {
     closeModal() {
       this.isModalVisible = false;
     },
+    async saveChanges() {
+      console.log("Salvando alterações para o usuário", this.selectedUser);
+      try {
+        let response = await secure_api
+          .put(`${process.env.VUE_APP_API_BASE_URL}/user_manager/${this.selectedUser.id}`, {
+            name: this.selectedUser.attributes.name,
+            email: this.selectedUser.attributes.email,
+          });
+        console.log("Usuário atualizado com sucesso", response);
+        showSwal.methods.showSwal({
+          type: "success",
+          message: "Usuário atualizado com sucesso!",
+          width: 500,
+        });
+      }
+      catch (error) {
+        console.error("Erro ao atualizar usuário:", error);
+        showSwal.methods.showSwal({
+          type: "error",
+          message: "Erro ao atualizar usuário!",
+          width: 500,
+        });
+      };
+      this.closeModal();
+    },
     changePassword() {
       secure_api
         .put(`${process.env.VUE_APP_API_BASE_URL}/users/${this.selectedUser.id}/password`, {
@@ -115,10 +141,20 @@ export default {
         })
         .then((response) => {
           console.log("Senha alterada com sucesso", response);
+          showSwal.methods.showSwal({
+            type: "success",
+            message: "Senha alterada com sucesso!",
+            width: 500,
+          });
           this.closeModal();
         })
         .catch((error) => {
           console.error("Erro ao alterar senha:", error);
+          showSwal.methods.showSwal({
+            type: "error",
+            message: "Erro ao alterar senha!",
+            width: 500,
+          });
         });
     },
   },

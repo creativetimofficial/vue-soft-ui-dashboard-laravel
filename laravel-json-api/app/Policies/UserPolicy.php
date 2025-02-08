@@ -58,7 +58,7 @@ class UserPolicy
         if ($user->hasPermission('root')) {
             return true;
         }
-        return true;
+        return false;
     }
 
     /**
