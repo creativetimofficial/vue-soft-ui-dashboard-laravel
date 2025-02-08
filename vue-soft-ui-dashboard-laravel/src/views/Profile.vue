@@ -224,7 +224,11 @@ export default {
       this.loading2 = true;
 
       try {
-        await this.$store.dispatch("profile/updateProfile", this.profileChange);
+        this.newUserData = {
+          name: this.profileChange.name,
+          email: this.profileChange.email,
+        };
+        await this.$store.dispatch("profile/updateProfile", this.newUserData);
         showSwal.methods.showSwal({
           type: "success",
           message: "Profile updated successfully!",
