@@ -1,0 +1,154 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "⚙️P",
+      "type": "shell",
+      "command": "cp .env .env_back && cp .env_prod .env && ${command:workbench.action.tasks.runTask} build && cp .env_back .env && rm .env_back",
+      "problemMatcher": [],
+      "detail": "Build for production",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "showReuseMessage": false,
+        "clear": true
+      },
+      "dependsOn": [
+        "build"
+      ],
+      "dependsOrder": "sequence"
+    },
+    {
+      "label": "⚙️D",
+      "type": "shell",
+      "command": "cp .env .env_back && cp .env_debug .env && ${command:workbench.action.tasks.runTask} build && cp .env_back .env && rm .env_back",
+      "problemMatcher": [],
+      "detail": "Build for debug",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "showReuseMessage": false,
+        "clear": true
+      },
+      "dependsOn": [
+        "build"
+      ],
+      "dependsOrder": "sequence"
+    },
+    {
+      "label": "build",
+      "type": "shell",
+      "command": "npm",
+      "args": [
+        "run",
+        "build"
+      ],
+      "problemMatcher": [],
+      "detail": "Build for debug",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "statusbar": {
+          "hide": true
+        }
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "showReuseMessage": false,
+        "clear": true,
+      },
+    },
+    {
+      "label": "🏃‍♂️",
+      "type": "shell",
+      "command": "npm",
+      "args": [
+        "run",
+        "dev"
+      ],
+      "problemMatcher": [],
+      "detail": "Run the dev server",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "showReuseMessage": false,
+        "clear": true
+      }
+    },
+    {
+      "label": "🔄",
+      "type": "shell",
+      "command": "rsync",
+      "args": [
+        "-avz",
+        "--exclude",
+        ".git",
+        "--exclude",
+        "node_modules",
+        "-e",
+        "ssh -i ~/.ssh/k2on_2024_b.pem",
+        "${workspaceFolder}/dist/",
+        "admin@44.208.230.13:~/laravel-json-api/public/"
+      ],
+      "problemMatcher": [],
+      "detail": "Synchronize project with the debug server",
+      "group": {
+        "kind": "build",
+        "isDefault": false
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "showReuseMessage": false,
+        "clear": true
+      }
+    },
+    {
+      "label": "Prepare for production",
+      "type": "shell",
+      "command": "rsync",
+      "args": [
+        "-avz",
+        "-e",
+        "ssh -i ~/.ssh/k2on_2024_b.pem",
+        "${workspaceFolder}/dist",
+        "admin@44.208.230.13:~/laravel-json-api/public"
+      ],
+      "problemMatcher": [],
+      "detail": "Deploy Laravel project to debug server.",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "showReuseMessage": false,
+        "clear": true
+      },
+      "dependsOrder": "sequence",
+      "dependsOn": [
+        "⚙️"
+      ]
+    }
+  ]
+}

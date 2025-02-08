@@ -21,12 +21,17 @@ class GenerateModels extends Command
     {
         $tables = $this->argument('tables');
 
+        // Remove the users table from the list of tables
+        if (in_array('users', $tables)) {
+            $tables = array_diff($tables, ['users']);
+        }
+
         if (empty($tables)) {
             $this->error("No tables specified. Please provide the tables you want to generate models for.");
             return;
         }
 
-        $tableKey = 'Tables_in_' . env('DB_DATABASE');
+        $tableKey = 'Tables_in_' . env('DB_DATABASE');        
 
         foreach ($tables as $tableName) {
             $modelName = ucfirst(Str::camel(Str::singular($tableName)));

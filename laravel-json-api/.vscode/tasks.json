@@ -1,0 +1,58 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "⚙️",
+      "type": "shell",
+      "command": "sh",
+      "args": [
+        "-c",
+        "php artisan generate:models rastreabilidades && php artisan generate:controllers rastreabilidades && php artisan generate:models rastreabilidades_logs && php artisan generate:controllers rastreabilidades_logs"
+      ],
+      "problemMatcher": [],
+      "detail": "Task to generate Laravel models and controllers for rastreabilidades and rastreabilidades_logs",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "showReuseMessage": false,
+        "clear": true
+      }
+    },
+    {
+      "label": "🚀D",
+      "type": "shell",
+      "command": "rsync",
+      "args": [
+        "-avz",
+        "--exclude",
+        ".git/",
+        "--exclude",
+        "node_modules/",
+        "--exclude",
+        "storage/logs/",
+        "-e",
+        "ssh -i ~/.ssh/k2on_2024_b.pem",
+        "${workspaceFolder}/",
+        "admin@44.208.230.13:~/laravel-json-api/"
+      ],
+      "problemMatcher": [],
+      "detail": "Deploy Laravel project to debug server.",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "showReuseMessage": false,
+        "clear": true
+      }
+    }
+  ]
+}

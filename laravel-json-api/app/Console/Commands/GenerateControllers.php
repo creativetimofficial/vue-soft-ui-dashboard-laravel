@@ -21,6 +21,11 @@ class GenerateControllers extends Command
     {
         $tables = $this->argument('tables');
 
+        // Remove the users table from the list of tables
+        if (in_array('users', $tables)) {
+            $tables = array_diff($tables, ['users']);
+        }
+
         if (empty($tables)) {
             $this->error("No tables specified. Please provide the tables you want to generate controllers for.");
             return;

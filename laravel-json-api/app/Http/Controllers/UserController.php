@@ -125,6 +125,86 @@ class UserController extends Controller
         return response()->json(null, 204);
     }
 
+    /**
+     * @OA\Put(
+     *     path="/users/{id}/password",
+     *     summary="Atualiza a senha do usuário",
+     *     description="Permite que um usuário atualize sua senha. A nova senha deve ter pelo menos 8 caracteres e ser confirmada.",
+     *     operationId="updatePassword",
+     *     tags={"Usuários"},
+     *     security={{"bearerAuth": {}}},
+     * 
+     *     @OA\Parameter(
+     *         name="id",
+     *         in="path",
+     *         required=true,
+     *         description="ID do usuário cujo senha será alterada.",
+     *         @OA\Schema(type="integer", example=1)
+     *     ),
+     * 
+     *     @OA\RequestBody(
+     *         required=true,
+     *         @OA\JsonContent(
+     *             required={"password", "password_confirmation"},
+     *             @OA\Property(
+     *                 property="password",
+     *                 type="string",
+     *                 format="password",
+     *                 description="Nova senha do usuário. Deve ter pelo menos 8 caracteres e ser confirmada.",
+     *                 example="NovaSenha123!"
+     *             ),
+     *             @OA\Property(
+     *                 property="password_confirmation",
+     *                 type="string",
+     *                 format="password",
+     *                 description="Confirmação da nova senha. Deve corresponder ao campo `password`.",
+     *                 example="NovaSenha123!"
+     *             )
+     *         )
+     *     ),
+     * 
+     *     @OA\Response(
+     *         response=200,
+     *         description="Senha alterada com sucesso.",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="message", type="string", example="Senha alterada com sucesso.")
+     *         )
+     *     ),
+     * 
+     *     @OA\Response(
+     *         response=400,
+     *         description="Erro de validação dos dados enviados.",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="message", type="string", example="O campo password é obrigatório."),
+     *             @OA\Property(
+     *                 property="errors",
+     *                 type="object",
+     *                 @OA\Property(
+     *                     property="password",
+     *                     type="array",
+     *                     @OA\Items(type="string", example="O campo password deve ter pelo menos 8 caracteres.")
+     *                 )
+     *             )
+     *         )
+     *     ),
+     * 
+     *     @OA\Response(
+     *         response=404,
+     *         description="Usuário não encontrado.",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="message", type="string", example="Usuário não encontrado.")
+     *         )
+     *     ),
+     * 
+     *     @OA\Response(
+     *         response=500,
+     *         description="Erro interno do servidor.",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="message", type="string", example="Erro ao atualizar a senha. Tente novamente mais tarde.")
+     *         )
+     *     )
+     * )
+     */
     public function updatePassword(Request $request, $id)
     {
         $request->validate([
@@ -132,9 +212,10 @@ class UserController extends Controller
         ]);
 
         $user = User::findOrFail($id);
-        $user->password = Hash::make($request->password);
+        $user->setPasswordAttribute($request->password);
         $user->save();
 
         return response()->json(['message' => 'Senha alterada com sucesso.']);
     }
+
 }
