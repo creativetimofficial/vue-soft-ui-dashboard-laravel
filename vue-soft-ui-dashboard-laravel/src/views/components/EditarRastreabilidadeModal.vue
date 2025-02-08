@@ -12,11 +12,11 @@
             </el-form-item>
             <el-form-item label="Cliente">
                 <el-input v-model="clienteNome" readonly placeholder="Selecione um cliente"></el-input>
-                <el-button v-if="userHasEditPermission" type="primary" @click="openBuscaClienteModal">Buscar Cliente</el-button>
+                <soft-button-dark v-if="userHasEditPermission" width="200px" @click.prevent="openBuscaClienteModal"><span>Buscar Cliente</span></soft-button-dark>                
             </el-form-item>
             <el-form-item label="Produto">
                 <el-input v-model="produtoNome" readonly placeholder="Selecione um produto"></el-input>
-                <el-button v-if="userHasEditPermission" type="primary" @click="openBuscaProdutoModal">Buscar Produto</el-button>
+                <soft-button-dark v-if="userHasEditPermission" width="200px" @click.prevent="openBuscaProdutoModal"><span>Buscar Produto</span></soft-button-dark>                
             </el-form-item>
             <el-form-item label="PV">
                 <el-input v-model="rastreabilidade.pv" :readonly="!userHasEditPermission"></el-input>
@@ -68,14 +68,10 @@ v-model="rastreabilidade.data_enviado"
         <!-- Fim dos componentes -->
 
         <template #footer>
-            <el-button v-if="userHasCreatePermission&&(!id)" type="primary" style="width: 140px;" @click="load_daft">Carregar Rascunho</el-button>
-            <el-button type="primary" style="width: 140px;" @click="showHistory">Histórico</el-button>
-            <el-button
-v-if="userHasEditPermission" type="primary" style="width: 140px;"
-                @click="saveChanges">Salvar</el-button>
-            <el-button
-v-if="userHasDeletePermission&&id" type="danger" style="width: 140px;"
-                @click="confirmDelete">Excluir</el-button>
+            <soft-button color="info" v-if="userHasCreatePermission&&(!id)" width="200px" @click="load_daft"><span>Carregar Rascunho</span></soft-button>
+            <soft-button color="info" v-if="id" width="200px" @click="showHistory"><span>Histórico</span></soft-button>
+            <soft-button color="success" v-if="userHasDeletePermission" width="200px" @click="saveChanges"><span>Salvar</span></soft-button>
+            <soft-button color="danger" v-if="userHasDeletePermission&&(id)" width="200px" @click="confirmDelete"><span>Excluir</span></soft-button>
         </template>
 
         <!-- Modal de busca de cliente -->
@@ -105,6 +101,8 @@ import HistoryModal from './HistoryModal.vue';
 import FileManager from '../../components/FileManager.vue';
 import showSwal from "/src/mixins/showSwal.js";
 import Swal from 'sweetalert2';
+import SoftButtonDark from "@/components/SoftButtonDark.vue";
+import SoftButton from "@/components/SoftButton.vue";
 import { mapActions, mapGetters } from 'vuex';
 
 export default {
@@ -115,6 +113,8 @@ export default {
         HistoryModal,
         FileManager,
         RastreabilidadesDrafts,
+        SoftButtonDark,
+        SoftButton,
     },
     props: {
         modelValue: {

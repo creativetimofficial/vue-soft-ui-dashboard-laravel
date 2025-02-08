@@ -2,11 +2,8 @@
   <div class="container top-0 position-sticky z-index-sticky">
     <div class="row">
       <div class="col-12">
-        <navbar
-          is-blur="blur blur-rounded my-3 py-2 start-0 end-0 mx-4 shadow"
-          btn-background="bg-gradient-success"
-          :dark-mode="true"
-        />
+        <navbar is-blur="blur blur-rounded my-3 py-2 start-0 end-0 mx-4 shadow" btn-background="bg-gradient-success"
+          :dark-mode="true" />
       </div>
     </div>
   </div>
@@ -19,56 +16,33 @@
               <div class="mt-8 card card-plain">
                 <div class="pb-0 card-header text-start">
                   <h3 class="font-weight-bolder text-success text-gradient text-center">
-                    Welcome back
+                    Gerenciamento do Legado TekSea
                   </h3>
-                  <br />                  
+                  <br />
                 </div>
                 <div class="card-body pb-3">
-                  <Form
-                    role="form"
-                    class="text-start"
-                    :validation-schema="schema"
-                    @submit="handleLogin"
-                  >
+                  <Form role="form" class="text-start" :validation-schema="schema" @submit="handleLogin">
                     <label for="email">Email</label>
-                    <soft-field
-                      id="email"
-                      v-model="user.email"
-                      type="email"
-                      placeholder="Email"
-                      name="email"
-                    />
+                    <soft-field id="email" v-model="user.email" type="email" placeholder="Email" name="email" />
 
                     <label>Password</label>
-                    <soft-field
-                      id="password"
-                      v-model="user.password"
-                      type="password"
-                      placeholder="Password"
-                      name="password"
-                    />
+                    <soft-field id="password" v-model="user.password" type="password" placeholder="Password"
+                      name="password" />
 
                     <soft-switch id="rememberMe" name="rememberMe" checked>
                       Remember me
                     </soft-switch>
 
                     <div class="text-center">
-                      <soft-button
-                        class="my-4 mb-2"
-                        variant="gradient"
-                        color="success"
-                        full-width
-                        :is-disabled="loading ? true : false"
-                      >
-                        <span
-                          v-if="loading"
-                          class="spinner-border spinner-border-sm"
-                        ></span>
+                      <soft-button class="my-4 mb-2" variant="gradient" color="success" full-width
+                        :is-disabled="loading ? true : false">
+                        <span v-if="loading" class="spinner-border spinner-border-sm"></span>
                         <span v-else>Sign in</span>
                       </soft-button>
                     </div>
                   </Form>
                 </div>
+                <!-- Register seccion
                 <div class="px-1 pt-0 pb-3 text-center card-footer px-lg-2">
                   <p class="mx-auto mb-0 text-sm">
                     Don't have an account?
@@ -79,6 +53,8 @@
                     >
                   </p>
                 </div>
+              -->
+                <!-- Forgot password seccion
                 <div class="px-1 pt-0 pb-3 text-center card-footer px-lg-2">
                   <p class="mx-auto mb-4 text-sm">
                     Forgot your password?
@@ -89,17 +65,15 @@
                     >
                   </p>
                 </div>
+              -->
               </div>
             </div>
             <div class="col-md-6">
               <div class="top-0 oblique position-absolute h-100 d-md-block d-none me-n8">
-                <div
-                  class="bg-cover oblique-image position-absolute fixed-top ms-auto h-100 z-index-0 ms-n6"
-                  :style="{
-                    backgroundImage:
-                      'url(' + require('@/assets/img/curved-images/curved9.jpg') + ')',
-                  }"
-                ></div>
+                <div class="bg-cover oblique-image position-absolute fixed-top ms-auto h-100 z-index-0 ms-n6" :style="{
+                  backgroundImage:
+                    'url(' + require('@/assets/img/curved-images/curved9.jpg') + ')',
+                }"></div>
               </div>
             </div>
           </div>
@@ -124,7 +98,7 @@ import * as yup from "yup";
 export default {
   name: "Login",
   components: {
-    Navbar,    
+    Navbar,
     SoftField,
     SoftSwitch,
     SoftButton,

@@ -24,8 +24,8 @@
         <el-form-item label="Email">
           <el-input v-model="selectedUser.attributes.email"></el-input>
         </el-form-item>
-        <soft-dark-button width="140px" @click="saveChanges"><span>Salvar</span></soft-dark-button>
-        <soft-dark-button width="140px" @click="closeModal"><span>Cancelar</span></soft-dark-button>
+        <soft-button-dark width="140px" @click.prevent="saveChanges"><span>Salvar</span></soft-button-dark>
+        <soft-button-dark width="140px" @click.prevent="closeModal"><span>Cancelar</span></soft-button-dark>
 
         <el-divider></el-divider>
 
@@ -34,8 +34,8 @@
         <el-input v-model="selectedUser.attributes.new_password" type="password"
             placeholder="Digite a nova senha"></el-input>
         </el-form-item>
-        <soft-dark-button @click.prevent="changePassword" v-if="this.selectedUser.attributes.new_password"><span>Alterar
-            Senha</span> </soft-dark-button>
+        <soft-button-dark @click.prevent="changePassword" v-if="this.selectedUser.attributes.new_password"><span>Alterar
+            Senha</span> </soft-button-dark>
       </el-form>
       <template #footer>
 
@@ -48,14 +48,14 @@
 import secure_api from "../services/secure-api";
 import { VueGoodTable } from "vue-good-table-next";
 import "vue-good-table-next/dist/vue-good-table-next.css";
-import SoftDarkButton from "@/components/SoftDarkButton.vue";
+import SoftButtonDark from "@/components/SoftButtonDark.vue";
 import showSwal from "/src/mixins/showSwal.js";
 
 export default {
   name: "Rastreabilidade",
   components: {
     VueGoodTable,
-    SoftDarkButton
+    SoftButtonDark
   },
   data() {
     return {

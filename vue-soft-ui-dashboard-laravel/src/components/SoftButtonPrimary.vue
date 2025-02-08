@@ -1,6 +1,6 @@
 <template>
   <button
-    class="btn soft-dark-btn mb-0" 
+    class="btn soft-prim-btn mb-0" 
     :class="getClasses(variant, color, size, fullWidth, active)"
     :style="getStyles()"
     :disabled="isDisabled"
@@ -11,11 +11,11 @@
 
 <script>
 export default {
-  name: "SoftDarkButton",
+  name: "SoftPrimaryButton",
   props: {
     color: {
       type: String,
-      default: "dark", // 🔹 Padrão: dark
+      default: "success", // 🔹 Padrão: success
     },
     size: {
       type: String,
@@ -66,6 +66,7 @@ export default {
     getStyles() {
       return {
         width: this.fullWidth ? "100%" : this.width,
+        margin: "0 8px", // Adiciona espaçamento vertical
       };
     },
   },
@@ -74,7 +75,7 @@ export default {
 
 <style scoped>
 /* Adiciona espaçamento entre botões consecutivos */
-.soft-dark-btn {
+.soft-prim-btn {
   margin-right: 8px; /* Distância horizontal */
   margin-bottom: 8px; /* Distância vertical */
 }

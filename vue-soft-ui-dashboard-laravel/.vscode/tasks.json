@@ -1,48 +1,8 @@
 {
   "version": "2.0.0",
-  "tasks": [
+  "tasks": [    
     {
-      "label": "⚙️P",
-      "type": "shell",
-      "command": "cp .env .env_back && cp .env_prod .env && ${command:workbench.action.tasks.runTask} build && cp .env_back .env && rm .env_back",
-      "problemMatcher": [],
-      "detail": "Build for production",
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
-      "presentation": {
-        "reveal": "always",
-        "panel": "shared",
-        "showReuseMessage": false,
-        "clear": true
-      },
-      "dependsOn": [
-        "build"
-      ],
-      "dependsOrder": "sequence"
-    },
-    {
-      "label": "⚙️D",
-      "type": "shell",
-      "command": "cp .env .env_back && cp .env_debug .env && ${command:workbench.action.tasks.runTask} build && cp .env_back .env && rm .env_back",
-      "problemMatcher": [],
-      "detail": "Build for debug",
-      "options": {
-        "cwd": "${workspaceFolder}"
-      },
-      "presentation": {
-        "reveal": "always",
-        "panel": "shared",
-        "showReuseMessage": false,
-        "clear": true
-      },
-      "dependsOn": [
-        "build"
-      ],
-      "dependsOrder": "sequence"
-    },
-    {
-      "label": "build",
+      "label": "⚙️",
       "type": "shell",
       "command": "npm",
       "args": [
@@ -50,16 +10,13 @@
         "build"
       ],
       "problemMatcher": [],
-      "detail": "Build for debug",
+      "detail": "Build current configuration",
       "group": {
         "kind": "build",
         "isDefault": true
       },
       "options": {
         "cwd": "${workspaceFolder}",
-        "statusbar": {
-          "hide": true
-        }
       },
       "presentation": {
         "reveal": "always",

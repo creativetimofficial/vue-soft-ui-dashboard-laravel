@@ -60,10 +60,8 @@
                 <h5 class="mb-0">{{ table_title }}</h5>
               </div>
               <div class="my-auto mt-4 ms-auto mt-lg-0">
-                <div class="my-auto ms-auto">
-                  <a class="mb-0 btn bg-gradient-success btn-sm" @click="openAddModal" v-if="create_permission">
-                    +&nbsp; Novo Registro
-                  </a>
+                <div class="my-auto ms-auto">                  
+                  <soft-button-primary @click="openAddModal" v-if="create_permission">Novo Registro</soft-button-primary>
                 </div>
               </div>
             </div>
@@ -95,12 +93,14 @@ import { VueGoodTable } from "vue-good-table-next";
 import "vue-good-table-next/dist/vue-good-table-next.css";
 import EditarRastreabilidadeModal from "./components/EditarRastreabilidadeModal.vue";
 import { mapActions, mapGetters } from 'vuex';
+import SoftButtonPrimary from "@/components/SoftButtonPrimary.vue";
 
 export default {
   name: "Rastreabilidade",
   components: {
     VueGoodTable,
     EditarRastreabilidadeModal,
+    SoftButtonPrimary,
   },
   data() {
     return {
