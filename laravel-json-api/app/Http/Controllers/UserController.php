@@ -207,12 +207,9 @@ class UserController extends Controller
      */
     public function updatePassword(Request $request, $id)
     {
-        $request->validate([
-            'password' => 'required|min:8|confirmed',
-        ]);
-
+        
         $user = User::findOrFail($id);
-        $user->setPasswordAttribute($request->password);
+        $user->password = $request->password;
         $user->save();
 
         return response()->json(['message' => 'Senha alterada com sucesso.']);
