@@ -24,9 +24,27 @@
         "showReuseMessage": false,
         "clear": true
       }
-    },
+    },        
     {
-      "label": "🚀D",
+      "label": "🚀",
+      "type": "shell",
+      "command": ".vscode/deploy.sh",
+      "args": ["debug"],
+      "problemMatcher": [],
+      "detail": "Deploy Laravel project to debug server.",
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "shared",
+        "showReuseMessage": false,
+        "clear": true
+      }
+    }
+    ,
+    {
+      "label": "sync",
       "type": "shell",
       "command": "rsync",
       "args": [
@@ -37,15 +55,20 @@
         "node_modules/",
         "--exclude",
         "storage/logs/",
+        "--exclude",
+        ".vscode/",
         "-e",
         "ssh -i ~/.ssh/k2on_2024_b.pem",
         "${workspaceFolder}/",
         "admin@44.208.230.13:~/laravel-json-api/"
       ],
       "problemMatcher": [],
-      "detail": "Deploy Laravel project to debug server.",
+      "detail": "Deploy Laravel project.",
       "options": {
-        "cwd": "${workspaceFolder}"
+        "cwd": "${workspaceFolder}",
+        "statusbar" : {
+          
+        }
       },
       "presentation": {
         "reveal": "always",
