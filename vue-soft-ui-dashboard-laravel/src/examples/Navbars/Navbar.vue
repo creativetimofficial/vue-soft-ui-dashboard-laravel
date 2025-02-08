@@ -23,7 +23,7 @@
         <div
           class="pe-md-3 d-flex align-items-center"
           :class="$store.state.isRTL ? 'me-md-auto' : 'ms-md-auto'"
-        >
+        ><!--
           <div class="input-group">
             <span class="input-group-text text-body"
               ><i class="fas fa-search" aria-hidden="true"></i
@@ -36,6 +36,7 @@
               "
             />
           </div>
+        -->
         </div>
         <ul class="navbar-nav justify-content-end">
           <li class="nav-item d-flex align-items-center">
@@ -72,6 +73,7 @@
               <span v-else class="d-sm-inline d-none">Sign Out </span>
             </a>
           </li>
+          <!--
           <li class="nav-item d-xl-none ps-3 d-flex align-items-center">
             <a
               id="iconNavbarSidenav"
@@ -221,6 +223,7 @@
               </li>
             </ul>
           </li>
+        -->
         </ul>
       </div>
     </div>
