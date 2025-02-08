@@ -4,44 +4,43 @@
     <Card>
       <CardContent>
         <div class="px-4 pb-4 card-body">
-            <vue-good-table :columns="columns" :rows="users" v-on:row-click="handleRowClick"
-              :search-options="{ enabled: true }"
-              :pagination-options="{ enabled: true, perPageDropdown: [10, 25, 50, 100] }" :sort-options="{
-                enabled: true,
-                initialSortBy: { field: 'attributes.name', type: 'desc' }
-              }">
-            </vue-good-table>
-          </div>
+          <vue-good-table :columns="columns" :rows="users" v-on:row-click="handleRowClick"
+            :search-options="{ enabled: true }"
+            :pagination-options="{ enabled: true, perPageDropdown: [10, 25, 50, 100] }" :sort-options="{
+              enabled: true,
+              initialSortBy: { field: 'attributes.name', type: 'desc' }
+            }">
+          </vue-good-table>
+        </div>
       </CardContent>
     </Card>
 
     <!-- Modal para Edição de Usuário -->
-  <el-dialog v-model="isModalVisible" title="Editar Usuário" width="600px">
-    <el-form label-width="120px">
-      <el-form-item label="Nome">
-        <el-input v-model="selectedUser.attributes.name"></el-input>
-      </el-form-item>
-      <el-form-item label="Email">
-        <el-input v-model="selectedUser.attributes.email"></el-input>
-      </el-form-item>
+    <el-dialog v-model="isModalVisible" title="Editar Usuário" width="600px">
+      <el-form label-width="120px">
+        <el-form-item label="Nome">
+          <el-input v-model="selectedUser.attributes.name"></el-input>
+        </el-form-item>
+        <el-form-item label="Email">
+          <el-input v-model="selectedUser.attributes.email"></el-input>
+        </el-form-item>
 
-      <el-form-item label="Senha">
-        <el-input
-          v-model="selectedUser.attributes.new_password"
-          type="password"
-          placeholder="Digite a nova senha"
-        ></el-input>
-      </el-form-item>
-      <el-form-item>
-        <el-button v-if="this.selectedUser.attributes.new_password" type="primary" @click="changePassword">Alterar Senha</el-button>
-      </el-form-item>
-      
-    </el-form>
-    <template #footer>
-      <el-button @click="closeModal">Cancelar</el-button>
-      <el-button type="primary" @click="saveChanges">Salvar</el-button>
-    </template>
-  </el-dialog>
+        <el-form-item label="Senha">
+          <el-input v-model="selectedUser.attributes.new_password" type="password"
+            placeholder="Digite a nova senha"></el-input>
+        </el-form-item>
+        <el-form-item>
+          <soft-dark-button @click="changePassword" v-if="this.selectedUser.attributes.new_password">
+            <span>Alterar Senha</span>
+          </soft-dark-button>
+        </el-form-item>
+
+      </el-form>
+      <template #footer>
+        <soft-dark-button width="140px" @click="saveChanges"><span>Salvar</span></soft-dark-button>
+        <soft-dark-button width="140px" @click="closeModal"><span>Cancelar</span></soft-dark-button>
+      </template>
+    </el-dialog>
   </div>
 </template>
 
@@ -49,11 +48,13 @@
 import secure_api from "../services/secure-api";
 import { VueGoodTable } from "vue-good-table-next";
 import "vue-good-table-next/dist/vue-good-table-next.css";
+import SoftDarkButton from "@/components/SoftDarkButton.vue";
 
 export default {
   name: "Rastreabilidade",
   components: {
-    VueGoodTable,       
+    VueGoodTable,
+    SoftDarkButton
   },
   data() {
     return {
@@ -67,7 +68,7 @@ export default {
     };
   },
   computed: {
-    
+
   },
   mounted() {
     this.fetchUsers();
