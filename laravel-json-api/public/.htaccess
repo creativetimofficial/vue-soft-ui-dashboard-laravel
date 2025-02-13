@@ -9,12 +9,17 @@
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
 
-    # Redirect Trailing Slashes If Not A Folder...
-    RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteCond %{REQUEST_URI} (.+)/$
-    RewriteRule ^ %1 [L,R=301]
+    # Permite arquivos estáticos do Vue.js (JS, CSS, imagens, fontes, etc.)
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
 
-    # Send Requests To Front Controller...
+    # Define quais rotas pertencem ao Vue.js e devem carregar index.html
+    RewriteCond %{REQUEST_URI} ^/(clientes|produtos|rastreabilidades|home|dashboard|tables|billing|virtual-reality|profileTemplate|rtl-page|sign-in|sign-up|login|register|password/email|password/reset|profile|users) [NC]
+    RewriteRule ^ index.html [L]
+
+    # Laravel - Envia requisições ao Front Controller (exceto Vue.js)
+    RewriteCond %{REQUEST_URI} !^/(clientes|produtos|rastreabilidades|home|dashboard|tables|billing|virtual-reality|profileTemplate|rtl-page|sign-in|sign-up|login|register|password/email|password/reset|profile|users) [NC]
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteRule ^ index.php [L]

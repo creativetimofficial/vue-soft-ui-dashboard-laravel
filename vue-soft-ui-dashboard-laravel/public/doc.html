@@ -1,0 +1,132 @@
+<template>
+    <div class="documentation">
+      <h1 class="title">Documentação Técnica do Sistema de Gestão de Rastreabilidade</h1>
+      
+      <section class="section">
+        <h2 class="section-title">1. Visão Geral</h2>
+        <p class="section-text">O Sistema de Gestão de Rastreabilidade foi projetado para garantir o acompanhamento preciso e detalhado do ciclo de vida dos produtos. Ele substitui planilhas manuais, centraliza informações e permite rastreabilidade completa desde a aquisição até o cliente final.</p>
+        <ul class="list">
+          <li><strong>Banco de Dados:</strong> MariaDB</li>
+          <li><strong>Backend:</strong> Laravel</li>
+          <li><strong>Frontend:</strong> Vue.js</li>
+          <li><strong>Template UI:</strong> Soft UI Dashboard Laravel</li>
+        </ul>
+      </section>
+      
+      <section class="section">
+        <h2 class="section-title">2. Acesso ao Sistema</h2>
+        <p class="section-text">O sistema pode ser acessado através do navegador na URL abaixo:</p>
+        <p class="section-link"><a href="https://teksea.com.br/home" target="_blank">https://teksea.com.br/home</a></p>
+        <p class="section-text">O acesso é controlado por níveis de permissão, definidos pelo setor de TI, garantindo segurança e integridade das informações.</p>
+      </section>
+      
+      <section class="section">
+        <h2 class="section-title">3. Funcionalidades Principais</h2>
+        
+        <h3 class="sub-section-title">3.1 Gestão de Rastreabilidade</h3>
+        <p class="section-text">O sistema permite:</p>
+        <ul class="list">
+          <li>Cadastro de rastreabilidades com informações detalhadas sobre produtos, clientes e status.</li>
+          <li>Edição e atualização contínua das informações, garantindo integridade e rastreamento histórico.</li>
+          <li>Consultas avançadas por meio de filtros como código do produto, cliente e status.</li>
+        </ul>
+        
+        <h3 class="sub-section-title">3.2 Histórico e Logs</h3>
+        <p class="section-text">Todas as modificações são registradas automaticamente, armazenando:</p>
+        <ul class="list">
+          <li>Usuário responsável pela alteração.</li>
+          <li>Data e horário da modificação.</li>
+          <li>Campos alterados e valores anteriores.</li>
+        </ul>
+        
+        <h3 class="sub-section-title">3.3 Gerenciamento de Usuários</h3>
+        <ul class="list">
+          <li><strong>Administrador:</strong> Controle total do sistema.</li>
+          <li><strong>Editor:</strong> Pode alterar e cadastrar novos registros.</li>
+          <li><strong>Visualizador:</strong> Apenas acesso de leitura.</li>
+        </ul>
+        
+        <h3 class="sub-section-title">3.4 Upload e Gerenciamento de Arquivos</h3>
+        <ul class="list">
+          <li>Os arquivos são organizados em quatro categorias.</li>
+          <li>Somente usuários com permissão podem realizar upload.</li>
+          <li>Apenas gerentes podem excluir arquivos.</li>
+        </ul>
+        
+        <h3 class="sub-section-title">3.5 Rascunhos</h3>
+        <p class="section-text">Caso um cadastro não seja finalizado, é possível salvar um rascunho e retomá-lo posteriormente.</p>
+        
+        <h3 class="sub-section-title">3.6 Relatórios e Prontuários</h3>
+        <p class="section-text">O sistema permite a geração de relatórios detalhados para auditoria e acompanhamento do histórico de cada produto rastreado.</p>
+      </section>
+      
+      <section class="section">
+        <h2 class="section-title">4. Requisitos Técnicos</h2>
+        <ul class="list">
+          <li>Interface responsiva, compatível com desktops e dispositivos móveis.</li>
+          <li>Desempenho otimizado para manipulação de grandes volumes de dados.</li>
+          <li>APIs bem documentadas para integração com outros sistemas.</li>
+        </ul>
+      </section>
+    </div>
+  </template>
+  
+  <script>
+  export default {
+    name: "DocumentationView"
+  };
+  </script>
+  
+  <style scoped>
+  .documentation {
+    padding: 20px;
+    max-width: 900px;
+    margin: auto;
+    font-family: 'Arial', sans-serif;
+    color: #333;
+  }
+  
+  .title {
+    text-align: center;
+    font-size: 28px;
+    font-weight: bold;
+    color: #2c3e50;
+  }
+  
+  .section {
+    margin-top: 30px;
+  }
+  
+  .section-title {
+    font-size: 22px;
+    font-weight: bold;
+    color: #1a73e8;
+    border-bottom: 2px solid #1a73e8;
+    padding-bottom: 5px;
+  }
+  
+  .sub-section-title {
+    font-size: 18px;
+    font-weight: bold;
+    color: #444;
+  }
+  
+  .section-text {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  
+  .list {
+    list-style: disc;
+    padding-left: 20px;
+  }
+  
+  .section-link a {
+    color: #1a73e8;
+    text-decoration: none;
+  }
+  
+  .section-link a:hover {
+    text-decoration: underline;
+  }
+  </style>

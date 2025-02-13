@@ -70,7 +70,7 @@ v-model="rastreabilidade.data_enviado"
         <template #footer>
             <soft-button color="info" v-if="userHasCreatePermission&&(!id)" width="200px" @click="load_daft"><span>Carregar Rascunho</span></soft-button>
             <soft-button color="info" v-if="id" width="200px" @click="showHistory"><span>Histórico</span></soft-button>
-            <soft-button color="success" v-if="userHasDeletePermission" width="200px" @click="saveChanges"><span>Salvar</span></soft-button>
+            <soft-button color="success" v-if="userHasEditPermission" width="200px" @click="saveChanges"><span>Salvar</span></soft-button>
             <soft-button color="danger" v-if="userHasDeletePermission&&(id)" width="200px" @click="confirmDelete"><span>Excluir</span></soft-button>
         </template>
 
