@@ -10,6 +10,7 @@ use App\Http\Controllers\CustomClienteController;
 use App\Http\Controllers\CustomProdutoController;
 use App\Http\Controllers\CustomRastreabilidadeController;
 use App\Http\Controllers\CustomRastreabilidadesDraftController;
+use App\Http\Controllers\RoleController;
 
 use Illuminate\Support\Facades\Route;
 use LaravelJsonApi\Laravel\Routing\ResourceRegistrar;
@@ -55,10 +56,11 @@ Route::apiResource('v2/clientes', ClienteController::class);
 Route::apiResource('v2/rastreabilidades', RastreabilidadeController::class)->middleware('validate.rastreabilidade');
 Route::apiResource('v2/rastreabilidades_drafts', RastreabilidadesDraftController::class);
 Route::apiResource('v2/produtos', ProdutoController::class);
-Route::apiResource('v2/usuarios', CustonUserControler::class);
+Route::apiResource('v2/usuarios', controller: CustonUserControler::class);
 Route::apiResource('v2/user_manager', UserController::class)->middleware('auth:api');
 Route::apiResource('v2/rastreabilidades_logs', RastreabilidadesLogController::class);
 Route::apiResource('v2/files', FileServerController::class)->middleware('auth:api');
+Route::apiResource('v2/roles', RoleController::class);
 
 Route::get('v2/rastreabilidade_friendly', [RastreabilidaeFriendlyController::class, 'index']);
 
@@ -80,3 +82,5 @@ Route::get('v2/test', function () {
 
 
 Route::put('v2/users/{id}/password', [UserController::class, 'updatePassword'])->middleware('auth:api');
+Route::get('v2/users/{id}/roles', [UserController::class, 'getRoles'])->middleware('auth:api');
+Route::get('v2/users/all', [UserController::class, 'getAllUsers'])->middleware('auth:api');

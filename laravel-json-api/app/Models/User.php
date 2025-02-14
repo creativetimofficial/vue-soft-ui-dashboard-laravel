@@ -91,4 +91,11 @@ class User extends Authenticatable
             })->exists();
     }
 
+    // static funciont to get all users whit addicional information: roles and permissions
+    public static function getAllUsers()
+    {
+        return User::with('roles', 'permissions')->get();
+    }
+    
+
 }

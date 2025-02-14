@@ -100,8 +100,13 @@ class UserController extends Controller
      */
     public function update(Request $request, $id)
     {
+        if ($request->has('role_id')) {
+            $user = User::where('id', $id)->firstOrFail();
+            $user->roles()->sync($request->role_id);
+            return response()->json($user->roles, 200);
+        }
         $user = User::where('id', $id)->firstOrFail();
-        $user->update($request->all());
+        $user->update($request->all());        
         return response()->json($user, 200);
     }
 
@@ -207,12 +212,105 @@ class UserController extends Controller
      */
     public function updatePassword(Request $request, $id)
     {
-        
+
         $user = User::findOrFail($id);
         $user->password = $request->password;
         $user->save();
 
         return response()->json(['message' => 'Senha alterada com sucesso.']);
+    }
+
+    /**
+     * @OA\Get(
+     *     path="/api/users/{id}/roles",
+     *     summary="Obter os papéis (roles) do usuário",
+     *     description="Retorna todos os papéis associados a um usuário específico.",
+     *     @OA\Parameter(
+     *         name="id",
+     *         in="path",
+     *         required=true,
+     *         description="ID do usuário",
+     *         @OA\Schema(type="integer")
+     *     ),
+     *     @OA\Response(
+     *         response=200,
+     *         description="Lista de papéis do usuário",
+     *         @OA\JsonContent(
+     *             type="array",
+     *             @OA\Items(
+     *                 @OA\Property(property="id", type="integer", example=1),
+     *                 @OA\Property(property="name", type="string", example="Admin"),
+     *                 @OA\Property(property="created_at", type="string", example="2024-02-14 12:00:00"),
+     *                 @OA\Property(property="updated_at", type="string", example="2024-02-14 12:00:00")
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=404,
+     *         description="Usuário não encontrado",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="message", type="string", example="Usuário não encontrado.")
+     *         )
+     *     )
+     * )
+     */
+    public function getRoles($id)
+    {
+        // Busca o usuário pelo ID
+        $user = User::findOrFail($id);
+
+        // Retorna os roles associados ao usuário
+        return response()->json($user->roles);
+    }
+
+    /**
+     * @OA\Get(
+     *     path="/api/users/all",
+     *     summary="Get all users with roles and permissions",
+     *     description="Retorna todos os usuários junto com suas roles e permissões.",
+     *     tags={"Usuários"},
+     *     security={{"bearerAuth": {}}},
+     *     @OA\Response(
+     *         response=200,
+     *         description="Lista de usuários com roles e permissões",
+     *         @OA\JsonContent(
+     *             type="array",
+     *             @OA\Items(
+     *                 @OA\Property(property="id", type="integer", example=1),
+     *                 @OA\Property(property="name", type="string", example="João da Silva"),
+     *                 @OA\Property(property="email", type="string", example="joao@example.com"),
+     *                 @OA\Property(property="roles", type="array", @OA\Items(
+     *                     @OA\Property(property="id", type="integer", example=1),
+     *                     @OA\Property(property="name", type="string", example="Admin")
+     *                 )),
+     *                 @OA\Property(property="permissions", type="array", @OA\Items(
+     *                     @OA\Property(property="id", type="integer", example=5),
+     *                     @OA\Property(property="name", type="string", example="edit_users")
+     *                 ))
+     *             )
+     *         )
+     *     ),
+     *     @OA\Response(
+     *         response=500,
+     *         description="Erro interno do servidor",
+     *         @OA\JsonContent(
+     *             @OA\Property(property="message", type="string", example="Erro ao buscar usuários.")
+     *         )
+     *     )
+     * )
+     */
+    public function getAllUsers()
+    {
+        try {
+            // Obtém todos os usuários com roles e permissões
+            $users = User::getAllUsers();
+            return response()->json($users, 200);
+        } catch (\Exception $e) {
+            return response()->json([
+                'message' => 'Erro ao buscar usuários.',
+                'error' => $e->getMessage()
+            ], 500);
+        }
     }
 
 }
