@@ -60,10 +60,10 @@ v-model="rastreabilidade.data_enviado"
 
         <!-- Componentes de gerenciamento de arquivos -->
         <div style="display: flex; gap: 20px; margin-top: 20px;" v-if="this.id">
-            <FileManager ref="projetoFileManager" :title="'Projeto'" :type="'projeto'" :delete-permission="userHasDeletePermission" />
-            <FileManager ref="testesFileManager" :title="'Testes e Ensaios'" :type="'teste'" :delete-permission="userHasDeletePermission" />
-            <FileManager ref="manutencaoFileManager" :title="'Manutenção'" :type="'manutencao'" :delete-permission="userHasDeletePermission" />
-            <FileManager ref="documentosFileManager" :title="'Documentos Gerais'" :type="'documentos'" :delete-permission="userHasDeletePermission" />
+            <FileManager ref="projetoFileManager" :title="'Projeto'" :type="'projeto'" :delete-permission="userHasDeleteFilePermission" />
+            <FileManager ref="testesFileManager" :title="'Testes e Ensaios'" :type="'teste'" :delete-permission="userHasDeleteFilePermission" />
+            <FileManager ref="manutencaoFileManager" :title="'Manutenção'" :type="'manutencao'" :delete-permission="userHasDeleteFilePermission" />
+            <FileManager ref="documentosFileManager" :title="'Documentos Gerais'" :type="'documentos'" :delete-permission="userHasDeleteFilePermission" />
         </div>
         <!-- Fim dos componentes -->
 
@@ -71,7 +71,7 @@ v-model="rastreabilidade.data_enviado"
             <soft-button color="info" v-if="userHasCreatePermission&&(!id)" width="200px" @click="load_daft"><span>Carregar Rascunho</span></soft-button>
             <soft-button color="info" v-if="id" width="200px" @click="showHistory"><span>Histórico</span></soft-button>
             <soft-button color="success" v-if="userHasEditPermission" width="200px" @click="saveChanges"><span>Salvar</span></soft-button>
-            <soft-button color="danger" v-if="userHasDeletePermission&&(id)" width="200px" @click="confirmDelete"><span>Excluir</span></soft-button>
+            <soft-button color="danger" v-if="userHasDeleteRegPermission&&(id)" width="200px" @click="confirmDelete"><span>Excluir</span></soft-button>
         </template>
 
         <!-- Modal de busca de cliente -->
@@ -140,7 +140,8 @@ export default {
             isBuscaProdutoModalVisible: false,
             responsavel_criacao: "",
             isHistoryModalVisible: false,
-            userHasDeletePermission: false,
+            userHasDeleteFilePermission: false,
+            userHasDeleteRegPermission: false,
             userHasEditPermission: false,
             userHasCreatePermission: false,
             isDraftsModalVisible: false,
@@ -421,12 +422,10 @@ export default {
             this.$refs.documentosFileManager.loadFiles(this.id);
         },
         checkUserPermissions() {            
-            this.userHasEditPermission = this.checkPermission('edit_rastreabilidade');
-            this.userHasDeletePermission = this.checkPermission('delete_rastreabilidade');
-            this.userHasCreatePermission = this.checkPermission('create_rastreabilidade');
-            this.userHasEditPermission |= this.checkPermission('root');
-            this.userHasDeletePermission |= this.checkPermission('root');
-            this.userHasCreatePermission |= this.checkPermission('root');
+            this.userHasEditPermission = this.checkPermission('edit_rastreabilidade') | this.checkPermission('root');
+            this.userHasDeleteRegPermission = this.checkPermission('delete_rastreabilidade') | this.checkPermission('root');            
+            this.userHasDeleteFilePermission = this.checkPermission('delete_file') | this.checkPermission('root');
+            this.userHasCreatePermission = this.checkPermission('create_rastreabilidade') | this.checkPermission('root');            
         },
         checkPermission(permission) {           
             const userPermissions = this.profile.permissions;
