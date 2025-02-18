@@ -238,7 +238,7 @@ class FileServerController extends Controller
         $request->validate([
             'rastreabilidade_id' => 'required|integer|exists:rastreabilidades,id',
             'type' => 'required|string|in:projeto,teste,manutencao,documentos',
-            'file' => 'required|file|max:2048',
+            'file' => 'required|file|max:24576',
             'friendly_name' => 'nullable|string|max:255',
         ]);
 

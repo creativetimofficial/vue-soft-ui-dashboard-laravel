@@ -129,7 +129,8 @@ export default {
                         id: response.data.file.id,
                     });
                 } catch (error) {
-                    let message = "Erro ao fazer upload do arquivo.";
+                    console.log("Erro: ", error);
+                    let message = "Erro ao fazer upload do arquivo.\n" + error.response.data.message;
                     if (error.response && error.response.status === 403) {
                         message += " Você não tem permissão para fazer upload de arquivos.";
                     }
