@@ -28,10 +28,10 @@
                 <el-input v-model="rastreabilidade.op" :readonly="!userHasEditPermission"></el-input>
             </el-form-item>
             <el-form-item label="PA (Código NET)">
-                <el-input v-model="rastreabilidade.codigo_net" :readonly="!userHasEditPermission"></el-input>
+                <el-input v-model="rastreabilidade.codigo_net" readonly></el-input>
             </el-form-item>
             <el-form-item label="Referência do Sistema">
-                <el-input v-model="rastreabilidade.ref_sistema" :readonly="!userHasEditPermission"></el-input>
+                <el-input v-model="rastreabilidade.ref_sistema" readonly></el-input>
             </el-form-item>
             <el-form-item label="Obra Alocada">
                 <el-input v-model="rastreabilidade.obra_alocada" :readonly="!userHasEditPermission"></el-input>
@@ -392,9 +392,12 @@ export default {
             this.isBuscaProdutoModalVisible = true;
         },
         selecionarProduto(produto) {
+            console.log("Produto selecionado:", produto, "detalhes: ref_sistema:", produto.ref_sistema, " codigo net:", produto.id);
             this.rastreabilidade.produto_id = produto.id;
             this.produtoNome = produto.produto;
             this.isBuscaProdutoModalVisible = false;
+            this.rastreabilidade.ref_sistema = produto.ref_sistema;
+            this.rastreabilidade.codigo_net = produto.id;
         },
         selecionarDraft(draft) {            
             this.loadedDraft = draft;
