@@ -230,11 +230,13 @@ export default {
         },
         fetchResponsavelCriacao(id) {
             if (id) {
-                axios
-                    .get(`${process.env.VUE_APP_API_BASE_URL}/usuarios/${id}`)
+                console.log("Buscando responsável pela criação:", id);
+                secure_api
+                    .get(`${process.env.VUE_APP_API_BASE_URL}/users/${id}`)
                     .then((response) => {
-                        console.log(`Usuário ${id}:`, response.data.name);
-                        this.responsavel_criacao = response.data.name;
+                        let __user = response.data.data
+                        console.log(`Usuário ${id}:`, __user);
+                        this.responsavel_criacao = __user.attributes.name;
                     })
                     .catch((error) => {
                         console.error("Erro ao buscar responsável pela criação:", error);
@@ -245,7 +247,7 @@ export default {
         },
         loadProfile(){
             this.getProfile().then(() => {
-                console.log(this.profile);
+                console.log("profile:", this.profile);
                 this.responsavel_criacao = this.profile.name;
                 this.rastreabilidade.responsavel_criacao = this.profile.id;
                 this.checkUserPermissions();

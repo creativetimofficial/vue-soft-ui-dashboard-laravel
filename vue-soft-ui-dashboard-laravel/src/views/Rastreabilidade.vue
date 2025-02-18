@@ -206,7 +206,8 @@ export default {
             pa: this.filtros.pa,
             //produto: this.filtros.produto,
             pv: this.filtros.pv,
-            codigo_oferta: this.filtros.of
+            codigo_oferta: this.filtros.of,
+            limit: 1000,
           }
         });
         if (response.data) {
