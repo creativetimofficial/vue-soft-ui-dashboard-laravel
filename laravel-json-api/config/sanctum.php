@@ -17,7 +17,7 @@ return [
 
     'stateful' => explode(',', env('SANCTUM_STATEFUL_DOMAINS', sprintf(
         '%s%s',
-        'localhost,localhost:2080,44.208.230.13,44.208.230.13:2080,berci.online,teksea.com.br,127.0.0.1,127.0.0.1:8000,::1',
+        'localhost,localhost:2080,54.89.226.28,54.89.226.28:8000,berci.online,teksea.com.br,127.0.0.1,127.0.0.1:8000,::1',
         Sanctum::currentApplicationUrlWithPort()
     ))),/*
     'stateful' => array_merge(
