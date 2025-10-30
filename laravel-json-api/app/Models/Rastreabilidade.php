@@ -34,4 +34,30 @@ class Rastreabilidade extends Model
     public $timestamps = true;
     protected $primaryKey = 'id';
 
+    /**
+     * Relacionamento com arquivos associados
+     */
+    public function files()
+    {
+        return $this->hasMany(RastreabilidadesFile::class, 'rastreabilidade_id', 'id');
+    }
+
+    /**
+     * Scope para filtrar rastreabilidades que possuem pelo menos um arquivo de um tipo específico
+     * 
+     * @param \Illuminate\Database\Eloquent\Builder $query
+     * @param array $types Array com os tipos de arquivo (projeto, teste, manutencao, documentos)
+     * @return \Illuminate\Database\Eloquent\Builder
+     */
+    public function scopeWithFileTypes($query, array $types)
+    {
+        if (empty($types)) {
+            return $query;
+        }
+
+        return $query->whereHas('files', function ($q) use ($types) {
+            $q->whereIn('type', $types);
+        });
+    }
+
 }

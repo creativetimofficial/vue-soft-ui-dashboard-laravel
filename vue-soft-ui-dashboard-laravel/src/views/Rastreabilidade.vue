@@ -43,6 +43,60 @@
                 </div>
               </div>
 
+              <!-- Filtros de Tipo de Arquivo -->
+              <div class="row">
+                <div class="col-md-12 mb-3">
+                  <label class="form-label">Filtrar por Tipos de Arquivo</label>
+                  <div class="d-flex gap-3">
+                    <div class="form-check">
+                      <input 
+                        class="form-check-input" 
+                        type="checkbox" 
+                        id="filtroProjeto" 
+                        v-model="filtros.tiposArquivo.projeto"
+                      />
+                      <label class="form-check-label" for="filtroProjeto">
+                        Projeto
+                      </label>
+                    </div>
+                    <div class="form-check">
+                      <input 
+                        class="form-check-input" 
+                        type="checkbox" 
+                        id="filtroTeste" 
+                        v-model="filtros.tiposArquivo.teste"
+                      />
+                      <label class="form-check-label" for="filtroTeste">
+                        Teste
+                      </label>
+                    </div>
+                    <div class="form-check">
+                      <input 
+                        class="form-check-input" 
+                        type="checkbox" 
+                        id="filtroManutencao" 
+                        v-model="filtros.tiposArquivo.manutencao"
+                      />
+                      <label class="form-check-label" for="filtroManutencao">
+                        Manutenção
+                      </label>
+                    </div>
+                    <div class="form-check">
+                      <input 
+                        class="form-check-input" 
+                        type="checkbox" 
+                        id="filtroDocumentos" 
+                        v-model="filtros.tiposArquivo.documentos"
+                      />
+                      <label class="form-check-label" for="filtroDocumentos">
+                        Documentos
+                      </label>
+                    </div>
+                  </div>
+                  <small class="text-muted">Marque para buscar apenas rastreabilidades que possuem ao menos um arquivo do tipo selecionado</small>
+                </div>
+              </div>
+
               <div class="row">
                 <div class="col-md-12 text-end">
                   <button type="submit" class="btn btn-primary">Buscar</button>
@@ -128,6 +182,12 @@ export default {
         produto: null,
         pv: null,
         of: null,
+        tiposArquivo: {
+          projeto: false,
+          teste: false,
+          manutencao: false,
+          documentos: false,
+        },
       },
       table_title: "Últimos registros de rastreabilidade",
     };
@@ -200,22 +260,40 @@ export default {
         this.filtros.pv = this.filtros.pv ? this.filtros.pv : null;
         this.filtros.of = this.filtros.of ? this.filtros.of : null;
       
+        // Montar array com os tipos de arquivo selecionados
+        const tiposArquivoSelecionados = [];
+        if (this.filtros.tiposArquivo.projeto) tiposArquivoSelecionados.push('projeto');
+        if (this.filtros.tiposArquivo.teste) tiposArquivoSelecionados.push('teste');
+        if (this.filtros.tiposArquivo.manutencao) tiposArquivoSelecionados.push('manutencao');
+        if (this.filtros.tiposArquivo.documentos) tiposArquivoSelecionados.push('documentos');
+
+        const params = {
+          id: this.filtros.numeroSerie,
+          pa: this.filtros.pa,
+          //produto: this.filtros.produto,
+          pv: this.filtros.pv,
+          codigo_oferta: this.filtros.of,
+          limit: 1000,
+        };
+
+        // Adicionar filtro de tipos de arquivo apenas se houver seleções
+        if (tiposArquivoSelecionados.length > 0) {
+          params.file_types = tiposArquivoSelecionados;
+        }
+
         const response = await axios.get(`${process.env.VUE_APP_API_BASE_URL}/rastreabilidade_friendly`, {
-          params: {
-            id: this.filtros.numeroSerie,
-            pa: this.filtros.pa,
-            //produto: this.filtros.produto,
-            pv: this.filtros.pv,
-            codigo_oferta: this.filtros.of,
-            limit: 1000,
+          params: params,
+          paramsSerializer: {
+            indexes: null // Serializa arrays como file_types[]=projeto&file_types[]=teste
           }
         });
+
         if (response.data) {
           if (response.data.length > 0)
             this.rastreabilidades = response.data;
           else
             this.rastreabilidades = [];
-          if(this.filtros.numeroSerie || this.filtros.pa || this.filtros.pv || this.filtros.of)
+          if(this.filtros.numeroSerie || this.filtros.pa || this.filtros.pv || this.filtros.of || tiposArquivoSelecionados.length > 0)
             this.table_title = "Resultados da busca";
           else
             this.table_title = "Últimos registros de rastreabilidade";
