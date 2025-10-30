@@ -19,7 +19,7 @@ class CustonUserControler extends Controller
     public function index()
     {
         $users = User::all();
-        $permissions = Permission::all()
+        $permissions = Permission::all();
         foreach ($users as $user) {
             $user->makeHidden(['password', 'token']);
         }
