@@ -1,0 +1,29 @@
+<IfModule mod_negotiation.c>
+  Options -MultiViews
+</IfModule>
+
+RewriteEngine On
+
+# 0) Deixa arquivos/pastas reais passarem direto (assets do build, uploads etc.)
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# 1) Rotas do BACKEND (Laravel) — ajuste os prefixos se necessário
+# API Laravel (ex.: /api/v2/...), OAuth/Passport, e outras rotas WEB que você queira manter no backend
+RewriteCond %{REQUEST_URI} ^/(api|oauth)(/.*)?$ [NC,OR]
+# Exemplos opcionais de rotas web do Laravel (remova se não usar):
+RewriteCond %{REQUEST_URI} ^/(login|logout|password|docs)(/.*)?$ [NC]
+RewriteRule ^ index.php [L]
+
+# 2) SPA VUE — fallback do history mode para o index.html do build
+# Se você COPIOU o build para a raiz de public/, deixe assim:
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule . /index.html [L]
+
+# --- ALTERNATIVA ---
+# Se você colocou o build do Vue em public/dist/, com index.html dentro de /dist:
+#RewriteCond %{REQUEST_FILENAME} !-f
+#RewriteCond %{REQUEST_FILENAME} !-d
+#RewriteRule . /dist/index.html [L]
