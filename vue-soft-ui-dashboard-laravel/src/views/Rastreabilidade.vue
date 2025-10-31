@@ -114,7 +114,15 @@
                 <h5 class="mb-0">{{ table_title }}</h5>
               </div>
               <div class="my-auto mt-4 ms-auto mt-lg-0">
-                <div class="my-auto ms-auto">                  
+                <div class="my-auto ms-auto d-flex gap-2">
+                  <soft-button-primary  
+                    @click="exportarParaExcel"
+                    v-if="rastreabilidades.length > 0"
+                    title="Exportar resultados para Excel"
+                  >
+                    <i class="fas fa-file-excel me-1"></i>
+                    Exportar XLSX
+                  </soft-button-primary>
                   <soft-button-primary @click="openAddModal" v-if="create_permission">Novo Registro</soft-button-primary>
                 </div>
               </div>
@@ -148,6 +156,7 @@ import "vue-good-table-next/dist/vue-good-table-next.css";
 import EditarRastreabilidadeModal from "./components/EditarRastreabilidadeModal.vue";
 import { mapActions, mapGetters } from 'vuex';
 import SoftButtonPrimary from "@/components/SoftButtonPrimary.vue";
+import * as XLSX from 'xlsx';
 
 export default {
   name: "Rastreabilidade",
@@ -304,6 +313,50 @@ export default {
         }
       } catch (error) {
         console.error("Erro ao buscar dados:", error);
+      }
+    },
+    exportarParaExcel() {
+      try {
+        // Preparar os dados para exportação
+        const dadosExportacao = this.rastreabilidades.map(item => ({
+          'Número de Série': item.id,
+          'PA (Ponto de Acabado)': item.pa || '',
+          'Produto': item.produto || '',
+          'PV': item.pv || '',
+          'OF': item.codigo_oferta || '',
+          'Data de Envio': item.data_enviado || 'NÃO INFORMADO',
+          'Status da Garantia': item.status_garantia || ''
+        }));
+
+        // Criar uma nova planilha
+        const worksheet = XLSX.utils.json_to_sheet(dadosExportacao);
+
+        // Ajustar largura das colunas
+        const colWidths = [
+          { wch: 18 }, // Número de Série
+          { wch: 25 }, // PA
+          { wch: 40 }, // Produto
+          { wch: 10 }, // PV
+          { wch: 15 }, // OF
+          { wch: 20 }, // Data de Envio
+          { wch: 20 }  // Status da Garantia
+        ];
+        worksheet['!cols'] = colWidths;
+
+        // Criar um novo workbook e adicionar a planilha
+        const workbook = XLSX.utils.book_new();
+        XLSX.utils.book_append_sheet(workbook, worksheet, 'Rastreabilidades');
+
+        // Gerar nome do arquivo com data e hora
+        const agora = new Date();
+        const dataHora = agora.toISOString().slice(0, 19).replace(/:/g, '-');
+        const nomeArquivo = `rastreabilidades_${dataHora}.xlsx`;
+
+        // Fazer o download do arquivo
+        XLSX.writeFile(workbook, nomeArquivo);
+      } catch (error) {
+        console.error("Erro ao exportar para Excel:", error);
+        alert("Erro ao gerar arquivo Excel. Por favor, tente novamente.");
       }
     }
   },
