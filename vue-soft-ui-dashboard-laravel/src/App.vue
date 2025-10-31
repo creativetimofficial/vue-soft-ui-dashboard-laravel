@@ -20,18 +20,10 @@
     />
     <router-view />
     <app-footer v-show="$store.state.showFooter" />
-    <configurator
-      :toggle="toggleConfigurator"
-      :class="[
-        $store.state.showConfig ? 'show' : '',
-        $store.state.hideConfigButton ? 'd-none' : '',
-      ]"
-    />
   </main>
 </template>
 <script>
 import Sidenav from "./examples/Sidenav";
-import Configurator from "@/examples/Configurator.vue";
 import Navbar from "@/examples/Navbars/Navbar.vue";
 import AppFooter from "@/examples/Footer.vue";
 import { mapMutations } from "vuex";
@@ -39,12 +31,11 @@ export default {
   name: "App",
   components: {
     Sidenav,
-    Configurator,
     Navbar,
     AppFooter,
   },
   methods: {
-    ...mapMutations(["toggleConfigurator", "navbarMinimize"]),
+    ...mapMutations(["navbarMinimize"]),
   },
   computed: {
     navClasses() {

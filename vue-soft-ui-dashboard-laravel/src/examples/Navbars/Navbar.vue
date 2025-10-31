@@ -88,15 +88,6 @@
               </div>
             </a>
           </li>
-          <li class="px-3 nav-item d-flex align-items-center">
-            <a
-              class="p-0 nav-link"
-              :class="textWhite ? textWhite : 'text-body'"
-              @click="toggleConfigurator"
-            >
-              <i class="cursor-pointer fa fa-cog fixed-plugin-button-nav"></i>
-            </a>
-          </li>
           <li
             class="nav-item dropdown d-flex align-items-center"
             :class="$store.state.isRTL ? 'ps-2' : 'pe-2'"
@@ -245,7 +236,7 @@ export default {
     this.minNav;
   },
   methods: {
-    ...mapMutations(["navbarMinimize", "toggleConfigurator"]),
+    ...mapMutations(["navbarMinimize"]),
     ...mapActions(["toggleSidebarColor"]),
 
     toggleSidebar() {
