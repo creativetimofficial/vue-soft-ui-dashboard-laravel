@@ -15,11 +15,21 @@ class RastreabilidaeFriendlyController extends Controller
         $orderby = $request->query('orderby', 'id');
         $order = $request->query('order', 'desc');
 
-        // Log para depuração
-        \Log::info('RastreabilidaeFriendlyController index method called');
+        // Verificar se há busca por range
+        $rangeInicial = $request->query('range_inicial');
+        $rangeQuantidade = $request->query('range_quantidade');
+        $rangeFinal = $request->query('range_final');
 
         // Verificar se há filtros de tipo de arquivo
         $fileTypes = $request->query('file_types', []);
+
+        // Log para depuração
+        \Log::info('RastreabilidaeFriendlyController index method called', [
+            'range_inicial' => $rangeInicial,
+            'range_quantidade' => $rangeQuantidade,
+            'range_final' => $rangeFinal,
+            'file_types' => $fileTypes
+        ]);
 
         // Garantir que filtros enviados como string sejam tratados como array
         if (!empty($fileTypes) && !is_array($fileTypes)) {
@@ -43,10 +53,27 @@ class RastreabilidaeFriendlyController extends Controller
             // Buscar no banco de dados apenas as rastreabilidades que têm arquivos
             $query = Rastreabilidade::whereIn('id', $rastreabilidadeIdsWithFiles);
             
-            // Aplicando filtros individuais
-            if ($request->has('id') && $request->query('id') !== '') {
-                $query->where('id', $request->query('id'));
+            // Aplicar busca por range se fornecido
+            $usandoRange = false;
+            if ($rangeInicial && ($rangeQuantidade || $rangeFinal)) {
+                $usandoRange = true;
+                if ($rangeQuantidade) {
+                    // Buscar N registros a partir do inicial
+                    $query->where('id', '>=', $rangeInicial)
+                          ->orderBy('id', 'asc')
+                          ->limit($rangeQuantidade);
+                } elseif ($rangeFinal) {
+                    // Buscar entre inicial e final
+                    $query->whereBetween('id', [$rangeInicial, $rangeFinal])
+                          ->orderBy('id', 'asc');
+                }
+            } else {
+                // Aplicando filtros individuais
+                if ($request->has('id') && $request->query('id') !== '') {
+                    $query->where('id', $request->query('id'));
+                }
             }
+
             if ($request->has('pa') && $request->query('pa') !== '') {
                 $query->where('ref_sistema', 'LIKE', '%' . $request->query('pa') . '%');
             }
@@ -58,9 +85,11 @@ class RastreabilidaeFriendlyController extends Controller
             }
 
             // Ordenação e limite
-            $rastreabilidade = $query->orderBy($orderby, $order)
-                ->limit($limit)
-                ->get();
+            if (!$usandoRange) {
+                $query->orderBy($orderby, $order)->limit($limit);
+            }
+
+            $rastreabilidade = $query->get();
 
             // Retornar dados no formato esperado pela view
             return response()->json($rastreabilidade->map(function($item) {
@@ -81,12 +110,29 @@ class RastreabilidaeFriendlyController extends Controller
         }
 
         // Caso não haja filtros de arquivo, usar a view original
-        $query = DB::table('view_rastreabilidade')->orderBy($orderby, $order);
+        $query = DB::table('view_rastreabilidade');
 
-        // Aplicando filtros individuais
-        if ($request->has('id') && $request->query('id') !== '') {
-            $query->where('id', $request->query('id'));
+        // Aplicar busca por range se fornecido
+        $usandoRange = false;
+        if ($rangeInicial && ($rangeQuantidade || $rangeFinal)) {
+            $usandoRange = true;
+            if ($rangeQuantidade) {
+                // Buscar N registros a partir do inicial
+                $query->where('id', '>=', $rangeInicial)
+                      ->orderBy('id', 'asc')
+                      ->limit($rangeQuantidade);
+            } elseif ($rangeFinal) {
+                // Buscar entre inicial e final
+                $query->whereBetween('id', [$rangeInicial, $rangeFinal])
+                      ->orderBy('id', 'asc');
+            }
+        } else {
+            // Aplicando filtros individuais
+            if ($request->has('id') && $request->query('id') !== '') {
+                $query->where('id', $request->query('id'));
+            }
         }
+
         if ($request->has('pa') && $request->query('pa') !== '') {
             $query->where('pa', $request->query('pa'));
         }
@@ -97,8 +143,14 @@ class RastreabilidaeFriendlyController extends Controller
             $query->where('codigo_oferta', $request->query('codigo_oferta'));
         }
 
-        // Limita os resultados e obtém os dados
-        $rastreabilidade = $query->limit($limit)->get();
+        // Aplicar ordenação e limite se não estiver usando range
+        if (!$usandoRange) {
+            $query->orderBy($orderby, $order);
+            $rastreabilidade = $query->limit($limit)->get();
+        } else {
+            // Se está usando range, não aplicar o limit padrão (já foi aplicado no range por quantidade)
+            $rastreabilidade = $query->get();
+        }
 
         // Retorna os dados em formato JSON
         return response()->json($rastreabilidade);

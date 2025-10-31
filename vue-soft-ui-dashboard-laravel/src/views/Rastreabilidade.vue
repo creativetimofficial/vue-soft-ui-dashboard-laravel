@@ -43,6 +43,66 @@
                 </div>
               </div>
 
+              <!-- Busca por Range de Número de Série (Collapse) -->
+              <div class="row">
+                <div class="col-md-12 mb-3">
+                  <div class="d-flex align-items-center mb-2">
+                    <button 
+                      class="btn btn-link p-0 text-decoration-none d-flex align-items-center"
+                      type="button"
+                      @click="buscaRangeAberta = !buscaRangeAberta"
+                    >
+                      <i :class="buscaRangeAberta ? 'fas fa-chevron-down' : 'fas fa-chevron-right'" class="me-2"></i>
+                      <span class="form-label mb-0">Busca Avançada por Range de Número de Série</span>
+                    </button>
+                  </div>
+                  
+                  <transition name="collapse">
+                    <div v-show="buscaRangeAberta">
+                      <div class="row">
+                        <div class="col-md-4 mb-3">
+                          <label for="numeroSerieInicial" class="form-label">Número de Série Inicial</label>
+                          <input 
+                            type="number" 
+                            id="numeroSerieInicial" 
+                            v-model="filtros.range.numeroSerieInicial" 
+                            class="form-control"
+                            placeholder="Ex: 45000"
+                            @input="limparNumeroSerie"
+                          />
+                        </div>
+                        <div class="col-md-4 mb-3">
+                          <label for="quantidade" class="form-label">Quantidade</label>
+                          <input 
+                            type="number" 
+                            id="quantidade" 
+                            v-model="filtros.range.quantidade" 
+                            class="form-control"
+                            placeholder="Ex: 10"
+                            @input="limparNumeroSerieFinal"
+                          />
+                        </div>
+                        <div class="col-md-4 mb-3">
+                          <label for="numeroSerieFinal" class="form-label">Número de Série Final</label>
+                          <input 
+                            type="number" 
+                            id="numeroSerieFinal" 
+                            v-model="filtros.range.numeroSerieFinal" 
+                            class="form-control"
+                            placeholder="Ex: 45100"
+                            @input="limparQuantidade"
+                          />
+                        </div>
+                      </div>
+                      <small class="text-muted">
+                        Preencha o Número de Série Inicial e escolha entre Quantidade (n registros) ou Número de Série Final (range). 
+                        Esta busca ignora o campo "Número de Série" acima.
+                      </small>
+                    </div>
+                  </transition>
+                </div>
+              </div>
+
               <!-- Filtros de Tipo de Arquivo (Collapse) -->
               <div class="row">
                 <div class="col-md-12 mb-3">
@@ -186,6 +246,7 @@ export default {
       isModalVisible: false,
       editingId: null,
       filtrosArquivoAbertos: false,
+      buscaRangeAberta: false,
       columns: [
         { label: "Número de Série", field: "id", sortable: true, type: 'number' },
         { label: "PA (Ponto de Acabado)", field: "pa", sortable: true },
@@ -206,6 +267,11 @@ export default {
         produto: null,
         pv: null,
         of: null,
+        range: {
+          numeroSerieInicial: null,
+          quantidade: null,
+          numeroSerieFinal: null,
+        },
         tiposArquivo: {
           projeto: false,
           teste: false,
@@ -290,10 +356,27 @@ export default {
           limit: 1000,
         };
 
-        // Adicionar filtros apenas se tiverem valor
-        if (this.filtros.numeroSerie) {
-          params.id = this.filtros.numeroSerie;
+        // Verificar se há busca por range
+        const temRangeInicial = this.filtros.range.numeroSerieInicial;
+        const temQuantidade = this.filtros.range.quantidade;
+        const temRangeFinal = this.filtros.range.numeroSerieFinal;
+
+        // Se há busca por range, usar lógica de range e ignorar numeroSerie
+        if (temRangeInicial && (temQuantidade || temRangeFinal)) {
+          params.range_inicial = this.filtros.range.numeroSerieInicial;
+          
+          if (temQuantidade) {
+            params.range_quantidade = this.filtros.range.quantidade;
+          } else if (temRangeFinal) {
+            params.range_final = this.filtros.range.numeroSerieFinal;
+          }
+        } else {
+          // Busca normal - adicionar filtros apenas se tiverem valor
+          if (this.filtros.numeroSerie) {
+            params.id = this.filtros.numeroSerie;
+          }
         }
+
         if (this.filtros.pa) {
           params.pa = this.filtros.pa;
         }
@@ -328,6 +411,24 @@ export default {
         }
       } catch (error) {
         console.error("Erro ao buscar dados:", error);
+      }
+    },
+    limparNumeroSerie() {
+      // Se começou a preencher a busca por range, limpa o campo de número de série único
+      if (this.filtros.range.numeroSerieInicial) {
+        this.filtros.numeroSerie = null;
+      }
+    },
+    limparQuantidade() {
+      // Se preencheu o número de série final, limpa a quantidade
+      if (this.filtros.range.numeroSerieFinal) {
+        this.filtros.range.quantidade = null;
+      }
+    },
+    limparNumeroSerieFinal() {
+      // Se preencheu a quantidade, limpa o número de série final
+      if (this.filtros.range.quantidade) {
+        this.filtros.range.numeroSerieFinal = null;
       }
     },
     exportarParaExcel() {
