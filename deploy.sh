@@ -290,17 +290,25 @@ phpunit.xml.dist
 .styleci.yml
 .DS_Store
 *.log
-storage/logs/*
+storage/logs/*.log
 bootstrap/cache/*.php
+.env.testing
+.env.example
 # Se você NÃO quiser enviar .env, descomente a próxima linha:
 #.env
-.env.deploy
-.env.deploy.example
 EOF
 
-  # 5) rsync do projeto inteiro para o STAGING (incluindo vendor e storage)
-  print_info "Copiando projeto para staging..."
-  rsync -a --delete --exclude-from="$EXCLUDE_FILE" "$SCRIPT_DIR/" "$STAGING/"
+  # 5) rsync APENAS do backend (laravel-json-api/) para o STAGING
+  print_info "Copiando APENAS o backend (com frontend compilado em public/) para staging..."
+  rsync -a --delete --exclude-from="$EXCLUDE_FILE" "$LOCAL_BACKEND_DIR/" "$STAGING/"
+
+  # Limpar logs antigos do storage
+  print_info "Limpando logs antigos do storage..."
+  rm -f "$STAGING/storage/logs/"*.log 2>/dev/null || true
+  
+  # Criar estrutura de diretórios necessária
+  mkdir -p "$STAGING/storage/"{app,framework/{cache,sessions,views},logs}
+  mkdir -p "$STAGING/bootstrap/cache"
 
   # 6) Manifesto
   MANIFEST_PATH="$STAGING/MANIFEST.txt"
@@ -310,7 +318,7 @@ EOF
   # 7) zip
   print_info "Compactando pacote em: $ZIP_FILE"
   pushd "$STAGING" >/dev/null
-  zip -qr "$ZIP_FILE" ./
+  zip -qr "$ZIP_FILE" .
   popd >/dev/null
 
   print_success "Pacote gerado: $ZIP_FILE"

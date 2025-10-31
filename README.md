@@ -333,7 +333,7 @@ A documentação completa está disponível no diretório `/doc`:
 
 ## 🚀 Deploy
 
-### Deploy Automatizado
+### Deploy com SSH (Servidor VPS)
 
 O TekManager possui um sistema de deploy automatizado via script:
 
@@ -351,8 +351,7 @@ O TekManager possui um sistema de deploy automatizado via script:
 ./deploy.sh --no-backup
 ```
 
-### Servidor de Produção
-
+**Servidor de Produção:**
 - **Host:** 54.89.226.28
 - **Porta:** 8000
 - **Usuário:** admin
@@ -361,12 +360,44 @@ O TekManager possui um sistema de deploy automatizado via script:
   - Frontend: `/home/admin/teklegacy/frontend`
   - Backups: `/home/admin/backups`
 
-### URLs de Produção
-
+**URLs de Produção:**
 - **Aplicação:** http://54.89.226.28:8000
 - **API:** http://54.89.226.28:8000/api/v2
 
-Para mais detalhes, consulte [DEPLOY.md](doc/DEPLOY.md).
+📖 **Documentação:** [DEPLOY.md](doc/DEPLOY.md) | [DEPLOY-QUICK.md](doc/DEPLOY-QUICK.md)
+
+---
+
+### Deploy no HostGator (Hospedagem Compartilhada)
+
+Para deploy em hospedagem compartilhada **SEM SSH** (HostGator, Locaweb, etc.):
+
+```bash
+# Gerar pacote ZIP pré-compilado
+./deploy.sh --production
+
+# Resultado: build/tekmanager_hostgator_YYYYMMDD_HHMMSS.zip
+```
+
+O pacote ZIP contém:
+- ✅ Backend Laravel completo (com dependências do Composer)
+- ✅ Frontend Vue já compilado dentro de `public/`
+- ✅ Chaves do Passport geradas
+- ✅ Caches otimizados do Laravel
+- ✅ Manifesto com instruções de instalação
+
+**Próximos passos:**
+1. Acesse o cPanel da hospedagem
+2. Configure PHP 8.1+ e extensões necessárias
+3. Crie o banco de dados MySQL
+4. Envie e extraia o ZIP via File Manager
+5. Configure o arquivo `.env`
+6. Ajuste permissões de `storage/` e `bootstrap/cache/`
+
+📖 **Guias Completos:**
+- 🚀 **[DEPLOY-HOSTGATOR-QUICKSTART.md](doc/DEPLOY-HOSTGATOR-QUICKSTART.md)** - Início rápido (10 passos)
+- 📘 **[DEPLOY-HOSTGATOR.md](doc/DEPLOY-HOSTGATOR.md)** - Documentação completa
+- 🔧 **[HOSTGATOR-TROUBLESHOOTING.md](doc/HOSTGATOR-TROUBLESHOOTING.md)** - Resolução de problemas
 
 ---
 
