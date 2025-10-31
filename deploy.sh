@@ -123,19 +123,22 @@ composer_install_local(){
 }
 
 laravel_caches_local(){
-  print_info "Otimizando caches do Laravel localmente..."
+  print_info "Limpando TODOS os caches do Laravel (evitar caminhos hardcoded)..."
   pushd "$LOCAL_BACKEND_DIR" >/dev/null
+  
+  # Limpar TODOS os caches - NUNCA fazer cache localmente para HostGator
   php artisan config:clear || true
   php artisan cache:clear || true
   php artisan route:clear || true
   php artisan view:clear || true
-
-  php artisan key:generate --force || true
-  php artisan config:cache || true
-  php artisan route:cache || true
-  php artisan view:cache || true
+  php artisan optimize:clear || true
+  
+  # NÃO executar php artisan config:cache ou route:cache aqui!
+  # Isso cria arquivos com caminhos absolutos do Windows
+  # Os caches serão gerados no servidor HostGator
+  
   popd >/dev/null
-  print_success "Caches Laravel prontos"
+  print_success "Caches limpos (serão gerados no servidor com caminhos corretos)"
 }
 
 passport_keys_local(){
@@ -154,16 +157,37 @@ build_frontend_local(){
   print_header "Build do Frontend (Vue.js)"
   pushd "$LOCAL_FRONTEND_DIR" >/dev/null
 
-  # Se você usa Vite/VUE_APP_* ajuste aqui. Mantive variáveis compatíveis com seu script atual.
-  if [ -n "$PRODUCTION_API_URL" ]; then
-    API_BASE_URL="$PRODUCTION_API_URL"
+  # Detectar se é build para HostGator (--production flag)
+  if [ "$PRODUCTION_PACKAGE" = true ]; then
+    # URLs para HostGator - DEVEM SER ABSOLUTAS para o Axios funcionar corretamente
+    if [ -n "$HOSTGATOR_API_URL" ]; then
+      API_BASE_URL="$HOSTGATOR_API_URL"
+    else
+      # Padrão: usar URL do domínio atual (será atualizado manualmente)
+      print_warning "HOSTGATOR_API_URL não configurado no .env.deploy!"
+      print_warning "Configure HOSTGATOR_API_URL e HOSTGATOR_FRONTEND_URL para gerar URLs corretas"
+      print_warning "Usando URL padrão (você deve atualizar depois)"
+      API_BASE_URL="https://teksea.com.br/api/v2"
+    fi
+    
+    if [ -n "$HOSTGATOR_FRONTEND_URL" ]; then
+      FRONTEND_BASE_URL="$HOSTGATOR_FRONTEND_URL"
+    else
+      # Padrão: domínio principal
+      FRONTEND_BASE_URL="https://teksea.com.br"
+    fi
   else
-    API_BASE_URL="http://${DEPLOY_HOST}:8000/api/v2"
-  fi
-  if [ -n "$PRODUCTION_FRONTEND_URL" ]; then
-    FRONTEND_BASE_URL="$PRODUCTION_FRONTEND_URL"
-  else
-    FRONTEND_BASE_URL="http://${DEPLOY_HOST}:8000"
+    # URLs para deploy SSH (VPS)
+    if [ -n "$PRODUCTION_API_URL" ]; then
+      API_BASE_URL="$PRODUCTION_API_URL"
+    else
+      API_BASE_URL="http://${DEPLOY_HOST}:8000/api/v2"
+    fi
+    if [ -n "$PRODUCTION_FRONTEND_URL" ]; then
+      FRONTEND_BASE_URL="$PRODUCTION_FRONTEND_URL"
+    else
+      FRONTEND_BASE_URL="http://${DEPLOY_HOST}:8000"
+    fi
   fi
 
   echo "# Gerado por deploy.sh em $(date)" > .env.production
@@ -218,23 +242,27 @@ Arquivo: ${ZIP_BASENAME}
 
 PASSOS PARA PUBLICAR NO HOSTGATOR (cPanel):
 1) cPanel > PHP Selector: selecione PHP 8.2+ para o domínio/subdomínio.
-2) cPanel > File Manager: envie o ZIP para a pasta desejada (ex.: /public_html/.. ou /home/usuario/tekmanager).
+
+2) cPanel > File Manager: envie o ZIP para a pasta desejada (ex.: /public_html/).
+
 3) Extraia o ZIP.
    - DocumentRoot do site deve apontar para a pasta "public/" deste pacote.
-   - Se seu domínio principal já aponta para public_html, você pode extrair o conteúdo diretamente lá.
+   
 4) .env:
-   - Edite o arquivo .env (se necessário) com credenciais do banco e APP_URL.
-   - Se não houver .env no servidor, renomeie .env.example para .env e ajuste.
+   - Edite o arquivo .env com credenciais do banco e APP_URL.
+   - Configure APP_DEBUG=false para produção
+   
 5) Storage/Permissões:
-   - Garanta que storage/ e bootstrap/cache/ estejam com permissão de escrita (p.ex. 755) via File Manager.
-   - Em hospedagem compartilhada sem symlink, publique o que precisar dentro de public/.
-6) Passport:
-   - As chaves estão incluídas em storage/ (oauth-public.key / oauth-private.key).
-7) Frontend:
-   - O build do Vue já está em public/ (ou public/dist, conforme o pacote).
-8) Teste:
-   - Acesse /api/v2 para ver a API e navegue na SPA.
-   - Se rotas da SPA derem 404, confira o .htaccess em public/ (fallback para index.html).
+   - storage/ → 755 (recursivo)
+   - bootstrap/cache/ → 755 (recursivo)
+   
+6) Teste:
+   - Acesse https://seudominio.com
+   - API: https://seudominio.com/api/v2
+   
+NOTA: Este pacote NÃO contém caches pré-gerados.
+O Laravel vai gerar caches automaticamente conforme necessário.
+Isso evita problemas de caminhos absolutos.
 
 Este pacote foi gerado por ./deploy.sh --production
 EOF
@@ -292,6 +320,11 @@ phpunit.xml.dist
 *.log
 storage/logs/*.log
 bootstrap/cache/*.php
+bootstrap/cache/*
+storage/framework/cache/*
+storage/framework/views/*
+storage/framework/sessions/*
+storage/framework/testing/*
 .env.testing
 .env.example
 # Se você NÃO quiser enviar .env, descomente a próxima linha:
@@ -302,15 +335,44 @@ EOF
   print_info "Copiando APENAS o backend (com frontend compilado em public/) para staging..."
   rsync -a --delete --exclude-from="$EXCLUDE_FILE" "$LOCAL_BACKEND_DIR/" "$STAGING/"
 
-  # Limpar logs antigos do storage
-  print_info "Limpando logs antigos do storage..."
-  rm -f "$STAGING/storage/logs/"*.log 2>/dev/null || true
+  # Limpar logs antigos do storage e views compiladas
+  # 5) Limpar logs e caches dentro do STAGING
+  print_info "Limpando logs e TODOS os caches com caminhos absolutos..."
+  rm -rf "$STAGING/storage/logs"/*.log 2>/dev/null || true
+  rm -rf "$STAGING/bootstrap/cache"/*.php 2>/dev/null || true
+  rm -rf "$STAGING/bootstrap/cache"/* 2>/dev/null || true
+  rm -rf "$STAGING/storage/framework/cache"/* 2>/dev/null || true
+  rm -rf "$STAGING/storage/framework/views"/* 2>/dev/null || true
+  rm -rf "$STAGING/storage/framework/sessions"/* 2>/dev/null || true
+  rm -rf "$STAGING/storage/framework/testing"/* 2>/dev/null || true
+  
+  # Garantir que diretórios existem (apenas .gitkeep)
+  touch "$STAGING/storage/logs/.gitkeep"
+  touch "$STAGING/bootstrap/cache/.gitkeep"
+  touch "$STAGING/storage/framework/cache/.gitkeep"
+  touch "$STAGING/storage/framework/views/.gitkeep"
+  touch "$STAGING/storage/framework/sessions/.gitkeep"
+  touch "$STAGING/storage/framework/testing/.gitkeep"
   
   # Criar estrutura de diretórios necessária
-  mkdir -p "$STAGING/storage/"{app,framework/{cache,sessions,views},logs}
+  mkdir -p "$STAGING/storage/"{app,framework/{cache/data,sessions,views},logs}
   mkdir -p "$STAGING/bootstrap/cache"
+  
+  # Criar .gitkeep nos diretórios vazios
+  touch "$STAGING/storage/logs/.gitkeep"
+  touch "$STAGING/storage/framework/cache/.gitkeep"
+  touch "$STAGING/storage/framework/sessions/.gitkeep"
+  touch "$STAGING/storage/framework/views/.gitkeep"
+  touch "$STAGING/bootstrap/cache/.gitkeep"
+  
+  # Limpar view cache localmente antes de copiar (evitar caminhos hardcoded)
+  print_info "Limpando caches de views com caminhos absolutos..."
+  pushd "$LOCAL_BACKEND_DIR" >/dev/null
+  php artisan view:clear || true
+  php artisan optimize:clear || true
+  popd >/dev/null
 
-  # 6) Manifesto
+  # 6) Criar MANIFEST
   MANIFEST_PATH="$STAGING/MANIFEST.txt"
   create_manifest_file "$MANIFEST_PATH" "$(basename "$ZIP_FILE")"
   print_success "MANIFEST.txt adicionado"

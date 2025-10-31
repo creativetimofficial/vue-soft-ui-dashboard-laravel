@@ -177,21 +177,84 @@ Copie o valor gerado para o `.env`.
 
 ### 8️⃣ Ajustar Permissões
 
+**IMPORTANTE:** Este é um passo crítico para o funcionamento correto!
+
 **File Manager:**
 
 1. Selecione a pasta `storage/`
-2. **Change Permissions** (ícone de cadeado)
+2. **Change Permissions** (ícone de cadeado ou botão direito)
 3. Configure: **755**
-4. Marque: ☑ **Recurse into subdirectories**
-5. Aplicar
+4. ☑ Marque: **"Recurse into subdirectories"** (aplicar recursivamente)
+5. Clique em **Apply** ou **Change Permissions**
 
 6. Repita para `bootstrap/cache/`:
+   - Selecione `bootstrap/cache/`
    - Permissão: **755**
-   - Recursivo: ☑ Sim
+   - ☑ Recursivo: Sim
+   - Apply
+
+**Por que 755?**
+- Em hospedagem compartilhada, o PHP roda como seu usuário
+- 755 = dono pode escrever, outros podem ler/executar
+- É seguro e suficiente (NÃO use 777!)
 
 ---
 
-### 9️⃣ Executar Comandos de Setup (OPCIONAL)
+### 9️⃣ Limpar Caches e Corrigir Permissões (CRÍTICO!)
+
+**Este passo corrige o erro mais comum: "Permission denied" no storage**
+
+Crie um arquivo `fix-all.php` na raiz da aplicação:
+
+```php
+<?php
+// fix-all.php - DELETE após usar!
+define('LARAVEL_START', microtime(true));
+require __DIR__.'/vendor/autoload.php';
+$app = require_once __DIR__.'/bootstrap/app.php';
+$kernel = $app->make(Illuminate\Contracts\Console\Kernel::class);
+
+echo "<pre>Corrigindo aplicação...\n\n";
+
+$commands = [
+    'config:clear' => 'Limpar cache de configuração',
+    'route:clear' => 'Limpar cache de rotas', 
+    'view:clear' => 'Limpar views compiladas',
+    'cache:clear' => 'Limpar cache geral',
+    'config:cache' => 'Otimizar configuração',
+    'route:cache' => 'Otimizar rotas',
+];
+
+foreach ($commands as $cmd => $desc) {
+    echo "→ {$desc}... ";
+    try {
+        $status = $kernel->call($cmd);
+        echo $status === 0 ? "OK\n" : "ERRO\n";
+    } catch (Exception $e) {
+        echo "ERRO: " . $e->getMessage() . "\n";
+    }
+}
+
+echo "\n✓ Concluído!\n";
+echo "DELETE o arquivo fix-all.php agora!\n</pre>";
+```
+
+**Como usar:**
+
+1. Crie `fix-all.php` via File Manager (copie o código acima)
+2. Acesse: `https://seudominio.com/fix-all.php`
+3. Aguarde a mensagem de conclusão
+4. **DELETE o arquivo `fix-all.php` imediatamente!**
+
+**O que este script faz:**
+- ✅ Limpa todas as views compiladas com caminhos antigos
+- ✅ Remove caches com referências ao ambiente local
+- ✅ Regenera caches otimizados para o servidor
+- ✅ Corrige o erro "Permission denied" do storage/logs
+
+---
+
+### 🔟 Executar Comandos de Setup (OPCIONAL)
 
 Se precisar otimizar caches ou criar symlinks:
 
