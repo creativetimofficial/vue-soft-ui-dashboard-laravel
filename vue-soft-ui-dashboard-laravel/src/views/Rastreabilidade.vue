@@ -43,57 +43,71 @@
                 </div>
               </div>
 
-              <!-- Filtros de Tipo de Arquivo -->
+              <!-- Filtros de Tipo de Arquivo (Collapse) -->
               <div class="row">
                 <div class="col-md-12 mb-3">
-                  <label class="form-label">Filtrar por Tipos de Arquivo</label>
-                  <div class="d-flex gap-3">
-                    <div class="form-check">
-                      <input 
-                        class="form-check-input" 
-                        type="checkbox" 
-                        id="filtroProjeto" 
-                        v-model="filtros.tiposArquivo.projeto"
-                      />
-                      <label class="form-check-label" for="filtroProjeto">
-                        Projeto
-                      </label>
-                    </div>
-                    <div class="form-check">
-                      <input 
-                        class="form-check-input" 
-                        type="checkbox" 
-                        id="filtroTeste" 
-                        v-model="filtros.tiposArquivo.teste"
-                      />
-                      <label class="form-check-label" for="filtroTeste">
-                        Teste
-                      </label>
-                    </div>
-                    <div class="form-check">
-                      <input 
-                        class="form-check-input" 
-                        type="checkbox" 
-                        id="filtroManutencao" 
-                        v-model="filtros.tiposArquivo.manutencao"
-                      />
-                      <label class="form-check-label" for="filtroManutencao">
-                        Manutenção
-                      </label>
-                    </div>
-                    <div class="form-check">
-                      <input 
-                        class="form-check-input" 
-                        type="checkbox" 
-                        id="filtroDocumentos" 
-                        v-model="filtros.tiposArquivo.documentos"
-                      />
-                      <label class="form-check-label" for="filtroDocumentos">
-                        Documentos
-                      </label>
-                    </div>
+                  <div class="d-flex align-items-center mb-2">
+                    <button 
+                      class="btn btn-link p-0 text-decoration-none d-flex align-items-center"
+                      type="button"
+                      @click="filtrosArquivoAbertos = !filtrosArquivoAbertos"
+                    >
+                      <i :class="filtrosArquivoAbertos ? 'fas fa-chevron-down' : 'fas fa-chevron-right'" class="me-2"></i>
+                      <span class="form-label mb-0">Filtrar por Tipos de Arquivo</span>
+                    </button>
                   </div>
-                  <small class="text-muted">Marque para buscar apenas rastreabilidades que possuem ao menos um arquivo do tipo selecionado</small>
+                  
+                  <transition name="collapse">
+                    <div v-show="filtrosArquivoAbertos">
+                      <div class="d-flex gap-3 mb-2">
+                        <div class="form-check">
+                          <input 
+                            class="form-check-input" 
+                            type="checkbox" 
+                            id="filtroProjeto" 
+                            v-model="filtros.tiposArquivo.projeto"
+                          />
+                          <label class="form-check-label" for="filtroProjeto">
+                            Projeto
+                          </label>
+                        </div>
+                        <div class="form-check">
+                          <input 
+                            class="form-check-input" 
+                            type="checkbox" 
+                            id="filtroTeste" 
+                            v-model="filtros.tiposArquivo.teste"
+                          />
+                          <label class="form-check-label" for="filtroTeste">
+                            Teste
+                          </label>
+                        </div>
+                        <div class="form-check">
+                          <input 
+                            class="form-check-input" 
+                            type="checkbox" 
+                            id="filtroManutencao" 
+                            v-model="filtros.tiposArquivo.manutencao"
+                          />
+                          <label class="form-check-label" for="filtroManutencao">
+                            Manutenção
+                          </label>
+                        </div>
+                        <div class="form-check">
+                          <input 
+                            class="form-check-input" 
+                            type="checkbox" 
+                            id="filtroDocumentos" 
+                            v-model="filtros.tiposArquivo.documentos"
+                          />
+                          <label class="form-check-label" for="filtroDocumentos">
+                            Documentos
+                          </label>
+                        </div>
+                      </div>
+                      <small class="text-muted">Marque para buscar apenas rastreabilidades que possuem ao menos um arquivo do tipo selecionado</small>
+                    </div>
+                  </transition>
                 </div>
               </div>
 
@@ -171,6 +185,7 @@ export default {
       rastreabilidades: [],
       isModalVisible: false,
       editingId: null,
+      filtrosArquivoAbertos: false,
       columns: [
         { label: "Número de Série", field: "id", sortable: true, type: 'number' },
         { label: "PA (Ponto de Acabado)", field: "pa", sortable: true },
@@ -366,5 +381,37 @@ export default {
 <style scoped>
 .cursor-pointer {
   cursor: pointer;
+}
+
+/* Animação do collapse */
+.collapse-enter-active, .collapse-leave-active {
+  transition: all 0.3s ease;
+  max-height: 200px;
+  overflow: hidden;
+}
+
+.collapse-enter-from, .collapse-leave-to {
+  max-height: 0;
+  opacity: 0;
+}
+
+.collapse-enter-to, .collapse-leave-from {
+  max-height: 200px;
+  opacity: 1;
+}
+
+/* Estilo do botão de toggle */
+.btn-link {
+  color: #344767;
+  font-weight: 600;
+}
+
+.btn-link:hover {
+  color: #cb0c9f;
+}
+
+.btn-link i {
+  font-size: 0.875rem;
+  transition: transform 0.3s ease;
 }
 </style>
