@@ -72,6 +72,7 @@ Route::delete('v2/delete/rastreabilidade_drafts', [CustomRastreabilidadesDraftCo
 Route::get('v2/rastreabilidade_history/{id}', [CustomRastreabilidadeController::class, 'getHistory']);
 
 Route::get('v2/files/rastreabilidade/{rastreabilidade_id}', [FileServerController::class, 'getFilesByRastreabilidade']);
+Route::get('v2/files/rastreabilidades-with-files', [FileServerController::class, 'getRastreabilidadesWithFiles']);
 Route::post('v2/files/upload', [FileServerController::class, 'upload'])->middleware('auth:api');
 Route::get('v2/files/download/{rastreabilidade_id}/{type}/{filename}/{frendly_name}', [FileServerController::class, 'downloadFile']);
 

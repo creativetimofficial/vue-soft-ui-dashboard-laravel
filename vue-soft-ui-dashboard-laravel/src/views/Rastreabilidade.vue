@@ -254,12 +254,6 @@ export default {
     },
     async buscarDados() {
       try {
-        this.filtros.numeroSerie = this.filtros.numeroSerie ? this.filtros.numeroSerie : null;
-        this.filtros.pa = this.filtros.pa ? this.filtros.pa : null;
-        //this.filtros.produto = this.filtros.produto ? this.filtros.produto : null;
-        this.filtros.pv = this.filtros.pv ? this.filtros.pv : null;
-        this.filtros.of = this.filtros.of ? this.filtros.of : null;
-      
         // Montar array com os tipos de arquivo selecionados
         const tiposArquivoSelecionados = [];
         if (this.filtros.tiposArquivo.projeto) tiposArquivoSelecionados.push('projeto');
@@ -267,14 +261,24 @@ export default {
         if (this.filtros.tiposArquivo.manutencao) tiposArquivoSelecionados.push('manutencao');
         if (this.filtros.tiposArquivo.documentos) tiposArquivoSelecionados.push('documentos');
 
+        // Montar objeto de parâmetros apenas com valores não vazios
         const params = {
-          id: this.filtros.numeroSerie,
-          pa: this.filtros.pa,
-          //produto: this.filtros.produto,
-          pv: this.filtros.pv,
-          codigo_oferta: this.filtros.of,
           limit: 1000,
         };
+
+        // Adicionar filtros apenas se tiverem valor
+        if (this.filtros.numeroSerie) {
+          params.id = this.filtros.numeroSerie;
+        }
+        if (this.filtros.pa) {
+          params.pa = this.filtros.pa;
+        }
+        if (this.filtros.pv) {
+          params.pv = this.filtros.pv;
+        }
+        if (this.filtros.of) {
+          params.codigo_oferta = this.filtros.of;
+        }
 
         // Adicionar filtro de tipos de arquivo apenas se houver seleções
         if (tiposArquivoSelecionados.length > 0) {

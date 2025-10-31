@@ -286,4 +286,71 @@ class FileServerController extends Controller
         return response()->download($filePath, $frendly_name);
     }
 
+    /**
+     * @OA\Get(
+     *     path="/api/files/rastreabilidades-with-files",
+     *     summary="Get rastreabilidade IDs that have files of specific types in filesystem",
+     *     @OA\Parameter(
+     *         name="types[]",
+     *         in="query",
+     *         required=true,
+     *         description="Array of file types to check (projeto, teste, manutencao, documentos)",
+     *         @OA\Schema(type="array", @OA\Items(type="string"))
+     *     ),
+     *     @OA\Response(response="200", description="List of rastreabilidade IDs with files")
+     * )
+     */
+    public function getRastreabilidadesWithFiles(Request $request)
+    {
+        $types = $request->query('types', []);
+        
+        if (empty($types) || !is_array($types)) {
+            return response()->json(['rastreabilidade_ids' => []], 200);
+        }
+
+        $rastreabilidadeIds = [];
+        $storagePath = storage_path('app/public/rastreabilidades');
+
+        // Verificar se o diretório existe
+        if (!is_dir($storagePath)) {
+            return response()->json(['rastreabilidade_ids' => []], 200);
+        }
+
+        // Listar todos os diretórios de rastreabilidades
+        $rastreabilidadeDirs = scandir($storagePath);
+
+        foreach ($rastreabilidadeDirs as $rastreabilidadeId) {
+            // Ignorar . e ..
+            if ($rastreabilidadeId === '.' || $rastreabilidadeId === '..') {
+                continue;
+            }
+
+            $rastreabilidadePath = $storagePath . '/' . $rastreabilidadeId;
+
+            // Verificar se é um diretório
+            if (!is_dir($rastreabilidadePath)) {
+                continue;
+            }
+
+            // Verificar se possui arquivos dos tipos solicitados
+            foreach ($types as $type) {
+                $typePath = $rastreabilidadePath . '/' . $type;
+                
+                if (is_dir($typePath)) {
+                    $files = scandir($typePath);
+                    
+                    // Verificar se há arquivos (mais do que . e ..)
+                    if (count($files) > 2) {
+                        $rastreabilidadeIds[] = (int)$rastreabilidadeId;
+                        break; // Já encontrou arquivo deste tipo, pode parar
+                    }
+                }
+            }
+        }
+
+        return response()->json([
+            'rastreabilidade_ids' => array_unique($rastreabilidadeIds)
+        ], 200);
+    }
+
 }
