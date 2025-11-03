@@ -346,6 +346,12 @@ EOF
   rm -rf "$STAGING/storage/framework/sessions"/* 2>/dev/null || true
   rm -rf "$STAGING/storage/framework/testing"/* 2>/dev/null || true
   
+  # IMPORTANTE: Remover config.php específico (cache com caminhos absolutos)
+  # Se este arquivo não for removido, causará erros tipo:
+  # "file_put_contents(/mnt/f/Work/...): Failed to open stream"
+  # Quando o servidor tentar carregar a configuração cacheada
+  rm -f "$STAGING/bootstrap/cache/config.php" 2>/dev/null || true
+  
   # Garantir que diretórios existem (apenas .gitkeep)
   touch "$STAGING/storage/logs/.gitkeep"
   touch "$STAGING/bootstrap/cache/.gitkeep"

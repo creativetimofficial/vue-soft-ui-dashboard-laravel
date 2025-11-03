@@ -14,6 +14,38 @@ Este documento contém soluções para problemas específicos que podem ocorrer 
 
 ## 🔧 Scripts Auxiliares
 
+### ⚠️ PROBLEMA CRÍTICO: Paths Desencontrados no Cache
+
+**Sintoma:**
+```
+file_put_contents(/mnt/f/Work/teksea/...): Failed to open stream
+ErrorException: Undefined variable
+Internal Server Error (500)
+```
+
+**Causa:** O arquivo `bootstrap/cache/config.php` contém caminhos absolutos da máquina de desenvolvimento.
+
+**Solução Imediata:**
+
+1. Via **cPanel File Manager**, navigate para `bootstrap/cache/`
+2. Localize e delete o arquivo `config.php`
+3. Acesse novamente a aplicação
+4. Laravel vai regenerar o arquivo com paths corretos
+
+**Por quê funciona?**
+- O `config.php` é um arquivo de cache gerado pelo Laravel
+- Quando deletado, Laravel gera um novo na próxima requisição
+- A novo arquivo terá os paths corretos do servidor HostGator (ex: `/home2/usuario/...`)
+
+**Prevenção:**
+
+Ao gerar o pacote localmente:
+```bash
+./deploy.sh --production
+```
+
+O script já remove arquivos de cache automaticamente. Se ainda assim receber este erro, simplesmente delete o arquivo do servidor.
+
 ### Script 1: Diagnóstico Completo
 
 Crie `diagnostico.php` na raiz da aplicação:

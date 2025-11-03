@@ -200,6 +200,22 @@ Copie o valor gerado para o `.env`.
 
 ---
 
+### 8️⃣.5️⃣ Limpar Cache de Configuração (CRÍTICO!)
+
+**Este passo corrige o erro mais comum: paths desencontrados**
+
+1. Via **File Manager**, navegue até `bootstrap/cache/`
+2. Procure pelo arquivo `config.php`
+3. Se existir, **delete-o**
+4. Isso força o PHP a recarregar as variáveis do `.env` na próxima requisição
+
+**Por que?**
+- Se o pacote foi gerado com caminhos absolutos locais (ex: `/mnt/f/Work/...`)
+- O arquivo `config.php` em cache traz esses caminhos errados
+- Ao deletar, Laravel regenera com paths corretos do servidor HostGator
+
+---
+
 ### 9️⃣ Limpar Caches e Corrigir Permissões (CRÍTICO!)
 
 **Este passo corrige o erro mais comum: "Permission denied" no storage**

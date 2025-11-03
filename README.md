@@ -393,11 +393,16 @@ O pacote ZIP contém:
 4. Envie e extraia o ZIP via File Manager
 5. Configure o arquivo `.env`
 6. Ajuste permissões de `storage/` e `bootstrap/cache/`
+7. **⚠️ IMPORTANTE - Limpar Caches:**
+   - Delete o arquivo `bootstrap/cache/config.php`
+   - Isso força o PHP a recarregar as variáveis do `.env`
+   - Evita carregar paths desencontrados (erro comum em migração de servidores)
 
 📖 **Guias Completos:**
 - 🚀 **[DEPLOY-HOSTGATOR-QUICKSTART.md](doc/DEPLOY-HOSTGATOR-QUICKSTART.md)** - Início rápido (10 passos)
 - 📘 **[DEPLOY-HOSTGATOR.md](doc/DEPLOY-HOSTGATOR.md)** - Documentação completa
 - 🔧 **[HOSTGATOR-TROUBLESHOOTING.md](doc/HOSTGATOR-TROUBLESHOOTING.md)** - Resolução de problemas
+- ⚠️ **[HOSTGATOR-FIX-CACHE-PATHS.md](doc/HOSTGATOR-FIX-CACHE-PATHS.md)** - Correção de erro 500 (paths no cache)
 
 ---
 
