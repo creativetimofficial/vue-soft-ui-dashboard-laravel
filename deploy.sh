@@ -522,9 +522,11 @@ EOF
   print_success "Arquivos do backend sincronizados"
 
   print_info "Executando comandos pós-deploy no backend..."
-  ssh -i "$DEPLOY_KEY" "${DEPLOY_USER}@${DEPLOY_HOST}" << 'EOF'
+  ssh -i "$DEPLOY_KEY" "${DEPLOY_USER}@${DEPLOY_HOST}" << EOF
 set -e
 cd "$DEPLOY_BACKEND_DEST"
+echo "Diretório atual: \$(pwd)"
+echo "Arquivos no diretório: \$(ls -la)"
 
 if [ "$RUN_COMPOSER" = true ]; then
   echo "Executando composer install..."
@@ -533,6 +535,7 @@ fi
 
 echo "Configurando variáveis de ambiente do backend..."
 if [ -f .env ]; then
+  echo "Arquivo .env encontrado"
   sed -i '/^SESSION_DOMAIN=/d' .env
   sed -i '/^SANCTUM_STATEFUL_DOMAINS=/d' .env
   {
@@ -543,6 +546,8 @@ if [ -f .env ]; then
   } >> .env
 else
   echo "AVISO: Arquivo .env não encontrado no backend!"
+  echo "Diretório atual: \$(pwd)"
+  ls -la
 fi
 
 echo "Ajustando permissões..."
@@ -552,19 +557,19 @@ sudo chmod -R 775 storage bootstrap/cache
 
 if [ ! -L public/storage ]; then
   echo "Criando symlink do storage..."
-  php artisan storage:link 2>/dev/null || true
+  php artisan storage:link 2>/dev/null || echo "Falha ao criar symlink do storage"
 fi
 
-if [ "${ENABLE_CACHE_CLEAR:-true}" = true ]; then
+if [ "\${ENABLE_CACHE_CLEAR:-true}" = true ]; then
   echo "Limpando cache..."
-  php artisan config:clear
-  php artisan cache:clear
-  php artisan route:clear
-  php artisan view:clear
+  php artisan config:clear || echo "Falha ao limpar config cache"
+  php artisan cache:clear || echo "Falha ao limpar cache"
+  php artisan route:clear || echo "Falha ao limpar route cache"
+  php artisan view:clear || echo "Falha ao limpar view cache"
   echo "Otimizando..."
-  php artisan config:cache
-  php artisan route:cache
-  php artisan view:cache
+  php artisan config:cache || echo "Falha ao otimizar config cache"
+  php artisan route:cache || echo "Falha ao otimizar route cache"
+  php artisan view:cache || echo "Falha ao otimizar view cache"
 fi
 
 echo "Backend deploy concluído!"
@@ -587,7 +592,7 @@ if [ "$DEPLOY_FRONTEND" = true ]; then
       print_warning "Rsync terminou com avisos"
     }
 
-  ssh -i "$DEPLOY_KEY" "${DEPLOY_USER}@${DEPLOY_HOST}" << 'EOF'
+  ssh -i "$DEPLOY_KEY" "${DEPLOY_USER}@${DEPLOY_HOST}" << EOF
 echo "Ajustando permissões dos arquivos do frontend..."
 sudo chown -R www-data:www-data "$DEPLOY_BACKEND_DEST/public"
 sudo chmod -R 755 "$DEPLOY_BACKEND_DEST/public"
