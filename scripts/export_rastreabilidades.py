@@ -36,6 +36,7 @@ SELECT
     p.ncm,
     r.pv,
     r.op,
+    r.of,
     r.codigo_net,
     r.ref_sistema,
     r.obra_alocada,

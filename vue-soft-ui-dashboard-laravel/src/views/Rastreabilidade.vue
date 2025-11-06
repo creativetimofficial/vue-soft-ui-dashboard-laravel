@@ -433,43 +433,143 @@ export default {
     },
     exportarParaExcel() {
       try {
-        // Preparar os dados para exportação
-        const dadosExportacao = this.rastreabilidades.map(item => ({
-          'Número de Série': item.id,
-          'PA (Ponto de Acabado)': item.pa || '',
-          'Produto': item.produto || '',
-          'PV': item.pv || '',
-          'OF': item.codigo_oferta || '',
-          'Data de Envio': item.data_enviado || 'NÃO INFORMADO',
-          'Status da Garantia': item.status_garantia || ''
-        }));
+        // Construir os mesmos parâmetros da busca
+        const tiposArquivoSelecionados = [];
+        if (this.filtros.tiposArquivo.projeto) tiposArquivoSelecionados.push('projeto');
+        if (this.filtros.tiposArquivo.teste) tiposArquivoSelecionados.push('teste');
+        if (this.filtros.tiposArquivo.manutencao) tiposArquivoSelecionados.push('manutencao');
+        if (this.filtros.tiposArquivo.documentos) tiposArquivoSelecionados.push('documentos');
 
-        // Criar uma nova planilha
-        const worksheet = XLSX.utils.json_to_sheet(dadosExportacao);
+        const params = {
+          limit: 10000, // Aumentar limite para exportação
+        };
 
-        // Ajustar largura das colunas
-        const colWidths = [
-          { wch: 18 }, // Número de Série
-          { wch: 25 }, // PA
-          { wch: 40 }, // Produto
-          { wch: 10 }, // PV
-          { wch: 15 }, // OF
-          { wch: 20 }, // Data de Envio
-          { wch: 20 }  // Status da Garantia
-        ];
-        worksheet['!cols'] = colWidths;
+        // Aplicar os mesmos filtros da busca
+        const temRangeInicial = this.filtros.range.numeroSerieInicial;
+        const temQuantidade = this.filtros.range.quantidade;
+        const temRangeFinal = this.filtros.range.numeroSerieFinal;
 
-        // Criar um novo workbook e adicionar a planilha
-        const workbook = XLSX.utils.book_new();
-        XLSX.utils.book_append_sheet(workbook, worksheet, 'Rastreabilidades');
+        if (temRangeInicial && (temQuantidade || temRangeFinal)) {
+          params.range_inicial = this.filtros.range.numeroSerieInicial;
+          
+          if (temQuantidade) {
+            params.range_quantidade = this.filtros.range.quantidade;
+          } else if (temRangeFinal) {
+            params.range_final = this.filtros.range.numeroSerieFinal;
+          }
+        } else {
+          if (this.filtros.numeroSerie) {
+            params.id = this.filtros.numeroSerie;
+          }
+        }
 
-        // Gerar nome do arquivo com data e hora
-        const agora = new Date();
-        const dataHora = agora.toISOString().slice(0, 19).replace(/:/g, '-');
-        const nomeArquivo = `rastreabilidades_${dataHora}.xlsx`;
+        if (this.filtros.pa) {
+          params.pa = this.filtros.pa;
+        }
+        if (this.filtros.pv) {
+          params.pv = this.filtros.pv;
+        }
+        if (this.filtros.of) {
+          params.codigo_oferta = this.filtros.of;
+        }
 
-        // Fazer o download do arquivo
-        XLSX.writeFile(workbook, nomeArquivo);
+        if (tiposArquivoSelecionados.length > 0) {
+          params.file_types = tiposArquivoSelecionados;
+        }
+
+        // Buscar os dados completos do endpoint de exportação
+        axios.get(`${process.env.VUE_APP_API_BASE_URL}/rastreabilidade_export`, {
+          params: params,
+          paramsSerializer: {
+            indexes: null
+          }
+        })
+        .then((response) => {
+          if (!response.data || response.data.length === 0) {
+            alert('Nenhum dado para exportar.');
+            return;
+          }
+
+          // Preparar os dados para exportação com todos os campos
+          const dadosExportacao = response.data.map(item => ({
+            'ID': item.id || '',
+            'Data de Geração': item.data_geracao || '',
+            'Responsável Criação': item.responsavel_criacao || '',
+            'Responsável Modificação': item.responsavel_modificacao || '',
+            'Cliente Nome': item.nome || '',
+            'Cliente Nome Fantasia': item.nome_fantasia || '',
+            'CNPJ': item.cnpj || '',
+            'Representante': item.representante || '',
+            'Situação': item.situacao || '',
+            'Produto': item.produto || '',
+            'Ref Sistema (Produto)': item.ref_sistema || '',
+            'NCM': item.ncm || '',
+            'PV': item.pv || '',
+            'OP': item.op || '',
+            'OF': item.of || '',
+            'Código NET': item.codigo_net || '',
+            'Ref Sistema (Rastreabilidade)': item.rastreabilidade_ref_sistema || '',
+            'Obra Alocada': item.obra_alocada || '',
+            'Nº Fatura': item.n_fatura || '',
+            'Data Enviado': item.data_enviado || '',
+            'Garantia Dias': item.garantia_dias || '',
+            'Expira Garantia': item.expira_garantia || '',
+            'Status Garantia': item.status_garantia || '',
+            'Condição Garantia': item.condicao_garantia || '',
+            'Criado em': item.created_at || '',
+            'Atualizado em': item.updated_at || ''
+          }));
+
+          // Criar uma nova planilha
+          const worksheet = XLSX.utils.json_to_sheet(dadosExportacao);
+
+          // Ajustar largura das colunas
+          const colWidths = [
+            { wch: 10 },  // ID
+            { wch: 15 },  // Data de Geração
+            { wch: 25 },  // Responsável Criação
+            { wch: 25 },  // Responsável Modificação
+            { wch: 30 },  // Cliente Nome
+            { wch: 30 },  // Cliente Nome Fantasia
+            { wch: 18 },  // CNPJ
+            { wch: 25 },  // Representante
+            { wch: 15 },  // Situação
+            { wch: 40 },  // Produto
+            { wch: 20 },  // Ref Sistema (Produto)
+            { wch: 12 },  // NCM
+            { wch: 10 },  // PV
+            { wch: 15 },  // OP
+            { wch: 15 },  // OF
+            { wch: 15 },  // Código NET
+            { wch: 25 },  // Ref Sistema (Rastreabilidade)
+            { wch: 25 },  // Obra Alocada
+            { wch: 15 },  // Nº Fatura
+            { wch: 15 },  // Data Enviado
+            { wch: 15 },  // Garantia Dias
+            { wch: 15 },  // Expira Garantia
+            { wch: 20 },  // Status Garantia
+            { wch: 25 },  // Condição Garantia
+            { wch: 20 },  // Criado em
+            { wch: 20 }   // Atualizado em
+          ];
+          worksheet['!cols'] = colWidths;
+
+          // Criar um novo workbook e adicionar a planilha
+          const workbook = XLSX.utils.book_new();
+          XLSX.utils.book_append_sheet(workbook, worksheet, 'Rastreabilidades');
+
+          // Gerar nome do arquivo com data e hora
+          const agora = new Date();
+          const dataHora = agora.toISOString().slice(0, 19).replace(/:/g, '-');
+          const nomeArquivo = `rastreabilidades_completo_${dataHora}.xlsx`;
+
+          // Fazer o download do arquivo
+          XLSX.writeFile(workbook, nomeArquivo);
+        })
+        .catch((error) => {
+          console.error("Erro ao buscar dados para exportação:", error);
+          alert("Erro ao buscar dados para exportação. Por favor, tente novamente.");
+        });
       } catch (error) {
         console.error("Erro ao exportar para Excel:", error);
         alert("Erro ao gerar arquivo Excel. Por favor, tente novamente.");

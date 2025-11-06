@@ -63,6 +63,7 @@ Route::apiResource('v2/files', FileServerController::class)->middleware('auth:ap
 Route::apiResource('v2/roles', RoleController::class);
 
 Route::get('v2/rastreabilidade_friendly', [RastreabilidaeFriendlyController::class, 'index']);
+Route::get('v2/rastreabilidade_export', [RastreabilidaeFriendlyController::class, 'export']);
 
 Route::get('v2/busca/cliente', [CustomClienteController::class, 'buscar']);
 Route::get('v2/busca/produto', [CustomProdutoController::class, 'buscar']);
