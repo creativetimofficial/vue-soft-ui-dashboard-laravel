@@ -53,6 +53,7 @@ JsonApiRoute::server('v2')->prefix('v2')->resources(function (ResourceRegistrar 
 });
 
 Route::apiResource('v2/clientes', ClienteController::class);
+Route::get('v2/rastreabilidades/next-numero-serie', [RastreabilidadeController::class, 'getNextNumeroSerie']);
 Route::apiResource('v2/rastreabilidades', RastreabilidadeController::class)->middleware('validate.rastreabilidade');
 Route::apiResource('v2/rastreabilidades_drafts', RastreabilidadesDraftController::class);
 Route::apiResource('v2/produtos', ProdutoController::class);

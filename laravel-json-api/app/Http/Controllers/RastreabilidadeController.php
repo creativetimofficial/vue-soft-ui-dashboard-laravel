@@ -162,4 +162,29 @@ class RastreabilidadeController extends Controller
         $rastreabilidade->delete();
         return response()->json(null, 204);
     }
+
+    /**
+     * @OA\Get(
+     *     path="/api/v2/rastreabilidades/next-numero-serie",
+     *     summary="Get the next available numero_serie",
+     *     description="Returns the next sequential numero_serie based on the maximum current value",
+     *     @OA\Response(
+     *         response="200",
+     *         description="Next numero_serie value",
+     *         @OA\JsonContent(
+     *             type="object",
+     *             @OA\Property(property="next_numero_serie", type="integer", example=1001)
+     *         )
+     *     )
+     * )
+     */
+    public function getNextNumeroSerie()
+    {
+        $this->authorize('create', Rastreabilidade::class);
+        
+        $maxNumeroSerie = Rastreabilidade::max('numero_serie');
+        $nextNumeroSerie = $maxNumeroSerie ? $maxNumeroSerie + 1 : 1;
+        
+        return response()->json(['next_numero_serie' => $nextNumeroSerie]);
+    }
 }
