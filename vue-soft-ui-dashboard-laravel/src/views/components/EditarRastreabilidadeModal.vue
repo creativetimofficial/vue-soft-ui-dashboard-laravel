@@ -3,7 +3,7 @@
         <el-form label-width="220px">
             <el-form-item label="Número de Série">
                 <el-input 
-                    v-model="rastreabilidade.numero_serie" 
+                    v-model="rastreabilidade.id" 
                     :readonly="!userHasEditPermission && id"
                     type="number"
                 ></el-input>
@@ -264,7 +264,6 @@ export default {
             
             return {
                 id: null,
-                numero_serie: null,
                 data_geracao: null,
                 responsavel_criacao: null,
                 cliente_id: null,
@@ -330,7 +329,7 @@ export default {
                     console.error("Erro ao salvar alterações:", error);
                     
                     // Verifica se é erro de número de série duplicado
-                    if (error.response && error.response.data && error.response.data.errors && error.response.data.errors.numero_serie) {
+                    if (error.response && error.response.data && error.response.data.errors && error.response.data.errors.id) {
                         showSwal.methods.showSwal({
                             type: "error",
                             message: "Número de série duplicado! Este número já existe no sistema. Por favor, escolha outro número.",

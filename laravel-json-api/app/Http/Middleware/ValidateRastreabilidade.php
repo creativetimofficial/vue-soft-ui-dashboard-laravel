@@ -20,9 +20,9 @@ class ValidateRastreabilidade extends Middleware
         
         // Define as regras de validação base
         $rules = [
+            'id' => 'required|integer',
             'cliente_id' => 'required|exists:clientes,id',
             'produto_id' => 'required|exists:produtos,id',
-            'numero_serie' => 'required|integer',
             'pv' => 'nullable|integer',
             'op' => 'required|string|max:50',
             'of' => 'required|integer',
@@ -40,11 +40,11 @@ class ValidateRastreabilidade extends Middleware
         // Adiciona validação de unicidade apenas para criação (POST)
         // Para atualização (PUT), ignora o ID atual
         if ($request->isMethod('post')) {
-            $rules['numero_serie'] .= '|unique:rastreabilidades,numero_serie';
+            $rules['id'] .= '|unique:rastreabilidades,id';
         } elseif ($request->isMethod('put')) {
             // Obtém o ID da URL para ignorar na validação de unicidade
-            $id = $request->route('rastreabilidade');
-            $rules['numero_serie'] .= '|unique:rastreabilidades,numero_serie,' . $id;
+            $currentId = $request->route('rastreabilidade');
+            $rules['id'] .= '|unique:rastreabilidades,id,' . $currentId;
         }
         
         // Valida os dados da requisição
