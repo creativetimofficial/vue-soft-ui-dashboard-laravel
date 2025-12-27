@@ -6,9 +6,7 @@
                     v-model="rastreabilidade.numero_serie" 
                     :readonly="!userHasEditPermission && id"
                     type="number"
-                    placeholder="Número será gerado automaticamente"
                 ></el-input>
-                <small v-if="!id" class="text-muted">O próximo número disponível será sugerido, mas você pode alterá-lo</small>
             </el-form-item>
             <el-form-item v-if="id" label="Data de Geração">
                 <el-date-picker v-model="rastreabilidade.data_geracao" type="date" readonly></el-date-picker>
@@ -264,9 +262,6 @@ export default {
             this.clienteNome = "";
             this.produtoNome = "";
             
-            // Busca o próximo número de série disponível
-            this.fetchNextNumeroSerie();
-            
             return {
                 id: null,
                 numero_serie: null,
@@ -288,17 +283,6 @@ export default {
                 condicao_garantia: "",
             };
 
-        },
-        fetchNextNumeroSerie() {
-            secure_api
-                .get('rastreabilidades/next-numero-serie')
-                .then((response) => {
-                    this.rastreabilidade.numero_serie = response.data.next_numero_serie;
-                    console.log("Próximo número de série:", this.rastreabilidade.numero_serie);
-                })
-                .catch((error) => {
-                    console.error("Erro ao buscar próximo número de série:", error);
-                });
         },
         deleteWorkingDraft() {
             console.log("deleteWorkingDraft:", this.loadedDraft);
