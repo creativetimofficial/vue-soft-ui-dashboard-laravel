@@ -25,7 +25,7 @@ class ValidateRastreabilidade extends Middleware
             'produto_id' => 'required|exists:produtos,id',
             'pv' => 'nullable|integer',
             'op' => 'required|string|max:50',
-            'of' => 'required|integer',
+            'of' => 'nullable|integer',
             'codigo_net' => 'required|integer',
             'ref_sistema' => 'nullable|string|max:50',
             'obra_alocada' => 'nullable|string|max:255',
